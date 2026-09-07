@@ -24,12 +24,40 @@ body{
   -webkit-font-smoothing:antialiased; transition:filter .4s ease;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-body.dim{filter:brightness(0.5) saturate(0.85)}
 .page{max-width:520px;margin:0 auto;padding:40px 20px 72px}
 .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;font-weight:600}
 .title{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:600;font-size:38px;line-height:1.03;letter-spacing:-.01em;margin:0 0 14px;text-transform:uppercase}
 .sub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 26px}
 .note{color:var(--muted);font-size:13px;line-height:1.55;margin:22px 0 0}
+.trackhead{margin:26px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.trackhead b{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+ color:var(--amber);font-weight:600;margin-bottom:4px}
+.trackhead{font-size:12.5px;line-height:1.5;color:var(--muted)}
+svg.piano rect.hl{stroke:var(--amber);stroke-width:2.2}
+svg.piano rect.wk.hl{fill:var(--amber);fill-opacity:.30}
+svg.piano rect.bk.hl{fill:var(--amber);fill-opacity:.55}
+.readbtn{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--amber);
+ border-radius:7px;padding:12px 14px;margin:0 0 14px;color:var(--amber);font:inherit;font-size:13.5px;cursor:pointer}
+.readbtn b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.lsn h2{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:600;
+ margin:30px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lsn p{font-size:15px;line-height:1.62;margin:0 0 15px}
+.tm{color:var(--amber);font-weight:600}
+.lsn .ex{background:var(--surface);border-left:3px solid var(--amber);border-radius:0 7px 7px 0;
+ padding:12px 14px;margin:0 0 15px}
+.lsn .ex b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.lsn .ex p{font-size:14px;line-height:1.6;margin:0}
+.lsn .src{border:1px dashed var(--line);border-radius:7px;padding:11px 13px;margin:0 0 15px;
+ font-size:13px;line-height:1.55;color:var(--muted)}
+.lsn .src b{color:var(--amber);letter-spacing:.14em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:5px}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:7px;margin:0 0 10px}
+.qa summary{padding:12px 14px;cursor:pointer;font-size:14.5px;line-height:1.5;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"\002B  show answer";display:block;font-size:11px;letter-spacing:.12em;
+ text-transform:uppercase;color:var(--amber);margin-top:7px}
+.qa[open] summary::after{content:"\2212  hide answer"}
+.qa .ans{padding:0 14px 13px;font-size:14px;line-height:1.6;color:var(--muted);margin:0;
+ border-top:1px solid var(--line);padding-top:11px}
 .suggest{display:block;width:100%;text-align:left;cursor:pointer;background:linear-gradient(160deg,#33261A 0%,var(--surface) 70%);border:1px solid rgba(232,163,61,.34);border-radius:9px;padding:20px 20px 22px;margin-bottom:34px;color:var(--ink);font:inherit;box-shadow:0 0 40px -14px rgba(232,163,61,.42)}
 .suggest:active{transform:translateY(1px)}
 .suggest-label{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;font-weight:600}
@@ -505,6 +533,44 @@ const FORM_MIN={s:[0,8,10,0,5,0,10,0,3,10,8,0,5,8,10,0],q:{0:"min",3:"maj",5:"mi
 const FORMS=[FORM_MAJ,FORM_MIN];
 const NOTE_NAMES=["C","D\u266d","D","E\u266d","E","F","F\u266f","G","A\u266d","A","B\u266d","B"];
 const NOTES=NOTE_NAMES.map(function(n,i){return {k:String(i),n:n};});
+
+/* ===================== KEYS: the circle of fifths ====================== */
+const KEYS=[
+{id:"C", n:"C", pc:0,  sig:"no sharps or flats", last:"",   rel:"A",
+ sc:["C","D","E","F","G","A","B"]},
+{id:"G", n:"G", pc:7,  sig:"1 sharp", last:"F\u266f", rel:"E",
+ sc:["G","A","B","C","D","E","F\u266f"]},
+{id:"D", n:"D", pc:2,  sig:"2 sharps", last:"C\u266f", rel:"B",
+ sc:["D","E","F\u266f","G","A","B","C\u266f"]},
+{id:"A", n:"A", pc:9,  sig:"3 sharps", last:"G\u266f", rel:"F\u266f",
+ sc:["A","B","C\u266f","D","E","F\u266f","G\u266f"]},
+{id:"E", n:"E", pc:4,  sig:"4 sharps", last:"D\u266f", rel:"C\u266f",
+ sc:["E","F\u266f","G\u266f","A","B","C\u266f","D\u266f"]},
+{id:"B", n:"B", pc:11, sig:"5 sharps", last:"A\u266f", rel:"G\u266f",
+ sc:["B","C\u266f","D\u266f","E","F\u266f","G\u266f","A\u266f"]},
+{id:"Gb",n:"G\u266d", pc:6, sig:"6 flats", last:"C\u266d", rel:"E\u266d",
+ sc:["G\u266d","A\u266d","B\u266d","C\u266d","D\u266d","E\u266d","F"]},
+{id:"Db",n:"D\u266d", pc:1, sig:"5 flats", last:"G\u266d", rel:"B\u266d",
+ sc:["D\u266d","E\u266d","F","G\u266d","A\u266d","B\u266d","C"]},
+{id:"Ab",n:"A\u266d", pc:8, sig:"4 flats", last:"D\u266d", rel:"F",
+ sc:["A\u266d","B\u266d","C","D\u266d","E\u266d","F","G"]},
+{id:"Eb",n:"E\u266d", pc:3, sig:"3 flats", last:"A\u266d", rel:"C",
+ sc:["E\u266d","F","G","A\u266d","B\u266d","C","D"]},
+{id:"Bb",n:"B\u266d", pc:10,sig:"2 flats", last:"E\u266d", rel:"G",
+ sc:["B\u266d","C","D","E\u266d","F","G","A"]},
+{id:"F", n:"F", pc:5,  sig:"1 flat", last:"B\u266d", rel:"D",
+ sc:["F","G","A","B\u266d","C","D","E"]}];
+const MAJOFF=[0,2,4,5,7,9,11];
+const KROMAN=["I","ii","iii","IV","V","vi","vii\u00b0"];
+const TRIQ=["major","minor","minor","major","major","minor","diminished"];
+const ORD=["1st","2nd","3rd","4th","5th","6th","7th"];
+function keyById(id){return KEYS.filter(function(k){return k.id===id;})[0];}
+/* Option set = every distinct spelled note used by the keys in play. */
+function keyOpts(ks){const seen={},out=[];
+ ks.forEach(function(k){k.sc.forEach(function(n){
+  if(!seen[n]){seen[n]=1;out.push({k:n,n:n});}});});
+ return out;}
+
 function noteName(pc){return NOTE_NAMES[((pc%12)+12)%12];}
 const IV_3RDS=IV.filter(function(i){return i.k==="m3"||i.k==="M3";});
 const IV_ANCHOR=IV.filter(function(i){return ["P4","P5","P8","m3","M3"].indexOf(i.k)>-1;});
@@ -592,6 +658,10 @@ const GROUPS=["Intervals","Chords","Scales","Harmony","Rhythm","Production","Nam
 
 /* ================================ AUDIO ================================= */
 let actx=null,live=[],noiseBuf=null;
+/* Every event in one plan is scheduled from a single origin on the audio
+   clock, and the keyboard reads that same origin, so the two cannot drift. */
+let planBase=null,vizBase=null;
+function baseT(c){return planBase==null?c.currentTime:planBase;}
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function ctx(){if(!actx){const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();}
  if(actx.state==="suspended")actx.resume();return actx;}
@@ -599,12 +669,12 @@ function kill(){live.forEach(n=>{try{n.stop()}catch(e){}});live=[];}
 function tone(m,at,dur,vol,cents){const c=ctx(),f=mtof(m)*Math.pow(2,(cents||0)/1200);
  [[1,1],[2,.32],[3,.13],[4,.06]].forEach(([mu,am])=>{
   const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*mu;
-  const t=c.currentTime+at;g.gain.setValueAtTime(0,t);
+  const t=baseT(c)+at;g.gain.setValueAtTime(0,t);
   g.gain.linearRampToValueAtTime((vol==null?.2:vol)*am,t+.012);
   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05);live.push(o);});}
 function click(at,freq,vol){const c=ctx(),o=c.createOscillator(),g=c.createGain();
- o.type="square";o.frequency.value=freq;const t=c.currentTime+at;
+ o.type="square";o.frequency.value=freq;const t=baseT(c)+at;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.002);
  g.gain.exponentialRampToValueAtTime(.0001,t+.06);
  o.connect(g).connect(c.destination);o.start(t);o.stop(t+.09);live.push(o);}
@@ -619,15 +689,19 @@ function filtered(at,dur,type,freq,gain,q){const c=ctx();
  const s=c.createBufferSource();s.buffer=noise();s.loop=true;
  const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;
  f.Q.value=q;if(f.gain)f.gain.value=gain;
- const g=c.createGain();const t=c.currentTime+at;
+ const g=c.createGain();const t=baseT(c)+at;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.04);
  g.gain.setValueAtTime(.5,t+dur-.06);g.gain.linearRampToValueAtTime(0,t+dur);
  s.connect(f).connect(g).connect(c.destination);s.start(t);s.stop(t+dur+.02);live.push(s);}
 
-function playPlan(plan){kill();ctx();
+function playPlan(plan){kill();const c=ctx();
+ /* A short lead so node construction finishes before the first event, and so
+    the first visual timeout is a positive number rather than already overdue. */
+ planBase=c.currentTime+0.14;
  (plan.tones||[]).forEach(e=>tone(e.m,e.t,e.d==null?1.1:e.d,e.v,e.cents));
  (plan.clicks||[]).forEach(e=>click(e.t,e.f,e.v==null?.16:e.v));
- (plan.noise||[]).forEach(e=>filtered(e.t,e.d,e.type,e.f,e.g,e.q));}
+ (plan.noise||[]).forEach(e=>filtered(e.t,e.d,e.type,e.f,e.g,e.q));
+ vizBase=planBase;planBase=null;}
 
 /* ============================ QUESTION BUILDERS ========================== */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -690,6 +764,29 @@ function buildQuestion(deck,force,fixedRoot){
   const cents=o.c===0?0:o.c*(fixedRoot==null?rint(14,26):20);
   return{answer:o.k,plan:{tones:[{m:m,t:0,d:3.2,v:.17},{m:m,t:0,d:3.2,v:.17,cents:cents}]},
    label:o.n};
+ }
+ if(K==="keyq"){
+  const ks=deck.keys.map(keyById);
+  const k=ks[Math.floor(Math.random()*ks.length)];
+  const types=["deg","rel","tri"]; if(k.last)types.push("last");
+  const ty=force?"deg":types[Math.floor(Math.random()*types.length)];
+  let ans,prompt,di=0;
+  if(ty==="deg"){di=1+Math.floor(Math.random()*6);
+   ans=k.sc[di];prompt="The "+ORD[di]+" degree of "+k.n+" major";}
+  else if(ty==="rel"){ans=k.rel;di=5;
+   prompt="The relative minor of "+k.n+" major is \u2026 minor";}
+  else if(ty==="tri"){di=Math.floor(Math.random()*7);
+   ans=k.sc[di];prompt="The root of the "+KROMAN[di]+" chord in "+k.n+
+    " major (it will be "+TRIQ[di]+")";}
+  else {ans=k.last;di=k.sc.indexOf(k.last);if(di<0)di=6;
+   prompt="The last "+(k.sig.indexOf("sharp")>-1?"sharp":"flat")+
+    " in the key signature of "+k.n+" major";}
+  if(force)ans=force;
+  const base=48+k.pc, sp=0.40, t=[];
+  for(let i=0;i<8;i++)t.push({m:base+(i<7?MAJOFF[i]:12),t:i*sp,d:0.62,v:0.10});
+  /* The chosen degree, in the octave the scale was just played in, after it ends. */
+  t.push({m:base+MAJOFF[di%7],t:8*sp+0.30,d:1.8,v:0.26,hl:1});
+  return{answer:ans,plan:{tones:t},label:ans,prompt:prompt};
  }
  if(K==="spell"){
   if(force){const pc=+force;return{answer:force,plan:{tones:[{m:60+pc,t:0,d:1.8}]},
@@ -801,8 +898,11 @@ function vizKind(deck){
 }
 
 /* --- piano ------------------------------------------------------------- */
-function pianoHTML(tones){
+function pianoHTML(tones,reveal){
  if(!tones.length)return"";
+ /* The highlight marks the answer, so it is withheld until the answer is out. */
+ if(reveal===false)tones=tones.map(function(t){
+  if(!t.hl)return t;const c={};for(const k in t)c[k]=t[k];c.hl=0;return c;});
  let lo=Math.min.apply(null,tones.map(t=>t.m)),hi=Math.max.apply(null,tones.map(t=>t.m));
  lo=Math.floor((lo-1)/12)*12; hi=Math.ceil((hi+2)/12)*12-1;
  while(hi-lo>47)hi-=12;
@@ -814,19 +914,23 @@ function pianoHTML(tones){
   else blacks.push({m:m,x:x-BW/2});}
  const total=x;
  /* order numbers only when the notes are spread in time */
- const times=tones.map(t=>t.t).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
+ /* Highlight tones mark an answer; they are not part of the sequence, so they
+    are left out of the numbering and never overwrite a note already on that key. */
+ const times=tones.filter(t=>!t.hl).map(t=>t.t)
+  .filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
  const melodic=times.length>1&&times.length<=13;
- const info={};tones.forEach(t=>{info[t.m]={t:t.t,d:t.d||1,
-  n:melodic?times.indexOf(t.t)+1:0};});
+ const info={};tones.forEach(t=>{const prev=info[t.m];
+  if(t.hl){if(prev){prev.hl=1;}else{info[t.m]={t:t.t,d:t.d||1,n:0,hl:1};}return;}
+  info[t.m]={t:t.t,d:t.d||1,n:melodic?times.indexOf(t.t)+1:0,hl:prev?prev.hl:0};});
  let s='<svg class="piano" viewBox="0 0 '+total+' '+H+'" preserveAspectRatio="xMidYMid meet">';
  whites.forEach(k=>{const a=info[k.m];
-  s+='<rect class="wk'+(a?" act":"")+'" x="'+k.x+'" y="0" width="'+(W-1.5)+'" height="'+H+
+  s+='<rect class="wk'+(a?" act":"")+(a&&a.hl?" hl":"")+'" x="'+k.x+'" y="0" width="'+(W-1.5)+'" height="'+H+
    '" rx="2"'+(a?' data-t="'+a.t+'" data-d="'+a.d+'"':"")+'/>';
   if(k.pc===0)s+='<text class="oct" x="'+(k.x+W/2-0.75)+'" y="'+(H-7)+'">C'+
    (Math.floor(k.m/12)-1)+'</text>';
   if(a&&a.n)s+='<text class="ord" x="'+(k.x+W/2-0.75)+'" y="'+(H-26)+'">'+a.n+'</text>';});
  blacks.forEach(k=>{const a=info[k.m];
-  s+='<rect class="bk'+(a?" act":"")+'" x="'+k.x+'" y="0" width="'+BW+'" height="'+BH+
+  s+='<rect class="bk'+(a?" act":"")+(a&&a.hl?" hl":"")+'" x="'+k.x+'" y="0" width="'+BW+'" height="'+BH+
    '" rx="2"'+(a?' data-t="'+a.t+'" data-d="'+a.d+'"':"")+'/>';
   if(a&&a.n)s+='<text class="ordb" x="'+(k.x+BW/2)+'" y="'+(BH-8)+'">'+a.n+'</text>';});
  return s+'</svg>';
@@ -863,9 +967,9 @@ function eqHTML(freq){
 }
 
 /* --- dispatcher -------------------------------------------------------- */
-function vizHTML(deck,q){
+function vizHTML(deck,q,reveal){
  const kind=vizKind(deck);if(!kind)return"";
- if(kind==="piano")return '<div class="viz">'+pianoHTML(q.plan.tones||[])+'</div>';
+ if(kind==="piano")return '<div class="viz">'+pianoHTML(q.plan.tones||[],reveal)+'</div>';
  if(kind==="beats")return '<div class="viz">'+beatsHTML(q.plan.clicks||[])+'</div>';
  if(kind==="eq")return '<div class="viz">'+eqHTML(q.vizFreq)+'</div>';
  if(kind==="strip"){
@@ -881,8 +985,13 @@ let vizTimers=[];
 function clearViz(){vizTimers.forEach(clearTimeout);vizTimers=[];
  document.querySelectorAll(".live").forEach(n=>n.classList.remove("live"));}
 function scheduleViz(){clearViz();
+ /* Offsets are measured from the plan's audio origin against the clock as it
+    is now, which cancels out however long playPlan and painting just took. */
+ const c=vizBase==null?null:ctx(), now=c?c.currentTime:0;
  document.querySelectorAll("[data-t]").forEach(n=>{
-  const t=parseFloat(n.dataset.t)*1000,d=parseFloat(n.dataset.d||0.6)*1000;
+  const off=parseFloat(n.dataset.t);
+  const t=c?Math.max(0,(vizBase+off-now)*1000):off*1000,
+        d=parseFloat(n.dataset.d||0.6)*1000;
   vizTimers.push(setTimeout(()=>n.classList.add("live"),t));
   vizTimers.push(setTimeout(()=>n.classList.remove("live"),t+Math.min(d,1400)));});}
 /* ================================ LEARN ================================= */
@@ -1332,7 +1441,43 @@ function learnItemHTML(){
 /* =============================== THE PATH =============================== */
 /* Each step is a narrow contrast. Stats are stored under the base deck id,
    so progress made here counts towards the full deck later. */
-const STAGES=[{n:"Major and minor",why:"Everything else is measured against this one split.",steps:[ {id:"s1a",t:"Minor 3rd vs major 3rd",l:"One semitone apart. The lower note is the same; only the top note moves.",w:"A 3rd spans two letter names. Whether it is major or minor comes down to one semitone: four semitones is major, three is minor. That single semitone decides whether a chord sounds bright or dark, and almost all of harmony is stacked on top of it.",d:"iv-asc",o:["M3", "m3"]},
+const STAGES=[{n:"Major and minor",why:"Everything else is measured against this one split.",
+lesson:[
+["h","What this chapter is for"],
+["p","Almost everything later in this book is measured against one split: major or minor. Chords, scales, keys and modes all inherit it. The split comes down to a single note moving by a single semitone, and this chapter is about hearing and calculating that one move before anything is stacked on top of it."],
+["h","Counting distance"],
+["p","Naming an interval means answering two separate questions. The **number** comes from how many letter names the interval spans, counting both ends. The quality comes from how many semitones it actually contains. Answer them in that order and intervals stop being guesswork."],
+["ex","C up to E","Letters first: C, D, E. That spans three letter names, so it is a 3rd. Semitones next: C to C sharp, C sharp to D, D to D sharp, D sharp to E. Four semitones. A 3rd containing four semitones is a **major 3rd**."],
+["ex","C up to E flat","Letters first: C, D, E. Still three letter names, because E flat is a kind of E. So it is still a 3rd. Semitones: C to C sharp, C sharp to D, D to E flat. Three semitones. A 3rd containing three semitones is a **minor 3rd**."],
+["p","Notice what happened. The number did not change, because the letters did not change. Only the quality changed, because one note moved by one semitone. This is why the two questions have to be answered separately - a note can be flattened without becoming a different number."],
+["h","The one semitone that decides everything"],
+["p","So: four semitones is a major 3rd, three semitones is a minor 3rd. That is the whole distinction, and it is why a major chord sounds bright and a minor chord dark. Nicolas Carter, who writes theory for self-taught players and tends to lead with the practical consequence, puts it plainly: a difference of one semitone changes the mood of the chord completely, which is what makes the 3rd the most important note in it after the root."],
+["q","How many semitones are in a major 3rd, and how many in a minor 3rd?","Four and three. The major is wider by exactly one semitone."],
+["q","G up to B flat. What number, and what quality?","Letters G, A, B - three names, so a 3rd. Semitones G to G sharp, G sharp to A, A to B flat - three semitones. A minor 3rd."],
+["q","A up to C sharp. What number, and what quality?","Letters A, B, C - three names, so a 3rd. Semitones A to A sharp, A sharp to B, B to C, C to C sharp - four semitones. A major 3rd."],
+["h","Stacking two thirds into a triad"],
+["p","Paul Schmeling, a Berklee professor known for teaching harmony from the keyboard outward, names the three members of a triad by their function: the root, the 3rd and the 5th. Those names are positions in the chord, not fixed letters - the note that functions as the 3rd changes with every root."],
+["p","Both major and minor triads are two 3rds stacked, and the order of those two 3rds is the only difference between them. A major triad puts the major 3rd underneath and the minor 3rd on top. A minor triad reverses it."],
+["ex","C major, note by note","C E G. From C up to E is four semitones, a major 3rd. From E up to G is three semitones, a minor 3rd. Major below minor. From the root C up to G is seven semitones, which is a **perfect 5th** - perfect being the quality name used for 4ths, 5ths and octaves, which have no major or minor form."],
+["ex","C minor, note by note","C E flat G. From C up to E flat is three semitones, a minor 3rd. From E flat up to G is four semitones, a major 3rd. Minor below major. From C up to G is still seven semitones, the same perfect 5th."],
+["p","Compare those two and one thing should stand out: the root and the 5th are identical. C and G appear in both chords, at the same distance apart. Only the middle note moved, by one semitone. That is exactly what the third exercise in this chapter asks you to hear, and knowing the outer frame is unchanged tells you where to point your attention."],
+["p","Written as formulas, where the numbers refer to degrees of the major scale on that root, a major triad is 1 3 5 and a minor triad is 1 b3 5. The flat sign in front of the 3 is the entire difference."],
+["src","Murray Brown states the rule generally: the quality of a triad is decided by the quality of the 3rd above its root. In a major key the triads on I, IV and V are all major; in a minor key the corresponding triads are minor."],
+["q","A minor triad is built on the root F. What are its three notes?","F, A flat, C. F up a minor 3rd is A flat; A flat up a major 3rd is C. Check the frame: F to C is seven semitones, a perfect 5th, as it should be."],
+["q","You hear a triad and can tell the outer interval is a perfect 5th, but cannot decide major or minor. Which note has not yet been identified, and why does it matter?","The 3rd - the middle note. The root and 5th are shared between both qualities, so they carry no information about which one it is. All of the difference is in the 3rd."],
+["h","The same chord, one note at a time"],
+["p","When the three notes are struck together it is a **blocked chord**, and you judge it as a single colour. When they are played one after another it is an **arpeggio**, and you have to track pitches in sequence instead. The notes are the same; the listening task is not. Working out a riff by ear is almost always the arpeggio task, which is why this chapter drills both."],
+["h","Widening out to the scale"],
+["p","Stretch the same idea across seven degrees and you get the major and minor scales, also called **Ionian** and **Aeolian** - the older names for the same two patterns, which matter once modes arrive later. Played from the same tonic, the minor scale lowers three of the major scale's degrees by a semitone: the 3rd, the 6th and the 7th. The 3rd is still doing the heavy lifting."],
+["p","There is a second relationship worth holding onto, because it causes more confusion than anything else here. The **relative major** of a minor key, and the relative minor of a major key, contain exactly the same seven notes. C major and A minor share a key signature and share every note. They sound different anyway, because the intervals are now measured from a different tonic: what was a major 3rd above C is a perfect 5th above A."],
+["p","So there are two ways to compare major and minor, and they are worth keeping apart. Same tonic, different notes: C major against C minor, which is the comparison your ear makes when judging a chord's quality. Same notes, different tonic: C major against A minor, which is the comparison that explains key signatures."],
+["q","C major and A minor use the same seven notes. Which degree of C major does A sit on?","Degree 6. C, D, E, F, G, A - counting up from the tonic, A is the sixth note, which is the rule in general."],
+["q","C major and A minor contain the same seven notes. Why do they not sound the same?","Because the intervals are measured from a different tonic. E is a major 3rd above C but a perfect 5th above A, so the same collection of notes produces a different set of relationships and a different sense of home."],
+["h","What to listen for in the exercises"],
+["p","Take the five exercises in order, because each strips away a piece of support. Two notes in sequence lets you measure the distance. The same two notes together removes that option and forces you to judge the blend, which is harder and more useful, because real chords arrive all at once. Then the full triad, where the root and 5th are constant and only the 3rd moves. Then the arpeggio, which puts the same chord back into sequence. Then the scale, which surrounds the 3rd with six other notes."],
+["p","If the quality will not resolve, hum the root, then hum the note you think is the 3rd, and ask only whether that second note sits three or four semitones up. Reducing the question to a single interval is more reliable than judging the mood of the whole chord."]
+],
+steps:[ {id:"s1a",t:"Minor 3rd vs major 3rd",l:"One semitone apart. The lower note is the same; only the top note moves.",w:"A 3rd spans two letter names. Whether it is major or minor comes down to one semitone: four semitones is major, three is minor. That single semitone decides whether a chord sounds bright or dark, and almost all of harmony is stacked on top of it.",d:"iv-asc",o:["M3", "m3"]},
  {id:"s1b",t:"The same two, played together",l:"Both notes at once. Nothing moves in time, so you judge the colour of the blend.",w:"Played one after the other, you can measure the distance. Played together you cannot, so you are judging the quality of the blend instead. This is the harder skill and the more useful one, because chords arrive all at once.",d:"iv-harm",o:["M3", "m3"]},
  {id:"s1c",t:"Minor vs major triad",l:"Same root, same 5th. Only the middle note changes.",w:"A triad is three notes stacked in 3rds: root, 3rd, 5th. Berklee's Book 2 defines a minor triad as a major triad with the 3rd lowered by a half step, which is exactly the difference you are listening for. The root and 5th are identical in both.",d:"tri-q",o:["maj", "min"]},
  {id:"s1d",t:"Minor vs major arpeggios",l:"The same two chords one note at a time instead of all at once, which is harder.",w:"A chord played one note after another is an arpeggio. A blocked chord gives you one colour to judge; an arpeggio makes you track pitches in sequence, which is what you actually do when working out a riff by ear.",d:"tri-arp",o:["maj", "min"]},
@@ -1417,6 +1562,104 @@ const STAGES=[{n:"Major and minor",why:"Everything else is measured against this
  {id:"s11d",t:"Filter type",l:"Bell, shelf or pass filter. Same frequency, different shape.",w:"A bell affects one band and tapers either side. A shelf lifts everything above or below the frequency. A pass filter removes everything on one side entirely. Recognising the shape matters more than recognising the frequency, because it tells you what the engineer was trying to do.",d:"eq-type"},
  {id:"s11e",t:"Q width",l:"How wide the affected band is.",w:"A narrow Q is surgical: it removes one problem and leaves everything else alone. A wide Q sounds like tone rather than like an effect. The same boost at the same frequency is a different tool depending on this alone.",d:"eq-q"}]}
 ];
+KEYS.forEach(function(k,i){DECKS.push({id:"ky-"+k.id,g:"Keys",
+ name:k.n+" major",tier:1+Math.floor(i/3),kind:"keyq",keys:[k.id],
+ opts:keyOpts([k]),cols:3});});
+DECKS.push({id:"ky-sharp",g:"Keys",name:"The sharp keys",tier:3,kind:"keyq",
+ keys:["C","G","D","A","E","B"],opts:keyOpts([keyById("C"),keyById("G"),
+ keyById("D"),keyById("A"),keyById("E"),keyById("B")]),cols:3});
+DECKS.push({id:"ky-flat",g:"Keys",name:"The flat keys",tier:3,kind:"keyq",
+ keys:["F","Bb","Eb","Ab","Db","Gb"],opts:keyOpts([keyById("F"),keyById("Bb"),
+ keyById("Eb"),keyById("Ab"),keyById("Db"),keyById("Gb")]),cols:3});
+DECKS.push({id:"ky-all",g:"Keys",name:"All twelve keys",tier:4,kind:"keyq",
+ keys:KEYS.map(function(k){return k.id;}),opts:keyOpts(KEYS),cols:3});
+
+
+/* ==================== TRACKS: theory / ear / sound ===================== */
+const GROUNDWORK={n:"Groundwork",tr:"Theory",
+why:"Read this first - it is the one chapter the others assume. The three facts everything else is derived from, and no listening required.",
+lesson:[
+["h","Why this comes first"],
+["p","Two questions get asked constantly in the rest of this book. What is the relative minor of a key, and what are the chords in a key. Both look like things you memorise. Neither is. Memorised separately they are ninety-odd unrelated facts; derived, they come from about three. This chapter is those three, and nothing here needs headphones."],
+["h","The alphabet, and the two joins"],
+["p","Music uses seven letters, A to G, then starts again. A **semitone** is the smallest distance in Western music - one fret on the guitar, or one piano key counting the black ones. A **tone**, also called a **whole step**, is simply two semitones."],
+["p","Between most neighbouring letters there is a tone, but at two places there is only a semitone with no note in between: E to F, and B to C. Steve Krenz, a guitar teacher known for drilling fundamentals until they are automatic rather than merely understood, singles these two out, because forgetting them is the commonest source of wrong scale spellings."],
+["p","An **accidental** is a sign that raises or lowers a letter by a semitone - a sharp raises, a flat lowers. Every accidental you will ever write exists to keep a pattern regular in spite of those two joins."],
+["ex","Counting from E","E up a tone is F sharp, not F, because E to F is only a semitone and a tone has to go one further. E up a semitone is F. Compare with C: C up a tone is D, because C to D already contains a gap."],
+["h","The generator: the major scale formula"],
+["p","A **scale** is an ordered set of notes spanning an **octave** - the distance from a note to the next note of the same name, twelve semitones up, and the **major scale** is the one everything else in this book is measured against. In every key it uses the same pattern of steps from its starting note: tone, tone, semitone, tone, tone, tone, semitone. Written short: W W H W W H W. That is the generator. Krenz is blunt that this pattern, and the key signatures it produces, have to be memorised the way multiplication tables are, because everything downstream assumes it."],
+["p","Each note of a scale is called a **degree**, numbered 1 to 7 from the starting note. Degree 1 is the **tonic** - the note the scale is named after and the one that sounds like home."],
+["p","One more rule stops the spelling going wrong: use each letter name exactly once. A scale runs A B C D E F G in order, whatever accidentals it needs. If you find yourself writing two of the same letter, or skipping one, the spelling is wrong even if the sounds are right."],
+["ex","Building G major from scratch","Start on G and apply W W H W W H W. G, tone to A, tone to B, semitone to C, tone to D, tone to E, tone to F sharp - because E to F is only a semitone and we need a tone. Then semitone from F sharp to G. Result: G A B C D E F sharp. Seven letters, each used once, one sharp."],
+["ex","Building F major from scratch","Start on F. Tone to G, tone to A, semitone to B flat - not A sharp, because A is already used and B has not been. Tone to C, tone to D, tone to E, semitone to F. Result: F G A B flat C D E. One flat."],
+["h","Key signatures, and the order they arrive in"],
+["p","Rather than rebuild every scale from the formula each time, the accidentals are collected at the front of the stave as a **key signature** - the fixed set of sharps or flats that applies for the whole piece. A signature never mixes sharps and flats."],
+["p","They always arrive in a fixed order. Sharps: F, C, G, D, A, E, B. Flats: exactly the reverse, B, E, A, D, G, C, F. So a key with three sharps has F sharp, C sharp and G sharp, never some other three."],
+["p","The keys themselves arrive in fifths. An **interval** is the distance between two notes, and a fifth spans five letter names. James Murray Brown, a theorist known for reducing the rudiments to rules you apply rather than facts you recite, builds the keys this way: C has nothing, the key a fifth above C is G with one sharp, a fifth above that is D with two, and so on. Going the other way, a fifth below C is F with one flat, then B flat with two. This is why you practise in this order rather than chromatically: each key differs from the last by exactly one accidental, so each is a small edit rather than a fresh problem."],
+["p","The **leading note** is degree 7, a semitone below the tonic, so named because it leans upward into it."],
+["src","Murray Brown gives the rule for reading a signature backwards. In a major key the last sharp is the leading note, so the tonic is the semitone above it. The last flat is degree 4, so the tonic is the flat before it. Four sharps ends on D sharp, a semitone below E, so the key is E major."],
+["q","A key signature has two sharps. Which two, and what major key is it?","F sharp and C sharp, because sharps always arrive in the order F C G D A E B. The last sharp is C sharp, and the tonic sits a semitone above it, so the key is D major."],
+["q","Build A major using the formula, and say how many sharps it has.","A, tone to B, tone to C sharp, semitone to D, tone to E, tone to F sharp, tone to G sharp, semitone to A. Three sharps - F sharp, C sharp, G sharp, which is the first three of the sharp order, as it must be."],
+["h","Derived fact one: the relative minor"],
+["p","The **relative minor** of a major key starts on degree 6 of that key and uses exactly the same seven notes, so it carries the same key signature. Count up to degree 6 and you have it."],
+["p","Krenz gives a shortcut alongside: degree 6 can be reached by going up six steps or down two, which on the guitar means three frets down the same string. Use the shortcut for speed once you can already derive it, not instead of deriving it. The counting is what explains why the signatures match; the shortcut explains nothing."],
+["q","Relative minor of E flat major?","C minor. E flat major is E flat, F, G, A flat, B flat, C - degree 6 is C. Both carry three flats."],
+["q","A piece has four flats and is in a minor key. Which minor key?","F minor. Four flats is A flat major, since the last flat is D flat and the flat before it is A flat. The relative minor starts on degree 6 of A flat major - A flat, B flat, C, D flat, E flat, F - so F minor."],
+["h","Derived fact two: the chords in a key"],
+["p","A **triad** is a three-note chord. Build one on any degree of the scale by taking that note, skipping one, taking the next, skipping one, taking the next. The note it is built from is the **root**."],
+["p","The interval from the root to the middle note is a **3rd**, and its size decides the chord's **quality** - the word for which flavour of chord it is. Four semitones makes it major and three makes it minor, a difference of one semitone."],
+["p","Do this on all seven degrees using only notes from the key and a pattern falls out that is the same in every major key: major, minor, minor, major, major, minor, diminished. Written in **Roman numerals** - the standard way of naming a chord by its degree rather than its letter - that is I, ii, iii, IV, V, vi and vii, with lower case marking the minor ones. **Diminished** means both the 3rd and the 5th are small, which is why the chord on degree 7 sounds unstable."],
+["p","Do not take the pattern on trust. Build it yourself in two or three keys and watch it appear, because the point is that it is a consequence rather than a rule. Murray Brown gives the reason: a triad's quality is decided by the 3rd above its root, and the fixed spacing of the major scale forces those thirds into that order."],
+["ex","The ii chord of D major","D major is D E F sharp G A B C sharp. Degree 2 is E. Skip F sharp, take G. Skip A, take B. So E G B. E up to G is three semitones, a minor 3rd, so the chord is E minor, which matches the pattern, since the second chord in any major key is minor."],
+["q","What is the V chord of B flat major, and what quality?","F major. B flat major is B flat, C, D, E flat, F, G, A. Degree 5 is F; stack thirds within the key and you get F, A, C. The fifth chord of any major key is major."],
+["q","You are in the key of A and a piece uses an F sharp minor chord. Which numeral is that?","vi. A major is A B C sharp D E F sharp G sharp, so F sharp is degree 6, and the sixth chord in a major key is minor."],
+["h","How to use the drills"],
+["p","The next chapter takes these three facts around the circle of fifths one key at a time, starting at C where there is nothing to remember. Each key adds a single accidental to the one before, and the drill asks scale degrees, relative minors, triad roots and key signatures in that key until they are automatic. Review steps at the end of each side mix the keys back together, because the point is not to be fluent in a key when you already know which key is coming."]
+],
+steps:[]};
+
+const CIRCLESTAGE={n:"Around the circle",tr:"Theory",
+why:"One key at a time, each adding a single accidental to the last.",
+lesson:[
+["h","Why this order"],
+["p","Twelve keys practised chromatically - C, C sharp, D - are twelve unrelated problems. Practised in fifths they are one problem twelve times, because each key shares six of its seven notes with the one before and differs by exactly one accidental. Arranged as a loop this is called the **circle of fifths**, and it is also the order the key signatures were built in, so the sharps and flats accumulate in their proper sequence as you go."],
+["p","C first, because it has no accidentals at all and every answer is a plain letter. Then G, one sharp. Then D, two. Work up the sharp side to B, then come back and take the flat side down from F. The two review steps recombine each side, and the final step mixes all twelve."],
+["h","How to answer, rather than recall"],
+["p","Each question in these drills has a derivation, and the derivation is the thing worth practising. Speed arrives on its own once the method is reliable; it does not arrive from guessing faster."],
+["ex","Scale degree","Say the scale from the tonic, on your fingers if that helps, and stop at the degree asked for. Do not jump - the jumping comes later, and it comes from having said the scale enough times."],
+["ex","Relative minor","Count to degree 6. Check it by asking whether both keys would carry the same accidentals; if they would not, the count went wrong."],
+["ex","Triad root","The numeral tells you the degree, so this is a scale-degree question wearing a disguise. The quality is given in the prompt so you can check it against the pattern - major, minor, minor, major, major, minor, diminished."],
+["ex","Last accidental","Sharps arrive F C G D A E B, flats arrive B E A D G C F. Count that many into the sequence and read off the last one. Three sharps means F, C, G, so the answer is G sharp."],
+["p","Each key plays its own major scale as you answer, ending on the note you chose, so the spelling and the sound attach to one another rather than staying separate skills."]
+],
+steps:KEYS.map(function(k,i){
+ const pos=i===0?"No accidentals at all, so every answer is a plain letter name.":
+  (k.sig+", and six of its seven notes are shared with "+KEYS[i-1].n+" major.");
+ return {id:"ky"+k.id,t:k.n+" major",l:pos,
+  w:"Scale degrees, the relative minor, triad roots and the key signature of "+k.n+
+   " major. "+(i===0?"Start here even if it feels trivial - the method you build on C is the method you will use on the keys that are not trivial.":
+   "Derive rather than recall: run the formula from "+k.n+" if you are unsure, and check that the accidentals match "+k.sig+"."),
+  d:"ky-"+k.id};})
+ .concat([
+ {id:"kySharp",t:"The sharp keys mixed",l:"C, G, D, A, E and B, shuffled together.",
+  w:"Fluency in a key while you know which key is coming is not fluency. This step removes that cue and mixes the six sharp-side keys, which is where the accidental order F C G D A E B stops being a list you recite and starts being something you use.",d:"ky-sharp"},
+ {id:"kyFlat",t:"The flat keys mixed",l:"F, B flat, E flat, A flat, D flat and G flat, shuffled together.",
+  w:"The same again on the flat side. Flats arrive B E A D G C F, the exact reverse of the sharps, and the read-off rule changes: the last flat is the 4th degree rather than the leading note.",d:"ky-flat"},
+ {id:"kyAll",t:"All twelve keys",l:"The whole circle, in any order, with no warning.",
+  w:"The end point. Every question here is one you have already answered in isolation; what is being tested now is whether you can get to the right key fast enough that the derivation still fits in the time you have. This is the state that makes the rest of the book readable, because worked examples stop being tied to C.",d:"ky-all"}])};
+
+/* Theory first, then ear, then sound. Scores are keyed by step id, so
+   reordering here never disturbs recorded progress. */
+STAGES.unshift(GROUNDWORK,CIRCLESTAGE);
+(function(){const nm=STAGES.filter(function(x){return x.n==="Naming the notes";})[0];
+ if(nm){nm.tr="Theory";STAGES.splice(STAGES.indexOf(nm),1);STAGES.splice(2,0,nm);}
+ STAGES.forEach(function(x){if(!x.tr)x.tr=(x.n==="An ear for sound")?"Sound":"Ear";});})();
+
+/* Nothing here is locked. The three tracks are meant to be run alongside one
+   another, and each carries its own progress marker to make that visible. */
+const TRACKWHY={Theory:"What the notes are called and how they are derived. No headphones needed, so this is the track for odd five minutes. Read Groundwork before anything else; after that, work through the keys at your own pace alongside the ear track.",
+ Ear:"Recognising sounds. Quiet room, headphones, short sessions. The first few chapters need no theory at all - start them today. The harmony chapters later on assume you can name the chords in a key, so let the theory track stay a little ahead of them.",
+ Sound:"Not what the notes are, but what has been done to them. Independent of both other tracks; take it whenever you like."};
 const ALLSTEPS=[];STAGES.forEach((st,si)=>st.steps.forEach(s=>{s.stage=si;ALLSTEPS.push(s);}));
 
 /* Build a runtime deck for a step. Stats stay under the base deck id. */
@@ -1451,6 +1694,12 @@ function stepDone(step){const s=stepStats(step);
 function currentStep(){
  for(let i=0;i<ALLSTEPS.length;i++)if(!stepDone(ALLSTEPS[i]))return ALLSTEPS[i];
  return ALLSTEPS[ALLSTEPS.length-1];}
+/* The tracks run alongside each other, so each keeps its own "you are here"
+   rather than sharing one pointer that would imply a single queue. */
+function trackPointers(){const m={};
+ ALLSTEPS.forEach(function(st){const tr=STAGES[st.stage].tr;
+  if(m[tr]===undefined&&!stepDone(st))m[tr]=st.stage;});
+ return m;}
 
 /* ------------------------------- the path ------------------------------- */
 /* First sentence, extended to the next one if the first is too short to say
@@ -1546,7 +1795,7 @@ function glossaryHTML(){
  return h+'</div></div>';}
 
 function pathHTML(){
- const cur=currentStep();
+ const cur=currentStep(), pt=trackPointers();
  const done=ALLSTEPS.filter(stepDone).length;
  /* Contents-page layout: one chapter open at a time, the rest collapsed to a
     single line, so the page stays roughly one screen however far you get. */
@@ -1562,18 +1811,26 @@ function pathHTML(){
    '<span class="suggest-why">'+esc(excerpt(cur.w))+'</span></button>'+
   '<h2 class="group-title">The path</h2>';
 
+ let lastTr=null;
  STAGES.forEach((st,si)=>{
+  if(st.tr!==lastTr){lastTr=st.tr;
+   h+='<div class="trackhead"><b>'+esc(st.tr)+'</b>'+esc(TRACKWHY[st.tr]||"")+'</div>';}
   const all=st.steps.length, dn=st.steps.filter(stepDone).length;
-  const finished=dn===all, here=si===cur.stage, isOpen=si===open;
+  /* A reading-only chapter has nothing to pass, so it gets neither a tick
+     nor a 0/0 count, which would both read as "already done". */
+  const readOnly=all===0;
+  const finished=!readOnly&&dn===all, here=pt[st.tr]===si, isOpen=si===open;
   h+='<button class="chapter'+(isOpen?" open":"")+(finished?" done":"")+(here?" here":"")+
    '" data-stage="'+si+'">'+
-   '<span class="mark">'+(finished?"\u2713":here?"\u25CF":"\u25CB")+'</span>'+
+   '<span class="mark">'+(readOnly?"\u25A1":finished?"\u2713":here?"\u25CF":"\u25CB")+'</span>'+
    '<span class="chnum">'+(si+1)+'</span>'+
    '<span class="chname">'+esc(st.n)+'</span>'+
-   '<span class="chcount">'+dn+'/'+all+'</span></button>';
+   '<span class="chcount">'+(readOnly?"reading":dn+'/'+all)+'</span></button>';
   if(!isOpen)return;
   h+='<section class="group chapterbody">'+
    '<p class="stagewhy">'+esc(st.why)+'</p>';
+  if(st.lesson)h+='<button class="readbtn" data-read="'+si+'">'+
+   '<b>Read the chapter</b>The theory in full, with worked examples and questions to test yourself</button>';
   st.steps.forEach(s=>{const ss=stepStats(s),ok=stepDone(s),now=s.id===cur.id;
    const touched=(S.started&&S.started[s.id])||ok;
    const part=!ss.ready;
@@ -1591,8 +1848,7 @@ function pathHTML(){
   '<div class="foot"><button class="ghost" data-go="glossary">Glossary</button>'+
   '<button class="ghost" data-go="progress">Where I stand</button></div>'+
   '<div class="foot"><button class="ghost" data-go="log">Log by hand</button>'+
-  '<button class="ghost" data-dim="1">'+(V.dim?"Brighten":"Dim further")+'</button></div>'+
-  '<div class="foot"><button class="ghost" data-export="1">Backup and restore</button></div>';
+  '<button class="ghost" data-export="1">Backup and restore</button></div>';
  return h+'</div>';}
 
 /* A/B roots: hold one root while you compare, then move on. */
@@ -1609,8 +1865,34 @@ function descPrefix(d){const k=d.kind;
  /* rhythm and sound decks key on their own kind: 5/4 and 5-over-2 would
     otherwise collide on the same short key. */
  if(["subdiv","metre","feel","poly","tempo","eqband","eqtype","eqq",
-     "bars","chordlen","tune","spell","spellch"].indexOf(k)>-1)return k;
+     "bars","chordlen","tune","spell","spellch","keyq"].indexOf(k)>-1)return k;
  return "pr";}
+/* **term** marks a technical word at its first appearance in the coursebook. */
+function tm(x){return esc(x).replace(/\*\*([^*]+)\*\*/g,'<b class="tm">$1</b>');}
+function lessonBlocks(ls){let h="";
+ ls.forEach(b=>{const k=b[0];
+  if(k==="h")h+='<h2>'+tm(b[1])+'</h2>';
+  else if(k==="p")h+='<p>'+tm(b[1])+'</p>';
+  else if(k==="ex")h+='<div class="ex"><b>Worked example &mdash; '+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
+  else if(k==="src")h+='<div class="src"><b>Who says so</b>'+tm(b[1])+'</div>';
+  else if(k==="q")h+='<details class="qa"><summary>'+tm(b[1])+'</summary>'+
+   '<p class="ans">'+tm(b[2])+'</p></details>';});
+ return h;}
+
+function readHTML(){
+ const si=V.readStage==null?0:V.readStage, st=STAGES[si];
+ let h='<div class="page"><button class="x standalone" data-go="path">back</button>'+
+  '<div class="eyebrow">Chapter '+(si+1)+'</div>'+
+  '<h1 class="title">'+esc(st.n)+'</h1>'+
+  '<p class="sub">'+esc(st.why)+'</p>'+
+  '<button class="glosslink" data-go="glossary">Not sure of a word? Glossary</button>'+
+  '<div class="lsn">'+lessonBlocks(st.lesson)+'</div>'+
+  '<h2 class="group-title">Now take it to the ear</h2>'+
+  '<p class="note" style="margin-top:0">Reading it is half of it. These are the exercises this chapter was written for.</p>';
+ st.steps.forEach(s=>{h+='<button class="readbtn" data-open="'+s.id+'"><b>'+
+  esc(stepDone(s)?"Passed":"Exercise")+'</b>'+esc(s.t)+'</button>';});
+ return h+'</div>';}
+
 function stepHTML(){
  const step=ALLSTEPS.filter(s=>s.id===V.stepId)[0];
  const d=stepDeck(step),ss=stepStats(step);
@@ -1639,7 +1921,7 @@ function stepHTML(){
   h+='<div class="ablabel">'+esc(q.label)+'</div>';}
 
  /* the theory behind this step */
- const naming=(d.kind==="spell"||d.kind==="spellch");
+ const naming=(d.kind==="spell"||d.kind==="spellch"||d.kind==="keyq");
  if(!naming){
  h+='<h2 class="group-title">Each sound in detail</h2><div class="tcards">';
  d.opts.forEach(o=>{
@@ -1680,9 +1962,9 @@ const TARGET=20;
 
 /* ================================ STATE ================================= */
 let V={view:"path",deck:null,q:null,wrong:[],first:true,got:0,asked:0,clean:0,
- study:false,revealed:false,dim:false,ring:false,openMod:null,showViz:false,
+ study:false,revealed:false,ring:false,openMod:null,showViz:false,
  openCat:null,learnCat:0,learnKey:null,learnRoot:0,learnHow:"up",
- stepId:null,abKey:null,abRoot:57,confirmReset:null,openStage:null};
+ stepId:null,abKey:null,abRoot:57,confirmReset:null,openStage:null,readStage:null};
 let ringT=null;
 const el=()=>document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -1705,7 +1987,9 @@ function answer(k){if(!V.q||V.wrong.indexOf(k)>-1)return;
   const b=document.querySelector('[data-opt="'+k+'"]');if(b)b.classList.add("hit");
   if(!V.study&&V.got>=TARGET){kill();S.sessions++;save();V.view="done";render();return;}
   if(!V.study&&S.vizPractice&&vizKind(V.deck)){V.showViz=true;V.revealed=true;render();
-   setTimeout(nextQ,1100);}else setTimeout(nextQ,420);}
+   setTimeout(nextQ,1100);}
+  else if(V.study){V.revealed=true;render();setTimeout(nextQ,700);}
+  else setTimeout(nextQ,420);}
  else{if(V.first&&!V.study)record(V.deck.id+":"+V.q.answer,false);
   V.first=false;V.wrong.push(k);if(V.study)V.revealed=true;render();}}
 
@@ -1804,12 +2088,13 @@ function importProgress(ev){const f=ev.target.files[0];if(!f)return;
    must leave you where you were standing. */
 let lastPage=null;
 function pageKey(){return V.view+"|"+(V.stepId||"")+"|"+(V.learnCat)+(V.learnKey||"");}
-function render(){document.body.classList.toggle("dim",V.dim);
+function render(){
  const key=pageKey(), same=(key===lastPage);
  const y=same?(window.scrollY||window.pageYOffset||0):0;
  el().innerHTML={home:homeHTML,drill:drillHTML,done:doneHTML,
   progress:progressHTML,log:logHTML,learn:learnHTML,learnItem:learnItemHTML,
-  path:pathHTML,step:stepHTML,backup:backupHTML,glossary:glossaryHTML}[V.view]();
+  path:pathHTML,step:stepHTML,backup:backupHTML,glossary:glossaryHTML,
+  read:readHTML}[V.view]();
  lastPage=key;
  window.scrollTo(0,y);}
 
@@ -1843,8 +2128,6 @@ function homeHTML(){
   '<div class="foot"><button class="ghost" data-go="glossary">Glossary</button>'+
   '<button class="ghost" data-go="progress">Where I stand</button></div>'+
   '<div class="foot"><button class="ghost" data-go="log">Log by hand</button>'+
-  '<button class="ghost" data-dim="1">'+(V.dim?"Brighten":"Dim further")+'</button></div>'+
-  '<div class="foot"><button class="ghost" data-dim="1">'+(V.dim?"Brighten":"Dim further")+'</button>'+
   '<button class="ghost" data-export="1">Backup and restore</button></div>'+
   '<div class="foot"><button class="ghost" data-viz="1">Keyboard in practice: '+
   (S.vizPractice?"on":"off")+'</button></div>'+
@@ -1864,8 +2147,9 @@ function drillHTML(){const d=V.deck;
   '<button class="lamp'+(V.ring?" on":"")+'" id="lamp" data-replay="1">'+
   '<span class="lamp-glow"></span><span class="lamp-text">play again</span></button>';
  const seeViz=V.study||V.showViz;
- if(seeViz)h+=vizHTML(V.deck,V.q);
- if((V.study&&V.revealed)||V.showViz)h+='<div class="reveal">'+esc(V.q.label)+'</div>';
+ const told=(V.study&&V.revealed)||V.showViz;
+ if(seeViz)h+=vizHTML(V.deck,V.q,told);
+ if(told)h+='<div class="reveal">'+esc(V.q.label)+'</div>';
  else if(!V.study&&!V.first)h+='<div class="reveal muted">Try again</div>';
  h+='<div class="keys cols-'+d.cols+'">';
  d.opts.forEach(o=>{const dead=V.wrong.indexOf(o.k)>-1;
@@ -1990,7 +2274,6 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   var st2=ALLSTEPS.filter(function(x){return x.id===t.dataset.study})[0];
   if(!S.started)S.started={};S.started[st2.id]=1;save();
   startDeck(stepDeck(st2),true);return;}
- if(t.dataset.dim){V.dim=!V.dim;render();return;}
  if(t.dataset.viz){S.vizPractice=S.vizPractice?0:1;save();render();return;}
  if(t.dataset.export){V.view="backup";render();return;}
  if(t.dataset.bk==="share"){shareBackup();return;}
@@ -2002,6 +2285,10 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   V.openMod=V.openMod===i?null:i;render();return;}
  if(t.dataset.rate){const id=t.dataset.rate;S.manual[id]=((S.manual[id]||0)+1)%6;save();
   t.className="chip r"+S.manual[id];t.textContent=WORDS[S.manual[id]];return;}
+ if(t.dataset.read!==undefined&&t.dataset.read!==""){kill();clearViz();
+  V.readStage=+t.dataset.read;V.view="read";render();return;}
+ if(t.dataset.open){kill();clearViz();V.stepId=t.dataset.open;V.abKey=null;
+  V.view="step";render();return;}
  if(t.dataset.go){kill();clearViz();V.view=t.dataset.go;render();return;}
  if(t.dataset.opt){answer(t.dataset.opt);return;}});
 function learnPlay(){const cat=LEARN[V.learnCat];
