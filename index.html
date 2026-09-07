@@ -36,6 +36,15 @@ body{
 svg.piano rect.hl{stroke:var(--amber);stroke-width:2.2}
 svg.piano rect.wk.hl{fill:var(--amber);fill-opacity:.30}
 svg.piano rect.bk.hl{fill:var(--amber);fill-opacity:.55}
+.typed{display:flex;gap:8px;margin:18px 0 0}
+.tinput{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:7px;
+ color:var(--ink);font:inherit;font-size:22px;font-weight:600;text-align:center;
+ padding:14px 10px;min-width:0}
+.tinput:focus{outline:none;border-color:var(--amber)}
+.tinput::placeholder{color:var(--muted);font-size:15px;font-weight:400}
+.tgo{width:auto;flex:0 0 96px}
+.tmsg{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--ember)}
+.thint{margin-top:14px}
 .keytab{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 6px}
 .ktr{display:grid;grid-template-columns:44px 1fr 52px 1.5fr;align-items:center;
  padding:9px 12px;border-top:1px solid var(--line);font-size:14px}
@@ -782,13 +791,13 @@ function buildQuestion(deck,force,fixedRoot){
   const types=["deg","rel","tri"]; if(k.last)types.push("last");
   const ty=force?"deg":types[Math.floor(Math.random()*types.length)];
   let ans,prompt,di=0;
+  let need=null,okq=null;
   if(ty==="deg"){di=1+Math.floor(Math.random()*6);
    ans=k.sc[di];prompt="The "+ORD[di]+" degree of "+k.n+" major";}
-  else if(ty==="rel"){ans=k.rel;di=5;
-   prompt="The relative minor of "+k.n+" major is \u2026 minor";}
-  else if(ty==="tri"){di=Math.floor(Math.random()*7);
-   ans=k.sc[di];prompt="The root of the "+KROMAN[di]+" chord in "+k.n+
-    " major (it will be "+TRIQ[di]+")";}
+  else if(ty==="rel"){ans=k.rel;di=5;okq="minor";
+   prompt="The relative minor of "+k.n+" major";}
+  else if(ty==="tri"){di=Math.floor(Math.random()*7);need=TRIQ[di];
+   ans=k.sc[di];prompt="The "+KROMAN[di]+" chord of "+k.n+" major";}
   else {ans=k.last;di=k.sc.indexOf(k.last);if(di<0)di=6;
    prompt="The last "+(k.sig.indexOf("sharp")>-1?"sharp":"flat")+
     " in the key signature of "+k.n+" major";}
@@ -797,7 +806,8 @@ function buildQuestion(deck,force,fixedRoot){
   for(let i=0;i<8;i++)t.push({m:base+(i<7?MAJOFF[i]:12),t:i*sp,d:0.62,v:0.10});
   /* The chosen degree, in the octave the scale was just played in, after it ends. */
   t.push({m:base+MAJOFF[di%7],t:8*sp+0.30,d:1.8,v:0.26,hl:1});
-  return{answer:ans,plan:{tones:t},label:ans,prompt:prompt};
+  return{answer:ans,plan:{tones:t},label:ans+(need||okq?" "+(need||okq):""),
+   prompt:prompt,needQual:need,okQual:need||okq};
  }
  if(K==="spell"){
   if(force){const pc=+force;return{answer:force,plan:{tones:[{m:60+pc,t:0,d:1.8}]},
@@ -911,9 +921,10 @@ function vizKind(deck){
 /* --- piano ------------------------------------------------------------- */
 function pianoHTML(tones,reveal){
  if(!tones.length)return"";
- /* The highlight marks the answer, so it is withheld until the answer is out. */
- if(reveal===false)tones=tones.map(function(t){
-  if(!t.hl)return t;const c={};for(const k in t)c[k]=t[k];c.hl=0;return c;});
+ /* t.hl does two jobs: it keeps the tone out of the numbering, and it marks
+    the key. Concealment must only suppress the second, because clearing the
+    flag would turn the answer back into a numbered ninth note. */
+ const show=reveal!==false;
  let lo=Math.min.apply(null,tones.map(t=>t.m)),hi=Math.max.apply(null,tones.map(t=>t.m));
  lo=Math.floor((lo-1)/12)*12; hi=Math.ceil((hi+2)/12)*12-1;
  while(hi-lo>47)hi-=12;
@@ -935,13 +946,13 @@ function pianoHTML(tones,reveal){
   info[t.m]={t:t.t,d:t.d||1,n:melodic?times.indexOf(t.t)+1:0,hl:prev?prev.hl:0};});
  let s='<svg class="piano" viewBox="0 0 '+total+' '+H+'" preserveAspectRatio="xMidYMid meet">';
  whites.forEach(k=>{const a=info[k.m];
-  s+='<rect class="wk'+(a?" act":"")+(a&&a.hl?" hl":"")+'" x="'+k.x+'" y="0" width="'+(W-1.5)+'" height="'+H+
+  s+='<rect class="wk'+(a?" act":"")+(a&&a.hl&&show?" hl":"")+'" x="'+k.x+'" y="0" width="'+(W-1.5)+'" height="'+H+
    '" rx="2"'+(a?' data-t="'+a.t+'" data-d="'+a.d+'"':"")+'/>';
   if(k.pc===0)s+='<text class="oct" x="'+(k.x+W/2-0.75)+'" y="'+(H-7)+'">C'+
    (Math.floor(k.m/12)-1)+'</text>';
   if(a&&a.n)s+='<text class="ord" x="'+(k.x+W/2-0.75)+'" y="'+(H-26)+'">'+a.n+'</text>';});
  blacks.forEach(k=>{const a=info[k.m];
-  s+='<rect class="bk'+(a?" act":"")+(a&&a.hl?" hl":"")+'" x="'+k.x+'" y="0" width="'+BW+'" height="'+BH+
+  s+='<rect class="bk'+(a?" act":"")+(a&&a.hl&&show?" hl":"")+'" x="'+k.x+'" y="0" width="'+BW+'" height="'+BH+
    '" rx="2"'+(a?' data-t="'+a.t+'" data-d="'+a.d+'"':"")+'/>';
   if(a&&a.n)s+='<text class="ordb" x="'+(k.x+BW/2)+'" y="'+(BH-8)+'">'+a.n+'</text>';});
  return s+'</svg>';
@@ -1904,6 +1915,52 @@ function readHTML(){
   esc(stepDone(s)?"Passed":"Exercise")+'</b>'+esc(s.t)+'</button>';});
  return h+'</div>';}
 
+/* Typed answers: accept F#, f sharp, F\u266f, Bb, b flat, and so on, and
+   normalise to the app's own spelling so comparison is exact. */
+const PCLET={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+/* Levenshtein, capped: "majr" and "minro" should land, "major"/"minor" are
+   two edits apart so a cap of one keeps them from collapsing into each other. */
+function lev(a,b){const m=a.length,n=b.length,d=[];
+ for(let i=0;i<=m;i++){d[i]=[];d[i][0]=i;}
+ for(let j=0;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,
+   d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])
+   d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}
+ return d[m][n];}
+const QSHORT={maj:"major",ma:"major",mj:"major",
+ min:"minor",mi:"minor",m:"minor",mn:"minor",
+ dim:"diminished",dm:"diminished",d:"diminished","\u00b0":"diminished",o:"diminished"};
+function normQual(x){if(!x)return null;
+ const t=x.replace(/[^a-z\u00b0]/g,"");
+ if(!t)return null;
+ if(QSHORT[t])return QSHORT[t];
+ if(lev(t,"major")<=1)return "major";
+ if(lev(t,"minor")<=1)return "minor";
+ if(lev(t,"diminished")<=2)return "diminished";
+ return null;}
+/* Splits "Bbmaj", "b flat major", "F#m" into note and quality. The accidental
+   is taken only when the character after the letter is # or b, so "bmajor"
+   reads as B major while "bbmajor" reads as B flat major. */
+function parseAnswer(x){
+ const t=(x||"").toLowerCase().replace(/[\s.\-_]/g,"")
+  .replace(/sharps?|\u266f/g,"#").replace(/flats?|\u266d/g,"b")
+  .replace(/natural/g,"");
+ const m=t.match(/^([a-g])(#|b)?(.*)$/);
+ if(!m)return null;
+ return {note:m[1].toUpperCase()+(m[2]==="#"?"\u266f":m[2]==="b"?"\u266d":""),
+  qual:m[3]?normQual(m[3]):null, junk:!!(m[3]&&!normQual(m[3]))};}
+function normNote(x){
+ let t=(x||"").toLowerCase().replace(/[\s.]/g,"")
+  .replace(/sharps?|\u266f/g,"#").replace(/flats?|\u266d/g,"b")
+  .replace(/natural/g,"");
+ const m=t.match(/^([a-g])(#|b)?$/);
+ if(!m)return null;
+ return m[1].toUpperCase()+(m[2]==="#"?"\u266f":m[2]==="b"?"\u266d":"");}
+function notePc(n){if(!n)return -1;
+ return (PCLET[n[0]]+(n.indexOf("\u266f")>-1?1:n.indexOf("\u266d")>-1?-1:0)+12)%12;}
+
 function keyTableHTML(d){
  const ks=d.keys.map(keyById);
  if(ks.length===1){const k=ks[0];
@@ -2007,7 +2064,8 @@ const TARGET=20;
 let V={view:"path",deck:null,q:null,wrong:[],first:true,got:0,asked:0,clean:0,
  study:false,revealed:false,ring:false,openMod:null,showViz:false,
  openCat:null,learnCat:0,learnKey:null,learnRoot:0,learnHow:"up",
- stepId:null,abKey:null,abRoot:57,confirmReset:null,openStage:null,readStage:null};
+ stepId:null,abKey:null,abRoot:57,confirmReset:null,openStage:null,readStage:null,
+ typed:"",msg:""};
 let ringT=null;
 const el=()=>document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -2021,9 +2079,35 @@ function paintLamp(){const l=document.getElementById("lamp");if(!l)return;
  l.classList.toggle("on",V.ring);
  l.querySelector(".lamp-text").textContent=V.ring?"listening":"play again";}
 function nextQ(){clearViz();V.q=buildQuestion(V.deck);V.wrong=[];V.first=true;V.revealed=false;V.showViz=false;
+ V.typed="";V.msg="";
  render();setTimeout(sound,180);}
 function startDeck(d,study){V.deck=d;V.study=study;V.got=0;V.asked=0;V.clean=0;
  V.view="drill";nextQ();}
+function submitTyped(){
+ const box=document.getElementById("tin"), raw=box?box.value:"";
+ const need=V.q.needQual, p=parseAnswer(raw);
+ /* Unreadable or incomplete input is not a wrong answer, so it is not scored -
+    the drill just asks again. Only a real, complete guess counts. */
+ if(!p){V.msg=raw.trim()?"That is not a note name. Try something like A, F# or Bb.":
+   "Type a note name first.";V.typed=raw;render();return;}
+ if(p.junk){V.msg="I could not read \u201c"+raw.trim()+"\u201d. Major, minor and "+
+   "diminished can be shortened to maj, m and dim.";V.typed=raw;render();return;}
+ if(need&&!p.qual){V.msg="Name the quality too \u2014 is it major, minor or diminished?";
+  V.typed=raw;render();return;}
+ const wantQ=V.q.okQual;
+ if(p.qual&&wantQ&&p.qual!==wantQ&&p.note===V.q.answer){
+  V.msg="The root is right, but "+V.q.answer+" is not "+p.qual+" in this key. "+
+   "Stack thirds on it using only notes from the key and check the lower interval.";
+  V.typed="";answer(p.note);return;}
+ if(p.note===V.q.answer&&(!need||p.qual===need)){V.msg="";V.typed="";answer(p.note);return;}
+ if(need&&p.note===V.q.answer&&p.qual!==need)
+  V.msg="The root is right, but "+V.q.answer+" is not "+p.qual+" in this key. "+
+   "Stack thirds on it using only notes from the key and check the lower interval.";
+ else if(notePc(p.note)===notePc(V.q.answer))
+  V.msg=p.note+" is the right pitch but the wrong spelling in this key. "+
+   "Each letter is used once.";
+ else V.msg="Not "+p.note+". Work the scale up from the tonic and try again.";
+ V.typed="";answer(p.note);}
 function answer(k){if(!V.q||V.wrong.indexOf(k)>-1)return;
  if(k===V.q.answer){if(V.first&&!V.study){record(V.deck.id+":"+V.q.answer,true);V.clean++;}
   V.got++;V.asked++;
@@ -2139,7 +2223,13 @@ function render(){
   path:pathHTML,step:stepHTML,backup:backupHTML,glossary:glossaryHTML,
   read:readHTML}[V.view]();
  lastPage=key;
- window.scrollTo(0,y);}
+ window.scrollTo(0,y);
+ /* Re-rendering replaces the box, so focus and caret have to be put back or
+    every question would need an extra tap before typing. */
+ if(V.view==="drill"&&V.deck&&V.deck.kind==="keyq"&&!V.study){
+  const box=document.getElementById("tin");
+  if(box){try{box.focus({preventScroll:true});
+   box.setSelectionRange(box.value.length,box.value.length);}catch(e){}}}}
 
 function homeHTML(){
  const sc=DECKS.map(d=>({d:d,s:deckStats(d)}));
@@ -2194,6 +2284,21 @@ function drillHTML(){const d=V.deck;
  if(seeViz)h+=vizHTML(V.deck,V.q,told);
  if(told)h+='<div class="reveal">'+esc(V.q.label)+'</div>';
  else if(!V.study&&!V.first)h+='<div class="reveal muted">Try again</div>';
+ if(d.kind==="keyq"){
+  /* Options in scale order would answer a degree question by position alone,
+     so the note has to be produced rather than picked out of a list. */
+  h+='<div class="typed">'+
+   '<input id="tin" class="tinput" type="text" autocomplete="off" autocorrect="off"'+
+   ' autocapitalize="characters" spellcheck="false" enterkeyhint="go"'+
+   ' placeholder="type the note" value="'+esc(V.typed||"")+'">'+
+   '<button class="primary tgo" data-submit="1">Check</button></div>';
+  if(V.msg)h+='<div class="tmsg">'+esc(V.msg)+'</div>';
+  h+='<p class="note thint">'+(V.q.needQual
+   ?'Note and quality, like G major, F#m or Bb dim. Spelling need not be exact.'
+   :'Letter name only, with an accidental if it needs one. F#, Bb, f sharp and '+
+    'b flat are all understood.')+'</p>';
+  if(V.study&&!V.revealed)h+='<button class="ghost wide" data-tellme="1">Show me</button>';
+  return h+'<button class="skip" data-skip="1">skip this one</button></div>';}
  h+='<div class="keys cols-'+d.cols+'">';
  d.opts.forEach(o=>{const dead=V.wrong.indexOf(o.k)>-1;
   h+='<button class="key'+(dead?" dead":"")+'" data-opt="'+o.k+'"'+(dead?" disabled":"")+'>'+
@@ -2272,6 +2377,9 @@ document.addEventListener("input",function(e){
     if(n.classList.contains("gentry")&&n.style.display!=="none"){any=true;break;}
     n=n.nextElementSibling;}
    h.style.display=any?"":"none";});}});
+document.addEventListener("keydown",function(e){
+ if(e.key!=="Enter"||!e.target||e.target.id!=="tin")return;
+ e.preventDefault();submitTyped();});
 document.addEventListener("change",e=>{if(e.target.id==="imp")importProgress(e);});
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
  if(t.dataset.start&&DECKS.filter(x=>x.id===t.dataset.start).length){
@@ -2332,7 +2440,10 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   V.readStage=+t.dataset.read;V.view="read";render();return;}
  if(t.dataset.open){kill();clearViz();V.stepId=t.dataset.open;V.abKey=null;
   V.view="step";render();return;}
+ if(t.dataset.submit){submitTyped();return;}
+ if(t.dataset.tellme){V.revealed=true;V.msg="";render();return;}
  if(t.dataset.go){kill();clearViz();V.view=t.dataset.go;render();return;}
+
  if(t.dataset.opt){answer(t.dataset.opt);return;}});
 function learnPlay(){const cat=LEARN[V.learnCat];
  const item=cat.items.filter(i=>i.k===V.learnKey)[0];
