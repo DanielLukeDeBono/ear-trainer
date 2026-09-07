@@ -36,6 +36,17 @@ body{
 svg.piano rect.hl{stroke:var(--amber);stroke-width:2.2}
 svg.piano rect.wk.hl{fill:var(--amber);fill-opacity:.30}
 svg.piano rect.bk.hl{fill:var(--amber);fill-opacity:.55}
+.keytab{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 6px}
+.ktr{display:grid;grid-template-columns:44px 1fr 52px 1.5fr;align-items:center;
+ padding:9px 12px;border-top:1px solid var(--line);font-size:14px}
+.ktr.krev{grid-template-columns:56px 1.1fr 1.2fr}
+.ktr:first-child{border-top:0}
+.ktrh{background:var(--surface);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+ color:var(--muted)}
+.kdeg{color:var(--muted);font-variant-numeric:tabular-nums}
+.knote{color:var(--amber);font-weight:600}
+.krom{color:var(--muted);font-size:12.5px}
+.kqual{color:var(--text);font-size:13.5px}
 .readbtn{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--amber);
  border-radius:7px;padding:12px 14px;margin:0 0 14px;color:var(--amber);font:inherit;font-size:13.5px;cursor:pointer}
 .readbtn b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
@@ -1893,6 +1904,33 @@ function readHTML(){
   esc(stepDone(s)?"Passed":"Exercise")+'</b>'+esc(s.t)+'</button>';});
  return h+'</div>';}
 
+function keyTableHTML(d){
+ const ks=d.keys.map(keyById);
+ if(ks.length===1){const k=ks[0];
+  let h='<h2 class="group-title">'+esc(k.n)+' major written out</h2>'+
+   '<p class="note abnote" style="margin-top:0">Every question in this step is answered '+
+   'from this table. Derive it rather than read it off, and use this only to check.</p>'+
+   '<div class="keytab"><div class="ktr ktrh"><span>Deg</span><span>Note</span>'+
+   '<span>Chord</span><span>Quality</span></div>';
+  k.sc.forEach(function(n,i){
+   h+='<div class="ktr"><span class="kdeg">'+(i+1)+'</span><span class="knote">'+esc(n)+
+    '</span><span class="krom">'+esc(KROMAN[i])+'</span><span class="kqual">'+
+    esc(n+' '+TRIQ[i])+'</span></div>';});
+  h+='</div><div class="facts">'+
+   factRow("Key signature",esc(k.sig))+
+   (k.last?factRow("Last accidental",esc(k.last)):"")+
+   factRow("Relative minor",esc(k.rel)+" minor")+
+   factRow("Leading note",esc(k.sc[6]))+'</div>';
+  return h;}
+ let h='<h2 class="group-title">The keys in this step</h2>'+
+  '<p class="note abnote" style="margin-top:0">'+ks.length+
+  ' keys, mixed. If one of them is still slow on its own, go back to its own step first.</p>'+
+  '<div class="keytab"><div class="ktr ktrh krev"><span>Key</span><span>Signature</span>'+
+  '<span>Relative minor</span></div>';
+ ks.forEach(function(k){h+='<div class="ktr krev"><span class="knote">'+esc(k.n)+
+  '</span><span>'+esc(k.sig)+'</span><span>'+esc(k.rel)+' minor</span></div>';});
+ return h+'</div>';}
+
 function stepHTML(){
  const step=ALLSTEPS.filter(s=>s.id===V.stepId)[0];
  const d=stepDeck(step),ss=stepStats(step);
@@ -1904,7 +1942,11 @@ function stepHTML(){
   '<div class="actions"><button class="primary" data-drill="'+step.id+'">Drill it</button>'+
   '<button class="ghost half" data-study="'+step.id+'">Study mode</button></div>';
 
- /* A/B compare: every option, same root, on demand */
+ /* A key deck has no "options" to compare - the key is the subject, not one of
+    several sounds - so it gets the key written out instead. Sound stays in
+    study and drill, where it is attached to an answer. */
+ if(d.kind==="keyq"){h+=keyTableHTML(d);}
+ else{
  const pitched=abPitched(d);
  h+='<h2 class="group-title">Hear them side by side</h2>'+
   '<p class="listen">'+esc(step.l)+'</p>'+
@@ -1919,6 +1961,7 @@ function stepHTML(){
  if(V.abKey){const q=buildQuestion(d,V.abKey,V.abRoot);
   if(vizKind(d))h+=vizHTML(d,q);
   h+='<div class="ablabel">'+esc(q.label)+'</div>';}
+ }
 
  /* the theory behind this step */
  const naming=(d.kind==="spell"||d.kind==="spellch"||d.kind==="keyq");
