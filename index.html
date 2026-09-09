@@ -29,6 +29,13 @@ body{
 .title{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:600;font-size:38px;line-height:1.03;letter-spacing:-.01em;margin:0 0 14px;text-transform:uppercase}
 .sub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 26px}
 .note{color:var(--muted);font-size:13px;line-height:1.55;margin:22px 0 0}
+.nextup{display:block;width:100%;text-align:left;background:var(--amber);border:none;
+ border-radius:9px;padding:15px 16px;margin:6px 0 4px;color:#1A1208;font:inherit;cursor:pointer}
+.nextup b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+ opacity:.62;margin-bottom:5px;font-weight:700}
+.nuname{display:block;font-size:19px;font-weight:600;line-height:1.2}
+.nuwhy{display:block;font-size:12px;opacity:.7;margin-top:4px}
+.nualt{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0 0 4px}
 .trackhead{margin:26px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
 .trackhead b{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
  color:var(--amber);font-weight:600;margin-bottom:4px}
@@ -45,10 +52,29 @@ svg.piano rect.bk.hl{fill:var(--amber);fill-opacity:.55}
 .tgo{width:auto;flex:0 0 96px}
 .tmsg{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--ember)}
 .thint{margin-top:14px}
+.work{margin:20px 0 0;text-align:center}
+.work span{display:block;color:var(--muted);font-size:13.5px;line-height:1.75;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.work b{display:block;margin-top:10px;color:var(--amber);font-size:30px;font-weight:600}
+.tellme{display:block;margin:14px auto 0;background:none;border:1px solid var(--line);
+ border-radius:7px;color:var(--muted);font:inherit;font-size:13px;padding:10px 18px;
+ cursor:pointer}
+.tellme:active{border-color:var(--amber);color:var(--amber)}
+.ktr.kwk{grid-template-columns:1fr 90px 62px;gap:10px}
+.wbar{height:5px;background:rgba(237,224,208,.09);border-radius:3px;overflow:hidden}
+.wfill{display:block;height:100%;border-radius:3px;background:var(--amber)}
+.wfill.ok{background:var(--moss)}
+.wfill.mid{background:var(--amber)}
+.wfill.bad{background:var(--ember)}
+.wnum{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+ text-align:right;color:var(--muted)}
+.wnum.thin{font-size:10.5px;opacity:.75}
 .keytab{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 6px}
 .ktr{display:grid;grid-template-columns:44px 1fr 52px 1.5fr;align-items:center;
  padding:9px 12px;border-top:1px solid var(--line);font-size:14px}
 .ktr.krev{grid-template-columns:56px 1.1fr 1.2fr}
+.ktr.kiv{grid-template-columns:1.5fr 46px 46px 46px}
+.ktr.kiv3{grid-template-columns:1.6fr 72px 84px}
 .ktr:first-child{border-top:0}
 .ktrh{background:var(--surface);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
  color:var(--muted)}
@@ -56,12 +82,57 @@ svg.piano rect.bk.hl{fill:var(--amber);fill-opacity:.55}
 .knote{color:var(--amber);font-weight:600}
 .krom{color:var(--muted);font-size:12.5px}
 .kqual{color:var(--text);font-size:13.5px}
+.okwrap{margin:0 0 18px}
+svg.oct{width:100%;height:auto;display:block}
+svg.oct text,svg.cof text{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+svg.oct .okw{fill:#E4D8C0;stroke:#0F0B08;stroke-width:1.5}
+svg.oct .okb{fill:#191210;stroke:#0F0B08;stroke-width:1.5}
+svg.oct .okw.on{fill:var(--amber)}
+svg.oct .okw.off{fill:#4A4038}
+svg.oct .okb.on{fill:#9A6415;stroke:var(--amber);stroke-width:2.5}
+svg.oct .okl{fill:#3A2A18;font-size:34px;font-weight:600;text-anchor:middle}
+svg.oct .okl.on{fill:#1A1208}
+svg.oct .okl.off{fill:#8B8078}
+svg.oct .okd{fill:#1A1208;font-size:30px;font-weight:700;text-anchor:middle}
+svg.oct .okbl{fill:var(--amber);font-size:25px;font-weight:600;text-anchor:middle}
+svg.oct .okbd{fill:#F6E2BC;font-size:25px;font-weight:700;text-anchor:middle}
+svg.oct .okj{stroke:var(--amber);stroke-width:5;stroke-dasharray:11 8}
+svg.oct .okc{fill:var(--amber);font-size:32px;font-weight:600;text-anchor:middle}
+svg.oct .okc2{fill:var(--muted);font-size:26px;text-anchor:middle}
+svg.oct .okmid{fill:var(--muted);font-size:24px;text-anchor:middle;letter-spacing:.06em}
+svg.cof{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+svg.cof .cfring{fill:none;stroke:var(--line);stroke-width:42}
+svg.cof .cfmaj{fill:var(--amber);font-size:18px;font-weight:600;text-anchor:middle}
+svg.cof .cfsig{fill:var(--muted);font-size:12px;text-anchor:middle}
+svg.cof .cfmin{fill:var(--ink);font-size:14px;text-anchor:middle;opacity:.75}
+svg.cof .cfc{fill:var(--muted);font-size:12px;text-anchor:middle;letter-spacing:.12em;
+ text-transform:uppercase}
+svg.cof .cfc2{fill:var(--muted);font-size:12px;text-anchor:middle;letter-spacing:.12em;
+ text-transform:uppercase}
 .readbtn{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--amber);
  border-radius:7px;padding:12px 14px;margin:0 0 14px;color:var(--amber);font:inherit;font-size:13.5px;cursor:pointer}
 .readbtn b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.readbtn.golink{background:var(--amber);border-color:var(--amber);color:#1A1208;
+ font-weight:600;margin-top:24px}
+.readbtn.golink b{opacity:.6}
 .lsn h2{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:600;
  margin:30px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .lsn p{font-size:15px;line-height:1.62;margin:0 0 15px}
+.lul{margin:0 0 15px;padding:0 0 0 18px}
+.lul li{font-size:15px;line-height:1.62;margin:0 0 9px;padding-left:4px}
+.lul li::marker{color:var(--amber)}
+.accord{margin:0 0 16px}
+.accrow{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px}
+.acclab{flex:0 0 52px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+ color:var(--muted);padding-top:9px}
+.accseq{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.accchip{position:relative;min-width:40px;text-align:center;background:var(--surface);
+ border:1px solid var(--amber);border-radius:6px;padding:14px 7px 7px;
+ color:var(--amber);font-weight:600;font-size:15px}
+.accchip.flat{border-color:var(--line);color:var(--ink)}
+.accchip b{position:absolute;top:2px;left:0;right:0;font-size:9px;font-weight:400;
+ color:var(--muted);opacity:.8}
+.accnote{color:var(--muted);font-size:13px;line-height:1.55;margin:2px 0 0}
 .tm{color:var(--amber);font-weight:600}
 .lsn .ex{background:var(--surface);border-left:3px solid var(--amber);border-radius:0 7px 7px 0;
  padding:12px 14px;margin:0 0 15px}
@@ -70,6 +141,11 @@ svg.piano rect.bk.hl{fill:var(--amber);fill-opacity:.55}
 .lsn .src{border:1px dashed var(--line);border-radius:7px;padding:11px 13px;margin:0 0 15px;
  font-size:13px;line-height:1.55;color:var(--muted)}
 .lsn .src b{color:var(--amber);letter-spacing:.14em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:5px}
+.pickgrid{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.pickbtn{background:var(--surface);border:1px solid var(--line);border-radius:7px;
+ padding:9px 13px;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.pickbtn.on{background:rgba(232,163,61,.16);border-color:var(--amber);color:var(--amber);
+ font-weight:600}
 .qa{background:var(--surface);border:1px solid var(--line);border-radius:7px;margin:0 0 10px}
 .qa summary{padding:12px 14px;cursor:pointer;font-size:14.5px;line-height:1.5;list-style:none}
 .qa summary::-webkit-details-marker{display:none}
@@ -256,7 +332,6 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
  color:var(--amber);font-weight:600;margin-bottom:7px}
 .apptitle{flex:1;margin:0;font-family:Oswald,"Arial Narrow",Impact,sans-serif;
  font-weight:600;font-size:27px;line-height:1;letter-spacing:.01em;text-transform:uppercase}
-.tally{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted)}
 .actions{display:flex;gap:8px;margin:0 0 26px}
 .actions .primary{flex:2;margin-top:0}
 .actions .half{flex:1;padding:17px 6px}
@@ -581,9 +656,30 @@ const KEYS=[
 {id:"F", n:"F", pc:5,  sig:"1 flat", last:"B\u266d", rel:"D",
  sc:["F","G","A","B\u266d","C","D","E"]}];
 const MAJOFF=[0,2,4,5,7,9,11];
+/* Every pair of degrees inside a major scale, as semitone distances. The shape
+   is the same in every key, so this is computed once. Pairs are kept per
+   interval so a question can be built backwards from a chosen answer. */
+const DIPAIRS=(function(){const m={};
+ for(let i=0;i<7;i++)for(let j=i+1;j<=i+7;j++){
+  const semis=MAJOFF[j%7]+12*Math.floor(j/7)-MAJOFF[i];
+  (m[semis]=m[semis]||[]).push([i,j]);}
+ return m;})();
+function diOpts(tonicOnly){
+ const seen={};
+ Object.keys(DIPAIRS).forEach(function(sem){
+  DIPAIRS[sem].forEach(function(pr){if(!tonicOnly||pr[0]===0)seen[sem]=1;});});
+ return IV.filter(function(o){return seen[o.s];});}
 const KROMAN=["I","ii","iii","IV","V","vi","vii\u00b0"];
 const TRIQ=["major","minor","minor","major","major","minor","diminished"];
 const ORD=["1st","2nd","3rd","4th","5th","6th","7th"];
+const SHARPORD=["F","C","G","D","A","E","B"], FLATORD=["B","E","A","D","G","C","F"];
+/* Spell the signature out in order rather than just counting it: the order is
+   the thing being learned, and the last one is then simply the last one. */
+function sigNotes(k){
+ const m=k.sig.match(/^(\d+) (sharp|flat)/);
+ if(!m)return "";
+ const n=+m[1], sharp=m[2]==="sharp", mark=sharp?"\u266f":"\u266d";
+ return (sharp?SHARPORD:FLATORD).slice(0,n).map(function(x){return x+mark;}).join("  ");}
 function keyById(id){return KEYS.filter(function(k){return k.id===id;})[0];}
 /* Option set = every distinct spelled note used by the keys in play. */
 function keyOpts(ks){const seen={},out=[];
@@ -600,6 +696,18 @@ const CHDEG=[
  {q:"maj7",n:"maj7",v:[0,4,7,11]},{q:"dom7",n:"7",v:[0,4,7,10]},
  {q:"min7",n:"m7",v:[0,3,7,10]},{q:"m7b5",n:"m7\u266d5",v:[0,3,6,10]}];
 const DEGNAMES=["root","3rd","5th","7th"];
+/* How many letter names each interval spans, which is what decides the letter
+   of the answer. The tritone spans four or five depending on how it is
+   written, so both spellings are accepted. */
+const IVNUM={m2:2,M2:2,m3:3,M3:3,P4:4,TT:4,P5:5,m6:6,M6:6,m7:7,M7:7,P8:8};
+/* Wraps the existing spell() so a question can ask for a letter name rather
+   than a pitch. Returns null for anything needing a double accidental, which
+   is not worth drilling. */
+function spellFrom(root,num,semis,up){
+ const step=up?(num-1):-(num-1), off=up?semis:-semis;
+ const n=spell(root,off,step);
+ if(!/^[A-G][\u266f\u266d]?$/.test(n))return null;
+ return {n:n,pc:((root.pc+off)%12+12)%12};}
 
 /* Canonical order for every family defined by pitch content.
    Sort by the third first - the note that decides major or minor - so a minor
@@ -680,19 +788,97 @@ const GROUPS=["Intervals","Chords","Scales","Harmony","Rhythm","Production","Nam
 let actx=null,live=[],noiseBuf=null;
 /* Every event in one plan is scheduled from a single origin on the audio
    clock, and the keyboard reads that same origin, so the two cannot drift. */
-let planBase=null,vizBase=null;
+let planBase=null,vizBase=null,irCache=null,pbus=null;
 function baseT(c){return planBase==null?c.currentTime:planBase;}
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function ctx(){if(!actx){const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();}
  if(actx.state==="suspended")actx.resume();return actx;}
 function kill(){live.forEach(n=>{try{n.stop()}catch(e){}});live=[];}
-function tone(m,at,dur,vol,cents){const c=ctx(),f=mtof(m)*Math.pow(2,(cents||0)/1200);
- [[1,1],[2,.32],[3,.13],[4,.06]].forEach(([mu,am])=>{
-  const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*mu;
-  const t=baseT(c)+at;g.gain.setValueAtTime(0,t);
-  g.gain.linearRampToValueAtTime((vol==null?.2:vol)*am,t+.012);
-  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05);live.push(o);});}
+/* A short room, built from decaying noise with a few early reflections. This
+   is what gives the notes depth; without it they sound like test tones. */
+function pianoIR(){const c=ctx();if(irCache)return irCache;
+ const len=Math.floor(c.sampleRate*2.0),b=c.createBuffer(2,len,c.sampleRate);
+ for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);
+  for(let i=0;i<len;i++){const x=i/len;
+   d[i]=(Math.random()*2-1)*Math.pow(1-x,2.8)*(1-x*0.25);}
+  [0.0091,0.0163,0.0247,0.0331,0.0437].forEach(function(ms,k){
+   const idx=Math.floor(ms*c.sampleRate*(1+ch*0.07));
+   if(idx<len)d[idx]+=(k%2?-0.42:0.5);});}
+ irCache=b;return b;}
+/* One shared chain: notes go dry to the output and a little goes to the room.
+   Clicks and the EQ noise deliberately stay out of it. */
+function pianoBus(){const c=ctx();if(pbus)return pbus;
+ const dry=c.createGain();dry.gain.value=.88;
+ /* send x wet is what you actually hear against the dry level. At .15 x .45
+    that was about -22dB, which is silence. */
+ const send=c.createGain();send.gain.value=.55;
+ const conv=c.createConvolver();conv.buffer=pianoIR();
+ const wet=c.createGain();wet.gain.value=.62;
+ const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=8200;lp.Q.value=.6;
+ /* A limiter, so a chord of four notes cannot stack into distortion the way
+    a single note never would. */
+ const lim=c.createDynamicsCompressor();
+ lim.threshold.value=-8;lim.knee.value=6;lim.ratio.value=8;
+ lim.attack.value=.004;lim.release.value=.12;
+ dry.connect(lp);wet.connect(lp);lp.connect(lim);lim.connect(c.destination);
+ send.connect(conv);conv.connect(wet);
+ pbus={dry:dry,send:send};return pbus;}
+
+/* A struck string, not a sine. Three things do most of the work: the partials
+   are stretched slightly sharp rather than exact multiples, the high ones die
+   away faster than the low ones, and there is a knock of hammer noise at the
+   start. A second string a few cents off adds the slow beating a real unison
+   has. */
+function tone(m,at,dur,vol,cents){
+ const c=ctx(),f=mtof(m)*Math.pow(2,(cents||0)/1200),t=baseT(c)+at,
+  B=pianoBus(),v=(vol==null?.2:vol),
+  reg=Math.min(1,Math.max(0,(m-33)/54)),          /* 0 low, 1 high */
+  np=Math.max(4,Math.round(9-4*reg)),             /* fewer partials up top */
+  inh=0.0004+0.0016*reg,                          /* stretch, sharper in the treble */
+  /* A piano's fundamental rings for seconds under a top that dies quickly.
+     Cutting it off at the note length is what makes a pluck. The tail is
+     quiet enough that overlapping notes wash rather than muddle. */
+  ring=Math.max(dur,1.0)*(2.6-0.9*reg);
+ /* The partials have to be normalised or the voice gets louder every time a
+    partial is added. Scaled so the sum at onset matches the old four-sine
+    voice, which was set at a sensible level. */
+ let wsum=0;
+ for(let n=1;n<=np;n++)wsum+=Math.pow(n,-1.85);
+ const lvl=1.51/(wsum*1.55+0.14);
+ const body=c.createGain();body.gain.value=1;
+ body.connect(B.dry);body.connect(B.send);
+ const nyq=c.sampleRate*0.47;
+ for(let n=1;n<=np;n++){
+  const pf=f*n*Math.sqrt(1+inh*n*n);
+  if(pf>nyq)break;
+  /* The fundamental carries the note; the partials colour the first moment
+     and get out of the way. */
+  const amp=Math.max(.0004,v*Math.pow(n,-1.85)*lvl);
+  const pd=n===1?ring:Math.max(.12,Math.min(dur*1.1,ring/Math.pow(n,1.5)));
+  for(let u=0;u<(n===1?2:1);u++){
+   const o=c.createOscillator(),g=c.createGain();
+   o.type="sine";o.frequency.value=pf;
+   if(u)o.detune.value=3.2;                       /* the second string */
+   const a=u?amp*.55:amp;
+   /* Softer than a pluck on the fundamental, quick on the partials. */
+   const atk=n===1?.011:.005;
+   g.gain.setValueAtTime(.00008,t);
+   g.gain.exponentialRampToValueAtTime(a,t+atk);
+   g.gain.exponentialRampToValueAtTime(a*(n===1?.16:.30),t+Math.min(.55,pd*.22));
+   g.gain.exponentialRampToValueAtTime(.00006,t+pd);
+   o.connect(g);g.connect(body);o.start(t);o.stop(t+pd+.05);live.push(o);}}
+ /* the hammer */
+ const hs=c.createBufferSource();hs.buffer=noise();
+ const hf=c.createBiquadFilter();hf.type="bandpass";
+ /* Felt, not a pick: low and dull, not a bright click. */
+ hf.frequency.value=Math.min(1900,Math.max(160,f*2.2));hf.Q.value=.7;
+ const hg=c.createGain();
+ hg.gain.setValueAtTime(.00008,t);
+ /* The knock has to be heard or the note has no attack. */
+ hg.gain.exponentialRampToValueAtTime(v*.14*lvl,t+.006);
+ hg.gain.exponentialRampToValueAtTime(.00005,t+.055);
+ hs.connect(hf);hf.connect(hg);hg.connect(body);
+ hs.start(t);hs.stop(t+.12);live.push(hs);}
 function click(at,freq,vol){const c=ctx(),o=c.createOscillator(),g=c.createGain();
  o.type="square";o.frequency.value=freq;const t=baseT(c)+at;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.002);
@@ -785,49 +971,135 @@ function buildQuestion(deck,force,fixedRoot){
   return{answer:o.k,plan:{tones:[{m:m,t:0,d:3.2,v:.17},{m:m,t:0,d:3.2,v:.17,cents:cents}]},
    label:o.n};
  }
+ if(K==="dint"){
+  const ks=deck.keys.map(keyById);
+  /* Answer first, weighted to the least-tested interval, then a key and a pair
+     of degrees that produce it - same reason as the key drills. */
+  let want=force;
+  if(!want){let fewest=Infinity,pool=[];
+   deck.opts.forEach(function(o){const st=S.stats[deck.id+":"+o.k]||{a:0};
+    if(st.a<fewest){fewest=st.a;pool=[o.k];}else if(st.a===fewest)pool.push(o.k);});
+   want=pool[Math.floor(Math.random()*pool.length)];}
+  const iv=IV.filter(function(o){return o.k===want;})[0];
+  let pairs=(DIPAIRS[iv.s]||[]).filter(function(pr){return !deck.tonicOnly||pr[0]===0;});
+  if(!pairs.length)pairs=[[0,7]];
+  const pr=pairs[Math.floor(Math.random()*pairs.length)];
+  const k=ks[Math.floor(Math.random()*ks.length)];
+  const base=48+k.pc;
+  const deg=function(d){return base+MAJOFF[d%7]+12*Math.floor(d/7);};
+  const lo=deg(pr[0]), hi=deg(pr[1]);
+  /* The key is established first, or this is just a chromatic interval drill
+     with extra steps - the context is the whole point. */
+  const t=[{m:base-12,t:0,d:1.15,v:.10},{m:base,t:0,d:1.15,v:.10},
+   {m:base+4,t:0,d:1.15,v:.08},{m:base+7,t:0,d:1.15,v:.08}];
+  t.push({m:lo,t:1.45,d:.6,v:.22});
+  t.push({m:hi,t:2.05,d:.6,v:.22});
+  t.push({m:lo,t:2.75,d:1.5,v:.19});
+  t.push({m:hi,t:2.75,d:1.5,v:.19});
+  return{answer:iv.k,plan:{tones:t},label:iv.full,
+   /* Degrees past 7 have wrapped into the next octave, so say so - "degree 3
+      up to degree 1" would otherwise read as a descent. */
+   prompt:"In "+k.n+" major, degree "+(pr[0]+1)+" up to degree "+
+    ((pr[1]%7)+1)+(pr[1]>=7?" above":"")};
+ }
  if(K==="keyq"){
   const ks=deck.keys.map(keyById);
-  const k=ks[Math.floor(Math.random()*ks.length)];
-  const types=["deg","rel","tri"]; if(k.last)types.push("last");
-  const ty=force?"deg":types[Math.floor(Math.random()*types.length)];
-  let ans,prompt,di=0;
-  let need=null,okq=null;
-  if(ty==="deg"){di=1+Math.floor(Math.random()*6);
-   ans=k.sc[di];prompt="The "+ORD[di]+" degree of "+k.n+" major";}
-  else if(ty==="rel"){ans=k.rel;di=5;okq="minor";
-   prompt="The relative minor of "+k.n+" major";}
-  else if(ty==="tri"){di=Math.floor(Math.random()*7);need=TRIQ[di];
-   ans=k.sc[di];prompt="The "+KROMAN[di]+" chord of "+k.n+" major";}
-  else {ans=k.last;di=k.sc.indexOf(k.last);if(di<0)di=6;
-   prompt="The last "+(k.sig.indexOf("sharp")>-1?"sharp":"flat")+
-    " in the key signature of "+k.n+" major";}
-  if(force)ans=force;
+  /* Choosing the question type first skews the answers badly: the relative
+     minor is always degree 6, and degree 1 only ever arrives as the I chord.
+     So the answer is chosen first, favouring whichever note has been tested
+     least, and then a question type that can produce it. */
+  let target=force;
+  if(!target){let fewest=Infinity,pool=[];
+   deck.opts.forEach(function(o){const st=S.stats[deck.id+":"+o.k]||{a:0};
+    if(st.a<fewest){fewest=st.a;pool=[o.k];}
+    else if(st.a===fewest)pool.push(o.k);});
+   target=pool[Math.floor(Math.random()*pool.length)];}
+  const holds=ks.filter(function(x){return x.sc.indexOf(target)>-1;});
+  const from=holds.length?holds:ks;
+  const k=from[Math.floor(Math.random()*from.length)];
+  let di=k.sc.indexOf(target); if(di<0)di=0;
+  /* No "last accidental" question. The step description states the key's
+     accidentals and the table below lists them, so it asks you to read rather
+     than work anything out. What is left is all interval reasoning. */
+  const types=[];
+  if(di>=1)types.push("deg");          /* degree 1 is not worth asking */
+  if(di===5)types.push("rel");
+  types.push("tri");                   /* every degree has a chord on it */
+  const ty=types[Math.floor(Math.random()*types.length)];
+  const ans=k.sc[di];
+  let prompt,need=null,okq=null;
+  if(ty==="deg")prompt="The "+ORD[di]+" degree of "+k.n+" major";
+  else if(ty==="rel"){okq="minor";prompt="The relative minor of "+k.n+" major";}
+  else if(ty==="tri"){need=TRIQ[di];
+   prompt="The "+KROMAN[di]+" chord of "+k.n+" major";}
+  else prompt="The "+ORD[di]+" degree of "+k.n+" major";
   const base=48+k.pc, sp=0.40, t=[];
   for(let i=0;i<8;i++)t.push({m:base+(i<7?MAJOFF[i]:12),t:i*sp,d:0.62,v:0.10});
   /* The chosen degree, in the octave the scale was just played in, after it ends. */
   t.push({m:base+MAJOFF[di%7],t:8*sp+0.30,d:1.8,v:0.26,hl:1});
   return{answer:ans,plan:{tones:t},label:ans+(need||okq?" "+(need||okq):""),
-   prompt:prompt,needQual:need,okQual:need||okq};
+   prompt:prompt,needQual:need,okQual:need||okq,qtype:ty};
  }
  if(K==="spell"){
   if(force){const pc=+force;return{answer:force,plan:{tones:[{m:60+pc,t:0,d:1.8}]},
    label:noteName(pc),prompt:noteName(pc)};}
-  const r=rnd(ROOTS), iv=rnd(deck.set||IV), up=deck.dir!=="down";
-  const pc=up?(r.pc+iv.s)%12:(((r.pc-iv.s)%12)+12)%12;
+  const up=deck.dir!=="down", set=deck.set||IV;
+  let want=null,fewest=Infinity,pool=[];
+  deck.opts.forEach(function(o){const st=S.stats[deck.id+":"+o.k]||{a:0};
+   if(st.a<fewest){fewest=st.a;pool=[o.k];}else if(st.a===fewest)pool.push(o.k);});
+  want=pool[Math.floor(Math.random()*pool.length)];
+  /* Look for a root and interval that lands on the least-tested note AND
+     spells cleanly; fall back to any clean pair rather than loop forever. */
+  let r,iv,sp,any=null;
+  for(let i=0;i<300;i++){
+   const rr=rnd(ROOTS), vv=rnd(set), ss=spellFrom(rr,IVNUM[vv.k],vv.s,up);
+   if(!ss)continue;
+   if(!any)any={r:rr,iv:vv,sp:ss};
+   if(String(ss.pc)===want){r=rr;iv=vv;sp=ss;break;}}
+  if(!sp){r=any.r;iv=any.iv;sp=any.sp;}
   const base=60+r.pc;
   const t=up?[{m:base,t:0,d:1.0},{m:base+iv.s,t:.6,d:1.5}]
             :[{m:base,t:0,d:1.0},{m:base-iv.s,t:.6,d:1.5}];
-  return{answer:String(pc),plan:{tones:t},label:noteName(pc),
+  /* A tritone is an augmented 4th or a diminished 5th depending on how it is
+     written, and both are correct, so the other spelling is accepted too. */
+  let alt=null;
+  if(iv.k==="TT"){const other=spellFrom(r,IVNUM.TT===4?5:4,iv.s,up);
+   if(other&&other.n!==sp.n)alt=other.n;}
+  /* The steps you should have taken, in the order Groundwork teaches them.
+     Showing only the answer teaches keyboard geography instead of spelling. */
+  const num=IVNUM[iv.k], span=[];
+  for(let q=0;q<num;q++)span.push(q?LETTERS[(((r.l+(up?q:-q))%7)+7)%7]:r.n);
+  return{answer:String(sp.pc),spell:sp.n,alt:alt,plan:{tones:t},
+   label:sp.n+(alt?" (or "+alt+")":""),
+   work:[span.join(" \u2013 "),
+    "a "+num+(num===2?"nd":num===3?"rd":"th")+" lands on some kind of "+sp.n[0],
+    iv.s+(iv.s===1?" semitone":" semitones")+" "+(up?"up":"down")+" from "+r.n],
    prompt:iv.full+(up?" above ":" below ")+r.n};
  }
  if(K==="spellch"){
   if(force){const pc=+force;return{answer:force,plan:{tones:[{m:60+pc,t:0,d:1.8}]},
    label:noteName(pc),prompt:noteName(pc)};}
-  const r=rnd(ROOTS), c=rnd(CHDEG), di=rint(1,c.v.length-1);
-  const pc=(r.pc+c.v[di])%12;
+  let fewest=Infinity,pool=[];
+  deck.opts.forEach(function(o){const st=S.stats[deck.id+":"+o.k]||{a:0};
+   if(st.a<fewest){fewest=st.a;pool=[o.k];}else if(st.a===fewest)pool.push(o.k);});
+  const want=pool[Math.floor(Math.random()*pool.length)];
+  const NUM=[1,3,5,7];
+  let r,c,di,sp,any=null;
+  for(let i=0;i<300;i++){
+   const rr=rnd(ROOTS), cc=rnd(CHDEG), dd=rint(1,cc.v.length-1);
+   const ss=spellFrom(rr,NUM[dd],cc.v[dd],true);
+   if(!ss)continue;
+   if(!any)any={r:rr,c:cc,di:dd,sp:ss};
+   if(String(ss.pc)===want){r=rr;c=cc;di=dd;sp=ss;break;}}
+  if(!sp){r=any.r;c=any.c;di=any.di;sp=any.sp;}
   const base=60+r.pc;
   const t=c.v.map(function(o,i){return {m:base+o,t:i*.28,d:1.1,v:i===di?.24:.12};});
-  return{answer:String(pc),plan:{tones:t},label:noteName(pc),
+  const num2=NUM[di], span2=[];
+  for(let q=0;q<num2;q++)span2.push(q?LETTERS[((r.l+q)%7+7)%7]:r.n);
+  return{answer:String(sp.pc),spell:sp.n,plan:{tones:t},label:sp.n,
+   work:[span2.join(" \u2013 "),
+    "the "+DEGNAMES[di]+" lands on some kind of "+sp.n[0],
+    c.v[di]+" semitones above "+r.n],
    prompt:"the "+DEGNAMES[di]+" of "+r.n+" "+c.n};
  }
  if(K==="interval"){const iv=pick(deck.opts,force);let t;
@@ -1089,9 +1361,9 @@ function roman(q,i,acc){
 
 /* --------------------------- written character --------------------------- */
 const DESC={
-"pr:ii":"The supertonic minor. From C you land on D minor. One of the five keys Ligon lists as closely related, all reachable with a single ii-V.",
+"pr:ii":"The supertonic minor. From C you land on D minor. One of the five closely related keys, all reachable with a single ii-V.",
 "pr:iii":"The mediant minor. From C you land on E minor. Shares all but one note with home.",
-"pr:IV":"The subdominant. From C you land on F major, one flat away. Ligon notes most modulations move no further than one accidental up or down.",
+"pr:IV":"The subdominant. From C you land on F major, one flat away. Most modulations move no further than one accidental up or down.",
 "pr:V":"The dominant. From C you land on G major, one sharp away. The commonest modulation in tonal music.",
 "pr:vi":"The relative minor. From C you land on A minor - identical key signature, new tonic, so nothing changes except which note feels like home.",
 "pr:rest":"Settled. The chord sits where it is. Either the tonic itself, or one of the chords that shares two notes with it and so colours home rather than leaving it.",
@@ -1101,7 +1373,7 @@ const DESC={
 "pr:dom":"Dominant function. V and vii diminished. Both are tensions that want to resolve to the tonic, which is why they can substitute for each other.",
 "subdiv:q":"Quarter notes. One hit per beat, nothing between them. This is the pulse itself.",
 "subdiv:e":"Eighth notes. Two per beat, the commonest subdivision in almost every style.",
-"subdiv:t8":"Eighth-note triplets. Three per beat. Baione calls the triplet the fundamental element of every swing and shuffle feel, which is why it is worth separating from four-per-beat early.",
+"subdiv:t8":"Eighth-note triplets. Three per beat. The triplet is the fundamental element of every swing and shuffle feel, which is why it is worth separating from four-per-beat early.",
 "subdiv:s16":"Sixteenth notes. Four per beat. Against triplets this is the pair people confuse most: both feel busy, but one divides the beat in three and the other in four.",
 "subdiv:quin":"Quintuplets. Five per beat. Uneven against the pulse, so they never settle into a comfortable pattern.",
 "subdiv:sext":"Sextuplets. Six per beat, which you can hear either as two groups of three or three groups of two.",
@@ -1116,7 +1388,7 @@ const DESC={
 "metre:54":"Five beats to the bar. Usually heard as 3+2 or 2+3, and which one it is changes the feel completely.",
 "metre:78":"Seven eighth notes to the bar. Grouped 3+2+2 or 2+2+3. Common in progressive metal and Balkan music.",
 "feel:str8":"Straight eighths. The two halves of each beat are exactly equal.",
-"feel:sw8":"Swung eighths. Baione's point: eighth notes in a shuffle are usually played as triplets even though they are written straight, so the first of each pair is long and the second short.",
+"feel:sw8":"Swung eighths. The point: eighth notes in a shuffle are usually played as triplets even though they are written straight, so the first of each pair is long and the second short.",
 "feel:str16":"Straight sixteenths. Four even hits per beat. Busier than eighths but still perfectly square.",
 "feel:gal":"Gallop. A dotted eighth followed by a sixteenth, so the second note arrives late and clipped. The rhythm most galloping metal riffs are built on.",
 "poly:32":"Three against two. The simplest polyrhythm, and the one that underlies every hemiola.",
@@ -1158,9 +1430,9 @@ const DESC={
 "chordlen:c2":"Two bars per chord. Half the movement, twice the space. Rock and metal sit here constantly.",
 "chordlen:c4":"Four bars per chord. Almost static. A riff or a modal vamp rather than a progression.",
 "tune:t0":"In tune. Two identical pitches fuse into one thicker sound with no waver in it.",
-"tune:tsh":"Sharp. The second note is above the first, and the two beat against each other. Baione's instruction is to listen for the beats rather than the pitch: keep adjusting until the waves disappear.",
+"tune:tsh":"Sharp. The second note is above the first, and the two beat against each other. Listen for the beats rather than the pitch: keep adjusting until the waves disappear.",
 "tune:tfl":"Flat. The same beating, from the other side. Which direction it is off is harder to hear than that it is off at all.",
-"ch:close":"Close position: every chord member inside a single octave. Berklee treats this as separate from inversion, since the bass note decides the inversion regardless of spacing.",
+"ch:close":"Close position: every chord member inside a single octave. This is separate from inversion, since the bass note decides the inversion regardless of spacing.",
 "ch:open":"Open position: the chord members spread over more than one octave. Same chord, same inversion, wider sound.",
 "iv:do":"The tonic. Home, and the note every other degree is measured against.",
 "iv:ra":"Flat 2nd. A semitone above the tonic, so it leans hard back down onto it. The Phrygian colour.",
@@ -1185,9 +1457,9 @@ const DESC={
 "iv:M13":"Major 13th. A major 6th plus an octave, and the top note of a 13th chord.",
 "iv:m14":"Minor 14th. A minor 7th plus an octave. At this width you are hearing two separate registers.",
 "iv:M14":"Major 14th. A major 7th plus an octave, one semitone short of a double octave.",
-"ch:r":"Root position, the root in the bass. Berklee's rule is that a chord counts as root position as long as the root is the bass, however the notes above it are arranged.",
+"ch:r":"Root position, the root in the bass. A chord counts as root position as long as the root is the bass, however the notes above it are arranged.",
 "ch:1":"1st inversion, the 3rd in the bass. Lighter than root position, and the usual way to keep a bass line stepping while the chord stays put.",
-"ch:2":"2nd inversion, the 5th in the bass. Murray Brown says it needs care: it works best at a cadence, where it is called the cadential six-four.",
+"ch:2":"2nd inversion, the 5th in the bass. It needs care: it works best at a cadence, where it is called the cadential six-four.",
 "ch:3":"3rd inversion, the 7th in the bass, sitting a step below the root. It leans downward and nearly always resolves that way.",
 "pr:d5":"Down a 5th. The strongest root motion in tonal music, and the move the circle of fifths is built from.",
 "pr:u5":"Up a 5th. The same distance travelled the other way. Sounds like opening outward rather than arriving.",
@@ -1197,7 +1469,7 @@ const DESC={
 "pr:d3":"Down a 3rd. The two chords share two notes, which is why it is the smoothest move in a major key.",
 "pr:tt":"Tritone. No shared notes and no diatonic explanation, so it never sounds accidental.",
 "pr:semi":"Up a semitone. The abrupt lift used for a final chorus. No pivot chord, no preparation, just a shove.",
-"pr:dom":"To the dominant. Ligon observes that modulations in most tonal music rarely move further than one accidental up or down, which makes this the commonest of all.",
+"pr:dom":"To the dominant. Modulations in most tonal music rarely move further than one accidental up or down, which makes this the commonest of all.",
 "pr:rel":"To the relative minor. Identical key signature, new tonic. Nothing changes except which note feels like home.",
 "pr:par":"To the parallel minor. Same tonic, three notes lowered. A change of colour rather than a change of centre.",
 "pr:med":"Chromatic mediant. A 3rd away, sharing a note but with no key relationship. Cinematic, and common in metal.",
@@ -1206,25 +1478,25 @@ const DESC={
 "iv:m3":"The interval that makes a chord minor. Dark but stable, not tense. Inverts to a major 6th.",
 "iv:M3":"The interval that makes a chord major. Bright and immediately recognisable. Inverts to a minor 6th.",
 "iv:P4":"Stable but hanging, and it tends to fall onto a 3rd. A perfect interval inverted stays perfect, so this becomes a 5th.",
-"iv:TT":"Exactly half an octave, so it is the only interval that inverts into itself. Ligon defines dissonance as instability within the harmonic frame rather than ugliness, and this is the least stable interval there is. It drives every dominant 7th.",
+"iv:TT":"Exactly half an octave, so it is the only interval that inverts into itself. Dissonance means instability within the harmonic frame rather than ugliness, and this is the least stable interval there is. It drives every dominant 7th.",
 "iv:P5":"The most consonant interval after the octave, and the note a key is built around. The power chord.",
 "iv:m6":"An inverted major 3rd. Yearning rather than dark.",
 "iv:M6":"An inverted minor 3rd. Warm, wide, slightly wistful.",
 "iv:m7":"An inverted major 2nd. Mild tension, and the note that makes a dominant chord move.",
 "iv:M7":"An inverted minor 2nd, stretched across an octave, so it glows rather than grates.",
 "iv:P8":"The same note twice. If it sounds like one pitch thickened, that is what you are hearing.",
-"ch:maj":"Root, major 3rd, perfect 5th. Berklee describes it two ways: a major 3rd with a perfect 5th above the root, or a major 3rd sitting below a minor 3rd.",
+"ch:maj":"Root, major 3rd, perfect 5th. There are two ways to describe it: a major 3rd with a perfect 5th above the root, or a major 3rd sitting below a minor 3rd.",
 "ch:min":"A major triad with the 3rd lowered by a half step. The root and 5th do not move, so the intervals reverse: minor 3rd below, major 3rd above.",
 "ch:dim":"Two stacked minor 3rds. Unstable, actively pulling somewhere.",
-"ch:aug":"Two stacked major 3rds, symmetrical and weightless with no clear root. Murray Brown notes augmented intervals are avoided in a single voice because they are hard to sing in tune, while diminished ones may be used freely so long as the line steps back inside the leap.",
+"ch:aug":"Two stacked major 3rds, symmetrical and weightless with no clear root. Augmented intervals are avoided in a single voice because they are hard to sing in tune, while diminished ones may be used freely so long as the line steps back inside the leap.",
 "ch:sus2":"The 3rd replaced by the 2nd. Open and unresolved, neither major nor minor.",
 "ch:sus4":"The 3rd replaced by the 4th. The classic pre-resolution hang.",
 "ch:maj7":"Root, 3rd, 5th and the 7th of the major scale. Lush and settled: nothing needs to happen next.",
-"ch:dom7":"A maj7 with the 7th lowered a half step. The 3rd and 7th now form a tritone, and Ligon gives what that tritone does: the seventh falls to the third of the next chord.",
+"ch:dom7":"A maj7 with the 7th lowered a half step. The 3rd and 7th now form a tritone, and what that tritone does is this: the seventh falls to the third of the next chord.",
 "ch:min7":"A dominant 7 with the 3rd lowered a half step. Soft and neutral, the default jazz minor.",
 "ch:mMaj7":"A minor triad carrying the natural 7th, drawn from harmonic minor. Sharp, cinematic, faintly sinister.",
-"ch:m7b5":"A minor 7 with the 5th lowered a half step. Berklee also calls it the half-diminished, and it is the ii chord of a minor key.",
-"ch:dim7":"A m7 flat 5 with the 7th lowered again, giving four evenly spaced minor 3rds. Berklee notes the 7th has now been lowered twice, so it is usually written as its enharmonic equivalent to avoid a double flat.",
+"ch:m7b5":"A minor 7 with the 5th lowered a half step. It is also called the half-diminished, and it is the ii chord of a minor key.",
+"ch:dim7":"A m7 flat 5 with the 7th lowered again, giving four evenly spaced minor 3rds. The 7th has now been lowered twice, so it is usually written as its enharmonic equivalent to avoid a double flat.",
 "ch:7sus4":"A dominant with the 3rd swapped for the 4th. Movement without the bite.",
 "ch:aug7":"A dominant with a raised 5th, giving the whole-tone flavour of an altered dominant.",
 "ch:maj7s5":"A major 7th with a raised 5th. Lydian augmented in chord form.",
@@ -1240,7 +1512,7 @@ const DESC={
 "ch:7b9":"Dominant with a flattened 9th. Contains a hidden diminished 7th.",
 "ch:7s9":"Dominant with a raised 9th, which is a minor 3rd against a major 3rd.",
 "ch:7s11":"Dominant with a raised 11th. The Lydian dominant sound.",
-"sc:ion":"The reference scale. Carter's point is that every other scale and mode is described as a deviation from this one, which is why it is worth knowing cold.",
+"sc:ion":"The reference scale. Every other scale and mode is described as a deviation from this one, which is why it is worth knowing cold.",
 "sc:dor":"Minor with a raised 6th. Minor without the sadness. The rock and funk minor.",
 "sc:phr":"Minor with a flattened 2nd. That semitone at the bottom is the whole character.",
 "sc:lyd":"Major with a raised 4th. Brighter than major. Weightless, floating.",
@@ -1254,14 +1526,14 @@ const DESC={
 "sc:mixb6":"Fifth mode. Mixolydian darkened at the 6th. The Hindu scale.",
 "sc:loc2":"Sixth mode. Locrian with a natural 2nd. The half-diminished scale.",
 "sc:alt":"Seventh mode. Every extension altered. Maximum dominant tension.",
-"sc:hm":"Natural minor with the 7th raised. Ligon gives the reason plainly: the raised leading tone is what makes the chord on the fifth degree a dominant, so the key can cadence properly.",
+"sc:hm":"Natural minor with the 7th raised. The reason is plain: the raised leading tone is what makes the chord on the fifth degree a dominant, so the key can cadence properly.",
 "sc:loc6":"Second mode of harmonic minor. Locrian with a natural 6th.",
 "sc:ion5":"Third mode. Major with a raised 5th. Unstable major.",
 "sc:dor4":"Fourth mode. Dorian with a raised 4th. Eastern European folk colour.",
-"sc:phrdom":"The fifth mode of harmonic minor. Carter calls it Phrygian #3, which says it more directly: Phrygian with the 3rd raised. Flamenco and metal both live here.",
+"sc:phrdom":"The fifth mode of harmonic minor. It is also called Phrygian #3, which says it more directly: Phrygian with the 3rd raised. Flamenco and metal both live here.",
 "sc:lyd2":"Sixth mode. Lydian with a raised 2nd. Exotic and rarely sits still.",
 "sc:altdim":"Seventh mode. The scale of the diminished 7th chord in a minor key.",
-"sc:majp":"The major scale with the 4th and 7th removed. Carter's explanation is that pentatonics exist to strip out the semitone clashes, so nothing in the scale can grate against anything else.",
+"sc:majp":"The major scale with the 4th and 7th removed. Pentatonics exist to strip out the semitone clashes, so nothing in the scale can grate against anything else.",
 "sc:minp":"The same five notes as the major pentatonic, started from the 6th degree. The foundation of rock lead playing.",
 "sc:blues":"Minor pentatonic with a lowered 5th added as a passing note between the 4th and the 5th.",
 "sc:hira":"Japanese pentatonic with two semitones. Sparse and severe.",
@@ -1273,10 +1545,10 @@ const DESC={
 "sc:wh":"Alternating whole and half steps. The scale of the diminished 7th chord.",
 "sc:augsc":"Alternating minor 3rds and semitones. Two augmented triads interlocked.",
 "sc:chrom":"All twelve notes. No tonic, no hierarchy, pure semitone motion.",
-"pr:pac":"Dominant to tonic, V-I, both in root position. Murray Brown lists it first of the four principal cadences and calls it the strongest ending available.",
+"pr:pac":"Dominant to tonic, V-I, both in root position. It is the first of the four principal cadences and the strongest ending available.",
 "pr:plag":"Subdominant to tonic, IV-I. No leading tone, so it settles rather than arrives. The amen cadence.",
-"pr:half":"Any progression that stops on the dominant. Murray Brown's term is the imperfect cadence: a comma, not a full stop.",
-"pr:dec":"The dominant resolves to vi instead of I. Murray Brown calls it the interrupted cadence, which describes exactly what it does to the expectation.",
+"pr:half":"Any progression that stops on the dominant. The term is the imperfect cadence: a comma, not a full stop.",
+"pr:dec":"The dominant resolves to vi instead of I. It is called the interrupted cadence, which describes exactly what it does to the expectation.",
 "pr:phry":"A minor-key half cadence with a descending bass. Spanish and metal alike.",
 "pr:1451":"The three primary triads. Every function in the key, in order.",
 "pr:1645":"Tonic, relative minor, then subdominant to dominant. The doo-wop turnaround.",
@@ -1296,14 +1568,14 @@ const DESC={
 "pr:b6":"The flat 6 borrowed from the parallel minor. Sudden shade across a major key.",
 "pr:iv":"The minor subdominant in a major key. The saddest single substitution available.",
 "pr:b3":"The flat 3 as a major chord. Bluesy and abrupt, common in riff writing.",
-"pr:b2":"The Neapolitan. Murray Brown treats it as the Neapolitan sixth, normally used in first inversion, available in both major and minor keys, and notes the flattened 6th above the bass makes it markedly more tragic.",
+"pr:b2":"The Neapolitan. Properly it is the Neapolitan sixth, normally used in first inversion and available in both major and minor keys; the flattened 6th above the bass makes it markedly more tragic.",
 "pr:ii0":"The diminished ii borrowed from minor. Passing tension, quickly gone.",
-"pr:vv":"The dominant of the dominant. Ligon's word for what it does is tonicize: it makes the target chord briefly feel like a tonic.",
+"pr:vv":"The dominant of the dominant. The word for what it does is tonicize: it makes the target chord briefly feel like a tonic.",
 "pr:vii":"A dominant 7th aimed at the ii chord, tonicizing it for one bar before the real ii-V.",
 "pr:vvi":"A dominant aimed at the relative minor. Very common at the end of a phrase.",
 "pr:viv":"The tonic turned into a dominant 7th so it can resolve to IV.",
 "pr:viii":"A dominant aimed at the mediant. The least common of the secondaries.",
-"pr:tsub":"The dominant replaced by a chord a tritone away. Ligon calls it the tritone substitute: the same tritone is inside both chords, so only the bass changes character.",
+"pr:tsub":"The dominant replaced by a chord a tritone away. It is called the tritone substitute: the same tritone is inside both chords, so only the bass changes character.",
 "pr:b12":"Four bars of I, two of IV, two of I, then V-IV-I-V. The base twelve-bar form.",
 "bars:b12":"Twelve bars. In real music this length usually means a blues, though the examples here stay deliberately neutral.",
 "pr:bqc":"The same twelve bars but IV arrives in bar two. Announces the form earlier.",
@@ -1466,25 +1738,25 @@ function learnItemHTML(){
 const STAGES=[{n:"Major and minor",why:"Everything else is measured against this one split.",
 lesson:[
 ["h","What this chapter is for"],
-["p","Almost everything later in this book is measured against one split: major or minor. Chords, scales, keys and modes all inherit it. The split comes down to a single note moving by a single semitone, and this chapter is about hearing and calculating that one move before anything is stacked on top of it."],
+["p","Almost everything later is measured against one split: major or minor. Chords, scales, keys and modes all inherit it. The split comes down to a single note moving by a single semitone, and this chapter is about hearing and calculating that one move before anything is stacked on top of it."],
 ["h","Counting distance"],
 ["p","Naming an interval means answering two separate questions. The **number** comes from how many letter names the interval spans, counting both ends. The quality comes from how many semitones it actually contains. Answer them in that order and intervals stop being guesswork."],
 ["ex","C up to E","Letters first: C, D, E. That spans three letter names, so it is a 3rd. Semitones next: C to C sharp, C sharp to D, D to D sharp, D sharp to E. Four semitones. A 3rd containing four semitones is a **major 3rd**."],
 ["ex","C up to E flat","Letters first: C, D, E. Still three letter names, because E flat is a kind of E. So it is still a 3rd. Semitones: C to C sharp, C sharp to D, D to E flat. Three semitones. A 3rd containing three semitones is a **minor 3rd**."],
 ["p","Notice what happened. The number did not change, because the letters did not change. Only the quality changed, because one note moved by one semitone. This is why the two questions have to be answered separately - a note can be flattened without becoming a different number."],
 ["h","The one semitone that decides everything"],
-["p","So: four semitones is a major 3rd, three semitones is a minor 3rd. That is the whole distinction, and it is why a major chord sounds bright and a minor chord dark. Nicolas Carter, who writes theory for self-taught players and tends to lead with the practical consequence, puts it plainly: a difference of one semitone changes the mood of the chord completely, which is what makes the 3rd the most important note in it after the root."],
+["p","So: four semitones is a major 3rd, three semitones is a minor 3rd. That is the whole distinction, and it is why a major chord sounds bright and a minor chord dark. Put plainly: a difference of one semitone changes the mood of the chord completely, which is what makes the 3rd the most important note in it after the root."],
 ["q","How many semitones are in a major 3rd, and how many in a minor 3rd?","Four and three. The major is wider by exactly one semitone."],
 ["q","G up to B flat. What number, and what quality?","Letters G, A, B - three names, so a 3rd. Semitones G to G sharp, G sharp to A, A to B flat - three semitones. A minor 3rd."],
 ["q","A up to C sharp. What number, and what quality?","Letters A, B, C - three names, so a 3rd. Semitones A to A sharp, A sharp to B, B to C, C to C sharp - four semitones. A major 3rd."],
 ["h","Stacking two thirds into a triad"],
-["p","Paul Schmeling, a Berklee professor known for teaching harmony from the keyboard outward, names the three members of a triad by their function: the root, the 3rd and the 5th. Those names are positions in the chord, not fixed letters - the note that functions as the 3rd changes with every root."],
+["p","The three members of a triad are named by their function: the root, the 3rd and the 5th. Those names are positions in the chord, not fixed letters - the note that functions as the 3rd changes with every root."],
 ["p","Both major and minor triads are two 3rds stacked, and the order of those two 3rds is the only difference between them. A major triad puts the major 3rd underneath and the minor 3rd on top. A minor triad reverses it."],
-["ex","C major, note by note","C E G. From C up to E is four semitones, a major 3rd. From E up to G is three semitones, a minor 3rd. Major below minor. From the root C up to G is seven semitones, which is a **perfect 5th** - perfect being the quality name used for 4ths, 5ths and octaves, which have no major or minor form."],
+["ex","C major, note by note","C E G. From C up to E is four semitones, a major 3rd. From E up to G is three semitones, a minor 3rd. Major below minor. From the root C up to G is seven semitones, which is a perfect 5th."],
 ["ex","C minor, note by note","C E flat G. From C up to E flat is three semitones, a minor 3rd. From E flat up to G is four semitones, a major 3rd. Minor below major. From C up to G is still seven semitones, the same perfect 5th."],
 ["p","Compare those two and one thing should stand out: the root and the 5th are identical. C and G appear in both chords, at the same distance apart. Only the middle note moved, by one semitone. That is exactly what the third exercise in this chapter asks you to hear, and knowing the outer frame is unchanged tells you where to point your attention."],
 ["p","Written as formulas, where the numbers refer to degrees of the major scale on that root, a major triad is 1 3 5 and a minor triad is 1 b3 5. The flat sign in front of the 3 is the entire difference."],
-["src","Murray Brown states the rule generally: the quality of a triad is decided by the quality of the 3rd above its root. In a major key the triads on I, IV and V are all major; in a minor key the corresponding triads are minor."],
+["p","Stated generally: the quality of a triad is decided by the quality of the 3rd above its root. In a major key the triads on I, IV and V are all major; in a minor key the corresponding triads are minor."],
 ["q","A minor triad is built on the root F. What are its three notes?","F, A flat, C. F up a minor 3rd is A flat; A flat up a major 3rd is C. Check the frame: F to C is seven semitones, a perfect 5th, as it should be."],
 ["q","You hear a triad and can tell the outer interval is a perfect 5th, but cannot decide major or minor. Which note has not yet been identified, and why does it matter?","The 3rd - the middle note. The root and 5th are shared between both qualities, so they carry no information about which one it is. All of the difference is in the 3rd."],
 ["h","The same chord, one note at a time"],
@@ -1499,81 +1771,80 @@ lesson:[
 ["p","Take the five exercises in order, because each strips away a piece of support. Two notes in sequence lets you measure the distance. The same two notes together removes that option and forces you to judge the blend, which is harder and more useful, because real chords arrive all at once. Then the full triad, where the root and 5th are constant and only the 3rd moves. Then the arpeggio, which puts the same chord back into sequence. Then the scale, which surrounds the 3rd with six other notes."],
 ["p","If the quality will not resolve, hum the root, then hum the note you think is the 3rd, and ask only whether that second note sits three or four semitones up. Reducing the question to a single interval is more reliable than judging the mood of the whole chord."]
 ],
-steps:[ {id:"s1a",t:"Minor 3rd vs major 3rd",l:"One semitone apart. The lower note is the same; only the top note moves.",w:"A 3rd spans two letter names. Whether it is major or minor comes down to one semitone: four semitones is major, three is minor. That single semitone decides whether a chord sounds bright or dark, and almost all of harmony is stacked on top of it.",d:"iv-asc",o:["M3", "m3"]},
- {id:"s1b",t:"The same two, played together",l:"Both notes at once. Nothing moves in time, so you judge the colour of the blend.",w:"Played one after the other, you can measure the distance. Played together you cannot, so you are judging the quality of the blend instead. This is the harder skill and the more useful one, because chords arrive all at once.",d:"iv-harm",o:["M3", "m3"]},
- {id:"s1c",t:"Minor vs major triad",l:"Same root, same 5th. Only the middle note changes.",w:"A triad is three notes stacked in 3rds: root, 3rd, 5th. Berklee's Book 2 defines a minor triad as a major triad with the 3rd lowered by a half step, which is exactly the difference you are listening for. The root and 5th are identical in both.",d:"tri-q",o:["maj", "min"]},
- {id:"s1d",t:"Minor vs major arpeggios",l:"The same two chords one note at a time instead of all at once, which is harder.",w:"A chord played one note after another is an arpeggio. A blocked chord gives you one colour to judge; an arpeggio makes you track pitches in sequence, which is what you actually do when working out a riff by ear.",d:"tri-arp",o:["maj", "min"]},
- {id:"s1e",t:"Minor vs major scale",l:"Seven notes rather than three. Listen to the 3rd and the 6th.",w:"Ionian and Aeolian contain the same seven notes: C major and A minor share a key signature. Played from the same root they differ at the 3rd, 6th and 7th, all a semitone lower in the minor.",d:"sc-maj",o:["ion", "aeo"]}]},
-{n:"The stable intervals",why:"Anchors. Once these are automatic you can measure everything else against them.",steps:[ {id:"s2a",t:"4th, 5th, octave",l:"The three consonances. Wide, hollow, no tension in any of them.",w:"The perfect intervals have the simplest frequency ratios, 2:1, 3:2 and 4:3, so they blend rather than colour. A power chord is a perfect 5th with no 3rd, which is why it stays clear under high gain: there is no 3rd to fight the harmonics.",d:"iv-asc",o:["P4", "P5", "P8"]},
- {id:"s2b",t:"Perfects against 3rds",l:"Adding the two 3rds you already know to the three you just learned.",w:"These five give you the skeleton of every triad. Once you can place a note as a 3rd, 4th, 5th or octave above a root, most chords name themselves.",d:"iv-asc",o:["m3", "M3", "P4", "P5", "P8"]},
- {id:"s2c",t:"2nds against 3rds",l:"The narrow end. A major 2nd and a minor 3rd are one semitone apart.",w:"A major 2nd is two semitones and a minor 3rd is three, so they sit one semitone apart. This is where most interval mistakes happen. The 2nd is a step; the 3rd is the smallest thing that sounds like a leap.",d:"iv-asc",o:["m2", "M2", "m3", "M3"]},
- {id:"s2d",t:"6ths and 7ths",l:"The wide end, and the one most people leave until last.",w:"Carter's point about inversion is the shortcut here: every interval inverts to its complement within the octave. A minor 3rd inverted becomes a major 6th, a major 3rd becomes a minor 6th, a major 2nd becomes a minor 7th. If you know the small intervals you already half-know the wide ones.",d:"iv-asc",o:["m6", "M6", "m7", "M7"]},
- {id:"s2e",t:"All twelve, ascending",l:"The full set. Fall back on the anchors when you are unsure.",w:"When you are unsure, measure against the anchors rather than guessing: is it wider or narrower than a 5th, above or below an octave.",d:"iv-asc"},
- {id:"s2f",t:"All twelve, descending",l:"Harder than ascending. Different intervals become confusable.",w:"Descending intervals are genuinely harder than ascending ones, because falling shapes are less familiar and your ear anchors on the higher note first. Bass lines and vocal melodies descend constantly, so this is not optional.",d:"iv-desc"},
- {id:"s2g",t:"All twelve, played together",l:"Every interval as a simultaneous blend rather than a melodic step.",w:"The same twelve, but harmonic rather than melodic. Consonant ones fuse into a single sound; dissonant ones beat against each other. You are now judging texture rather than distance, and this is what you do when naming the interval between two voices in a chord.",d:"iv-harm"}]},
-{n:"Tension, and the bass note",why:"The sounds that will not sit still, and what happens when the lowest note changes.",steps:[ {id:"s3a",t:"Tritone vs perfect 5th",l:"One semitone apart, but one is the most stable interval and the other the least.",w:"The tritone splits the octave exactly in half, six semitones, so it is the only interval that inverts into itself. It has no simple frequency ratio, which is why it refuses to settle next to the perfect 5th.",d:"iv-asc",o:["P5", "TT"]},
+steps:[ {id:"s1a",t:"Major or minor 3rd, in sequence",l:"One semitone apart. The lower note is the same; only the top note moves.",w:"A 3rd spans two letter names. Whether it is major or minor comes down to one semitone: four semitones is major, three is minor. That single semitone decides whether a chord sounds bright or dark, and almost all of harmony is stacked on top of it.",d:"iv-asc",o:["M3", "m3"]},
+ {id:"s1b",t:"Major or minor 3rd, together",l:"Both notes at once. Nothing moves in time, so you judge the colour of the blend.",w:"Played one after the other, you can measure the distance. Played together you cannot, so you are judging the quality of the blend instead. This is the harder skill and the more useful one, because chords arrive all at once.",d:"iv-harm",o:["M3", "m3"]},
+ {id:"s1c",t:"Major or minor triad",l:"Same root, same 5th. Only the middle note changes.",w:"A triad is three notes stacked in 3rds: root, 3rd, 5th. A minor triad is a major triad with the 3rd lowered by a half step, which is exactly the difference you are listening for. The root and 5th are identical in both.",d:"tri-q",o:["maj", "min"]},
+ {id:"s1d",t:"Major or minor arpeggio",l:"The same two chords one note at a time instead of all at once, which is harder.",w:"A chord played one note after another is an arpeggio. A blocked chord gives you one colour to judge; an arpeggio makes you track pitches in sequence, which is what you actually do when working out a riff by ear.",d:"tri-arp",o:["maj", "min"]},
+ {id:"s1e",t:"Major or minor scale",l:"Seven notes rather than three. Listen to the 3rd and the 6th.",w:"Ionian and Aeolian contain the same seven notes: C major and A minor share a key signature. Played from the same root they differ at the 3rd, 6th and 7th, all a semitone lower in the minor.",d:"sc-maj",o:["ion", "aeo"]}]},
+{n:"The stable intervals",why:"Anchors. Once these are automatic you can measure everything else against them.",steps:[ {id:"s2a",t:"4ths, 5ths and octaves",l:"The three consonances. Wide, hollow, no tension in any of them.",w:"The perfect intervals have the simplest frequency ratios, 2:1, 3:2 and 4:3, so they blend rather than colour. A power chord is a perfect 5th with no 3rd, which is why it stays clear under high gain: there is no 3rd to fight the harmonics.",d:"iv-asc",o:["P4", "P5", "P8"]},
+ {id:"s2b",t:"3rds, 4ths, 5ths and octaves",l:"Adding the two 3rds you already know to the three you just learned.",w:"These five give you the skeleton of every triad. Once you can place a note as a 3rd, 4th, 5th or octave above a root, most chords name themselves.",d:"iv-asc",o:["m3", "M3", "P4", "P5", "P8"]},
+ {id:"s2c",t:"2nds and 3rds",l:"The narrow end. A major 2nd and a minor 3rd are one semitone apart.",w:"A major 2nd is two semitones and a minor 3rd is three, so they sit one semitone apart. This is where most interval mistakes happen. The 2nd is a step; the 3rd is the smallest thing that sounds like a leap.",d:"iv-asc",o:["m2", "M2", "m3", "M3"]},
+ {id:"s2d",t:"6ths and 7ths",l:"The wide end, and the one most people leave until last.",w:"Inversion is the shortcut here: every interval inverts to its complement within the octave. A minor 3rd inverted becomes a major 6th, a major 3rd becomes a minor 6th, a major 2nd becomes a minor 7th. If you know the small intervals you already half-know the wide ones.",d:"iv-asc",o:["m6", "M6", "m7", "M7"]},
+ {id:"s2e",t:"All twelve intervals, in sequence",l:"The full set. Fall back on the anchors when you are unsure.",w:"When you are unsure, measure against the anchors rather than guessing: is it wider or narrower than a 5th, above or below an octave.",d:"iv-asc"},
+ {id:"s2f",t:"All twelve intervals, descending",l:"Harder than ascending. Different intervals become confusable.",w:"Descending intervals are genuinely harder than ascending ones, because falling shapes are less familiar and your ear anchors on the higher note first. Bass lines and vocal melodies descend constantly, so this is not optional.",d:"iv-desc"},
+ {id:"s2g",t:"All twelve intervals, together",l:"Every interval as a simultaneous blend rather than a melodic step.",w:"The same twelve, but harmonic rather than melodic. Consonant ones fuse into a single sound; dissonant ones beat against each other. You are now judging texture rather than distance, and this is what you do when naming the interval between two voices in a chord.",d:"iv-harm"}]},
+{n:"Tension, and the bass note",why:"The sounds that will not sit still, and what happens when the lowest note changes.",steps:[ {id:"s3a",t:"Tritone or perfect 5th",l:"One semitone apart, but one is the most stable interval and the other the least.",w:"The tritone splits the octave exactly in half, six semitones, so it is the only interval that inverts into itself. It has no simple frequency ratio, which is why it refuses to settle next to the perfect 5th.",d:"iv-asc",o:["P5", "TT"]},
  {id:"s3a2",t:"Settled or unsettled",l:"A chord sets the key, then another. Does the second one want to go somewhere?",w:"You do not have to name a chord to hear what it is doing. Whether a chord strains back toward home is a separate thing from whether it is major or minor, and it is audible long before you can identify qualities reliably. This is the same idea as harmonic function in Chapter 7, reduced to the one distinction that carries most of the weight: pull, or no pull. Everything in that later chapter is a refinement of this.",d:"fn-pull"},
- {id:"s3b",t:"Diminished vs minor triad",l:"Diminished is a minor triad with the 5th lowered - two minor 3rds stacked.",w:"Losing the perfect 5th removes the stable frame, and the chord leans somewhere instead of sitting still. Berklee's ear training runs exactly this pair as its second exercise, straight after major against minor.",d:"tri-q",o:["min", "dim"]},
- {id:"s3c",t:"Major vs augmented triad",l:"Augmented is a major triad with the 5th raised - two major 3rds stacked, and no root.",w:"It is perfectly symmetrical, which means any of its notes could be the root and none of them sounds like home. Berklee runs this as its third exercise, again changing only one note from something you already know.",d:"tri-q",o:["maj", "aug"]},
+ {id:"s3b",t:"Diminished or minor triad",l:"Diminished is a minor triad with the 5th lowered - two minor 3rds stacked.",w:"Losing the perfect 5th removes the stable frame, and the chord leans somewhere instead of sitting still. This pair belongs second, straight after major against minor.",d:"tri-q",o:["min", "dim"]},
+ {id:"s3c",t:"Major or augmented triad",l:"Augmented is a major triad with the 5th raised - two major 3rds stacked, and no root.",w:"It is perfectly symmetrical, which means any of its notes could be the root and none of them sounds like home. This comes third, again changing only one note from something you already know.",d:"tri-q",o:["maj", "aug"]},
  {id:"s3d",t:"All four triad qualities",l:"Major, minor, diminished, augmented. Find the 3rd, then the 5th.",w:"All four differ only in the 3rd and the 5th. Identify the 3rd first, major or minor, then check the 5th, perfect, lowered or raised. Those two answers give you the name.",d:"tri-q",o:["maj", "min", "dim", "aug"]},
- {id:"s3e",t:"Suspensions added",l:"Sus2 and sus4 have no 3rd at all, so they are neither major nor minor.",w:"Suspended chords replace the 3rd with the 2nd or the 4th. That ambiguity is the point: they hang, waiting for the 3rd to arrive.",d:"tri-q"},
- {id:"s3f",t:"Root position vs 1st inversion",l:"Listen only to the lowest note. In 1st inversion the 3rd is in the bass.",w:"Berklee teaches inversions immediately after triads, before sevenths, and this app now follows that order. A chord's inversion is decided by its lowest note, never its highest: root position puts the root in the bass, 1st inversion puts the 3rd there. The notes are identical; only the foundation moved.",d:"tri-i",o:["r", "1"]},
- {id:"s3g",t:"All three triad inversions",l:"Root, 3rd or 5th in the bass. Sing the bottom note if it helps.",w:"Inversions let a bass line walk by step while the harmony stays where it is, which is what a slash chord like C/E is doing. Murray Brown notes that the second inversion needs care: it works best at a cadence, where it is called the cadential six-four.",d:"tri-i"}]},
-{n:"Sevenths",why:"A fourth note changes the function of a chord, not just its colour.",steps:[ {id:"s4a",t:"Dominant 7 vs maj7",l:"Same triad underneath. The 7th is one semitone higher on the maj7.",w:"Berklee builds all five seventh chords as a chain of single semitone drops, and this stage follows that chain. Start with maj7, which uses the 7th of the major scale, eleven semitones. Lower it to ten and you have a dominant 7: a chord that can end a song becomes one that has to move.",d:"sev-q",o:["maj7", "dom7"]},
- {id:"s4b",t:"m7 vs dominant 7",l:"Same flat 7th. The 3rd is what moves.",w:"Second link in the chain: lower the 3rd of a dominant 7 and you get a minor 7. In the dominant, the 3rd and the 7th are a tritone apart, and Ligon gives the mechanism that tritone drives - the seventh falls to the third of the next chord.",d:"sev-q",o:["dom7", "min7"]},
- {id:"s4c",t:"Half-diminished vs m7",l:"Same minor 3rd and flat 7th. Only the 5th differs.",w:"Third link: lower the 5th of a minor 7 and you get m7 flat 5, the half-diminished. This is the pair I originally left out, and Berklee runs it as an exercise in its own right, because the flattened 5th needs isolating before it gets buried in a four-way choice.",d:"sev-q",o:["min7", "m7b5"]},
- {id:"s4d",t:"Diminished 7 vs half-diminished",l:"One semitone apart on the 7th. Both have a flattened 5th.",w:"Last link: lower the 7th of a m7 flat 5 and you get a diminished 7, four evenly spaced minor 3rds. Berklee makes the spelling point that the 7th has now been lowered twice, so it is often written as its enharmonic equivalent to avoid a double flat.",d:"sev-q",o:["m7b5", "dim7"]},
- {id:"s4e",t:"The big three",l:"maj7, dominant 7, m7. Ninety per cent of the seventh chords you will meet.",w:"These are the chords built on degrees I, V and ii of a major key. An enormous amount of jazz and pop harmony is just these three moving around each other.",d:"sev-q",o:["maj7", "dom7", "min7"]},
+ {id:"s3e",t:"Triads and suspensions",l:"Sus2 and sus4 have no 3rd at all, so they are neither major nor minor.",w:"Suspended chords replace the 3rd with the 2nd or the 4th. That ambiguity is the point: they hang, waiting for the 3rd to arrive.",d:"tri-q"},
+ {id:"s3f",t:"Root position or 1st inversion",l:"Listen only to the lowest note. In 1st inversion the 3rd is in the bass.",w:"Inversions come immediately after triads and before sevenths, which is the order this app follows. A chord's inversion is decided by its lowest note, never its highest: root position puts the root in the bass, 1st inversion puts the 3rd there. The notes are identical; only the foundation moved.",d:"tri-i",o:["r", "1"]},
+ {id:"s3g",t:"All three triad inversions",l:"Root, 3rd or 5th in the bass. Sing the bottom note if it helps.",w:"Inversions let a bass line walk by step while the harmony stays where it is, which is what a slash chord like C/E is doing. The second inversion needs care: it works best at a cadence, where it is called the cadential six-four.",d:"tri-i"}]},
+{n:"Sevenths",why:"A fourth note changes the function of a chord, not just its colour.",steps:[ {id:"s4a",t:"Dominant 7 or maj7",l:"Same triad underneath. The 7th is one semitone higher on the maj7.",w:"All five seventh chords can be built as a chain of single semitone drops, and this stage follows that chain. Start with maj7, which uses the 7th of the major scale, eleven semitones. Lower it to ten and you have a dominant 7: a chord that can end a song becomes one that has to move.",d:"sev-q",o:["maj7", "dom7"]},
+ {id:"s4b",t:"m7 or dominant 7",l:"Same flat 7th. The 3rd is what moves.",w:"Second link in the chain: lower the 3rd of a dominant 7 and you get a minor 7. In the dominant, the 3rd and the 7th are a tritone apart, and the mechanism that tritone drives is this: the seventh falls to the third of the next chord.",d:"sev-q",o:["dom7", "min7"]},
+ {id:"s4c",t:"Half-diminished or m7",l:"Same minor 3rd and flat 7th. Only the 5th differs.",w:"Third link: lower the 5th of a minor 7 and you get m7 flat 5, the half-diminished. This is the pair originally left out, and it deserves an exercise in its own right, because the flattened 5th needs isolating before it gets buried in a four-way choice.",d:"sev-q",o:["min7", "m7b5"]},
+ {id:"s4d",t:"Diminished 7 or half-diminished",l:"One semitone apart on the 7th. Both have a flattened 5th.",w:"Last link: lower the 7th of a m7 flat 5 and you get a diminished 7, four evenly spaced minor 3rds. The spelling point is that the 7th has now been lowered twice, so it is often written as its enharmonic equivalent to avoid a double flat.",d:"sev-q",o:["m7b5", "dim7"]},
+ {id:"s4e",t:"maj7, dominant 7 and m7",l:"maj7, dominant 7, m7. Ninety per cent of the seventh chords you will meet.",w:"These are the chords built on degrees I, V and ii of a major key. An enormous amount of jazz and pop harmony is just these three moving around each other.",d:"sev-q",o:["maj7", "dom7", "min7"]},
  {id:"s4f",t:"Six seventh qualities",l:"Adding minor-major 7, the one that sounds faintly sinister.",w:"The minor-major 7 is a minor triad carrying the natural 7th, which comes out of harmonic minor. With these six you have covered essentially every seventh chord you will meet in practice.",d:"sev-q",o:["maj7", "dom7", "min7", "m7b5", "dim7", "mMaj7"]},
  {id:"s4g",t:"Seventh chord inversions",l:"Four positions. 3rd inversion puts the 7th in the bass and sounds unstable.",w:"A four-note chord has four possible bass notes. 3rd inversion puts the 7th at the bottom, a step below the root, and that near-collision is why it sounds unstable and nearly always falls.",d:"sev-i"},
  {id:"s4h",t:"Sevenths, arpeggiated",l:"The same six qualities one note at a time.",w:"A blocked seventh chord gives you one colour to judge; an arpeggio makes you track four pitches in order. This is the harder version and the one that matters for transcription, because a guitar rarely hands you all four notes at once.",d:"sev-arp"},
  {id:"s4i",t:"Extended and altered",l:"Ninths, elevenths, thirteenths and the altered dominants.",w:"An extension is a chord tone beyond the 7th, named as a compound interval: the 9th is a 2nd an octave up, the 13th a 6th. Altering one - flat 9, sharp 9, sharp 11 - sharpens a dominant's need to resolve. This is the widest answer set in the app and it is genuinely difficult.",d:"ext-q"},
- {id:"s4j",t:"Voicing type",l:"Same chord, same inversion, different spacing.",w:"Berklee separates spacing from inversion: close position keeps every chord member inside one octave, open position spreads them wider, and neither changes which note is in the bass. Drop 2 is the standard guitar voicing because it is playable where close position is not.",d:"voi"}]},
-{n:"Hearing inside a key",why:"Naming a sound in isolation is one skill. Naming it against a tonic is the one you use.",steps:[ {id:"s5a",t:"Scale degrees in a major key",l:"A cadence sets the key, then one note. Name it against the tonic, not the note before.",w:"This is the skill Carter builds towards with the concept of the root note, and it is different from interval recognition. Instead of measuring one note against the previous one, you measure everything against a tonic you are holding in your head. It is how you work out a melody without a reference pitch.",d:"deg-maj"},
+ {id:"s4j",t:"Voicing type",l:"Same chord, same inversion, different spacing.",w:"Spacing is separate from inversion: close position keeps every chord member inside one octave, open position spreads them wider, and neither changes which note is in the bass. Drop 2 is the standard guitar voicing because it is playable where close position is not.",d:"voi"}]},
+{n:"Hearing inside a key",why:"Naming a sound in isolation is one skill. Naming it against a tonic is the one you use.",steps:[ {id:"s5a",t:"Scale degrees in a major key",l:"A cadence sets the key, then one note. Name it against the tonic, not the note before.",w:"This is the skill the concept of the root note builds towards, and it is different from interval recognition. Instead of measuring one note against the previous one, you measure everything against a tonic you are holding in your head. It is how you work out a melody without a reference pitch.",d:"deg-maj"},
  {id:"s5b",t:"Scale degrees in a minor key",l:"Same task, minor tonic. The 3rd, 6th and 7th all sit lower.",w:"The same skill in a minor context. Your reference points move, and the degrees you learned in major no longer fall where you expect, which is why this needs separate practice rather than transferring automatically.",d:"deg-min"},
  {id:"s5c",t:"Compound intervals",l:"Wider than an octave. Reduce them to the simple interval plus an octave.",w:"A compound interval is a simple interval plus an octave: a 9th is a 2nd, an 11th is a 4th, a 13th is a 6th. Chord extensions are named this way, which is why a 13th chord contains what is really a major 6th an octave up.",d:"iv-comp"},
  {id:"s5d",t:"Root motion",l:"How far the bass moved between two chords, ignoring their quality.",w:"Down a 5th is the strongest and most common, which is why the circle of fifths is built from it. Up a 2nd is next. Down a 3rd is the smoothest, because the two chords share two notes.",d:"root",o:["d5", "u2", "d3"]},
  {id:"s5e",t:"All seven root motions",l:"Including the tritone, which never sounds accidental.",w:"Once you hear root motion reliably you can follow a progression without having to name every chord quality in it.",d:"root"}]},
-{n:"Modes",why:"Each mode is the major scale with one or two notes moved. Learn the moved note, not the whole scale.",steps:[ {id:"s6a",t:"Aeolian vs Dorian",l:"One note apart: the 6th. Aeolian lowers it, Dorian keeps it natural, and that is the entire difference.",w:"Both are minor: lowered 3rd and lowered 7th. They part company at the 6th, which Dorian keeps natural. That single note is the whole reason Dorian sounds hopeful and Aeolian does not.",d:"sc-maj",o:["aeo", "dor"]},
- {id:"s6b",t:"Ionian vs Lydian",l:"One note apart: the 4th. Lydian raises it and floats.",w:"Lydian is major with a raised 4th. It is the brightest of the seven modes, because every one of its notes sits at or above its position in the major scale.",d:"sc-maj",o:["ion", "lyd"]},
- {id:"s6c",t:"Mixolydian vs Ionian",l:"One note apart: the 7th. Mixolydian lowers it and stops resolving.",w:"Taking away the leading tone takes away the pull home, which is why Mixolydian suits riffs that circle rather than resolve.",d:"sc-maj",o:["ion", "mix"]},
- {id:"s6d",t:"Phrygian vs Aeolian",l:"One note apart: the 2nd. Phrygian lowers it, and that semitone is the whole flavour.",w:"That semitone immediately above the root is the darkest interval in common use, and it is why Phrygian turns up everywhere in metal.",d:"sc-maj",o:["aeo", "phr"]},
- {id:"s6e",t:"All seven major modes",l:"Order them by brightness: Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian.",w:"Each step down that list lowers exactly one more note. Worth flagging: this brightness ordering is a common teaching device but it does not appear in any of your books, so treat it as a useful mental model rather than a sourced fact.",d:"sc-maj"},
- {id:"s6f",t:"Harmonic minor vs Phrygian dominant",l:"Same seven notes, different starting point. You already know harmonic minor.",w:"Phrygian dominant is the fifth mode of harmonic minor. Carter names it Phrygian #3, which says the same thing more plainly: it is Phrygian with the 3rd raised. A harmonic minor and E Phrygian dominant contain identical pitches; only the note that feels like home has changed.",d:"sc-harm",o:["hm", "phrdom"]},
- {id:"s6g",t:"Pentatonic and blues",l:"Fewer notes, so the gaps are the identifying feature.",w:"Carter is explicit that pentatonics exist to remove the semitone clashes from the diatonic scale: two notes are omitted, and what is left cannot clash. Minor pentatonic is the same five notes as major pentatonic started from the 6th degree. The blues scale adds a lowered 5th as a passing note.",d:"sc-pent",o:["majp", "minp", "blues"]},
+{n:"Modes",why:"Each mode is the major scale with one or two notes moved. Learn the moved note, not the whole scale.",steps:[ {id:"s6a",t:"Aeolian or Dorian",l:"One note apart: the 6th. Aeolian lowers it, Dorian keeps it natural, and that is the entire difference.",w:"Both are minor: lowered 3rd and lowered 7th. They part company at the 6th, which Dorian keeps natural. That single note is the whole reason Dorian sounds hopeful and Aeolian does not.",d:"sc-maj",o:["aeo", "dor"]},
+ {id:"s6b",t:"Ionian or Lydian",l:"One note apart: the 4th. Lydian raises it and floats.",w:"Lydian is major with a raised 4th. It is the brightest of the seven modes, because every one of its notes sits at or above its position in the major scale.",d:"sc-maj",o:["ion", "lyd"]},
+ {id:"s6c",t:"Mixolydian or Ionian",l:"One note apart: the 7th. Mixolydian lowers it and stops resolving.",w:"Taking away the leading tone takes away the pull home, which is why Mixolydian suits riffs that circle rather than resolve.",d:"sc-maj",o:["ion", "mix"]},
+ {id:"s6d",t:"Phrygian or Aeolian",l:"One note apart: the 2nd. Phrygian lowers it, and that semitone is the whole flavour.",w:"That semitone immediately above the root is the darkest interval in common use, and it is why Phrygian turns up everywhere in metal.",d:"sc-maj",o:["aeo", "phr"]},
+ {id:"s6e",t:"All seven major modes",l:"Order them by brightness: Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian.",w:"Each step down that list lowers exactly one more note. Worth flagging: this brightness ordering is a common teaching device rather than a formal rule, so treat it as a useful mental model.",d:"sc-maj"},
+ {id:"s6f",t:"Harmonic minor or Phrygian dominant",l:"Same seven notes, different starting point. You already know harmonic minor.",w:"Phrygian dominant is the fifth mode of harmonic minor. It is also named Phrygian #3, which says the same thing more plainly: it is Phrygian with the 3rd raised. A harmonic minor and E Phrygian dominant contain identical pitches; only the note that feels like home has changed.",d:"sc-harm",o:["hm", "phrdom"]},
+ {id:"s6g",t:"Pentatonic and blues",l:"Fewer notes, so the gaps are the identifying feature.",w:"Pentatonics exist to remove the semitone clashes from the diatonic scale: two notes are omitted, and what is left cannot clash. Minor pentatonic is the same five notes as major pentatonic started from the 6th degree. The blues scale adds a lowered 5th as a passing note.",d:"sc-pent",o:["majp", "minp", "blues"]},
  {id:"s6h",t:"Modes over a drone",l:"The same seven modes, with the tonic held underneath.",w:"A drone removes the guesswork about which note is home, so you hear each mode as a colour against a fixed centre rather than as a run of notes. That is much closer to how modes work in real music, and harder than identifying a scale in isolation.",d:"sc-drone"},
  {id:"s6i",t:"Melodic minor modes",l:"Seven more, each one note away from something you know.",w:"Melodic minor is natural minor with the 6th and 7th both raised. Its modes supply most of what jazz uses over altered dominants: Lydian dominant is a dominant with a raised 4th, and the altered scale is the seventh mode, where every extension is altered at once.",d:"sc-mel"},
  {id:"s6j",t:"Symmetric scales",l:"Scales built from one repeating interval.",w:"Whole tone is six whole steps; diminished alternates half and whole. Because the pattern repeats, they have no leading tone and no single tonic, which is why they float rather than resolve.",d:"sc-symm"}]},
-{n:"Movement",why:"Where chords go, not just what they are. This is the stage that answers key-change questions.",steps:[ {id:"s7a",t:"Perfect vs plagal cadence",l:"V to I against IV to I. One has a leading tone, the other does not.",w:"A cadence is how a phrase ends. V to I carries a leading tone that rises a semitone into the tonic, which is why it sounds like arrival. Murray Brown notes the raised 7th in harmonic minor exists precisely to supply that leading tone.",d:"cad",o:["pac", "plag"]},
+{n:"Movement",why:"Where chords go, not just what they are. This is the stage that answers key-change questions.",steps:[ {id:"s7a",t:"Perfect or plagal cadence",l:"V to I against IV to I. One has a leading tone, the other does not.",w:"A cadence is how a phrase ends. V to I carries a leading tone that rises a semitone into the tonic, which is why it sounds like arrival. The raised 7th in harmonic minor exists precisely to supply that leading tone.",d:"cad",o:["pac", "plag"]},
  {id:"s7b",t:"All five cadences",l:"Including the deceptive, which resolves to the wrong chord on purpose.",w:"Five ways to end a phrase. The deceptive cadence resolves the dominant to vi instead of I: the chord you were promised, withheld.",d:"cad"},
  {id:"s7c",t:"The four common progressions",l:"Same four chords in different orders. Listen to where the minor chord falls.",w:"Where the minor chord falls in the loop changes the emotional weight completely, even though the harmony is identical.",d:"pr-maj",o:["1451", "1645", "1564", "6415"]},
  {id:"s7c2",t:"Harmonic function",l:"A I chord sets the key, then one more. What is that second chord doing?",w:"Chords group by what they do, not by what they are. UnCAGED Part 2 divides a major key into three functions. Dominant chords, V and vii diminished, are tensions pulling back to the tonic. Pre-dominant chords, IV and ii, are the rising action that sets up a dominant. Tonic-expansion chords, vi and iii, barely move at all, because each shares two notes with the I chord and so colours the tonic rather than leaving it. Hearing function rather than chord names is what lets you predict where a piece is going, and it is the ear behind working out how one key moves to another.",d:"fn-maj"},
  {id:"s7d",t:"Minor progressions",l:"Including the flat-6 flat-7 loop most metal is built on.",w:"Natural minor has no leading tone, so these progressions circle rather than resolve, which is what makes them loop so comfortably under a riff.",d:"pr-min"},
  {id:"s7e",t:"Modal interchange",l:"A chord borrowed from the parallel minor. The flat 7 first, it is everywhere.",w:"Modal interchange borrows a chord from the parallel minor without leaving the major key. A minor iv in a major key is probably the saddest single substitution available to you.",d:"borrow",o:["b7", "b6", "iv"]},
  {id:"s7f",t:"All borrowed chords",l:"Including the Neapolitan, a major chord on the flat 2nd.",w:"The full set. The Neapolitan is built on the lowered 2nd and almost always heads for the dominant.",d:"borrow"},
- {id:"s7g",t:"Secondary dominants",l:"A dominant 7th aimed at a chord that is not the tonic.",w:"A key change lasting one chord. In C, V of V is D7, and it pulls to G exactly as G7 pulls to C. Ligon's outlines are built on this: the seventh of each chord falling to the third of the next.",d:"secd"},
+ {id:"s7g",t:"Secondary dominants",l:"A dominant 7th aimed at a chord that is not the tonic.",w:"A key change lasting one chord. In C, V of V is D7, and it pulls to G exactly as G7 pulls to C. Linear outlines are built on this: the seventh of each chord falling to the third of the next.",d:"secd"},
   {id:"s7i",t:"Blues forms",l:"Four twelve-bar variants. Listen to bars two, nine and ten.",w:"All four are twelve bars long, so the length tells you nothing. The quick change puts IV in bar two instead of staying on I. The jazz blues adds ii-V turnarounds and a vi chord. The minor blues approaches the V from the flat VI above it. Bars two, nine and ten are where they separate.",d:"blues"},
 {id:"s7h",t:"Modulation",l:"Two keys, back to back. Name the distance between them.",w:"Modulation is a change of key centre. Name the distance: up a semitone, to the dominant, to the relative or parallel minor, or a chromatic mediant. This is the ear behind hearing how a song moves between keys, and the last skill you need before you can work out how a piece bridges one key to another.",d:"modul"},
- {id:"s7j",t:"Closely related keys",l:"Home, then a ii-V, then the new key. Which degree did you land on?",w:"This is Ligon\u2019s own ear training exercise, and it is the mechanism behind a key change rather than just its distance. He lists five closely related keys - from C major they are D minor, E minor, F major, G major and A minor - and gets to each one using the ii-V of the target. His instruction is to sing them: give yourself a starting pitch, sing through the modulation, then check yourself. Once these are reliable he moves to remote keys. This is the last thing you need in order to hear how a piece bridges one key to another.",d:"close"}]},
+ {id:"s7j",t:"Closely related keys",l:"Home, then a ii-V, then the new key. Which degree did you land on?",w:"This is an ear training exercise in its own right, and it is the mechanism behind a key change rather than just its distance. He lists five closely related keys - from C major they are D minor, E minor, F major, G major and A minor - and gets to each one using the ii-V of the target. His instruction is to sing them: give yourself a starting pitch, sing through the modulation, then check yourself. Once these are reliable he moves to remote keys. This is the last thing you need in order to hear how a piece bridges one key to another.",d:"close"}]},
 {n:"Naming the notes",why:"Knowing what a sound is called, not only what it sounds like. Do these anywhere; no headphones needed.",steps:[
- {id:"s8a",t:"3rds above a note",l:"No listening required. Name the note a 3rd above the one given.",w:"This is spelling rather than hearing, and it is the other half of knowing an interval. A major 3rd above E flat is G; a minor 3rd above E flat is G flat. The sound plays after you answer so the name and the sound attach to each other.",d:"nm-3rd"},
  {id:"s8b",t:"Anchors above a note",l:"The 3rds you know plus the perfect intervals, from any starting note.",w:"The same five intervals you learned as anchors by ear, now as spellings. Being able to name a 5th above any note is what lets you work out a chord on the fretboard without counting frets one at a time.",d:"nm-anch"},
  {id:"s8c",t:"Any interval above a note",l:"All twelve, from any of the twelve starting notes.",w:"One hundred and forty-four combinations. This is the drill that makes the fretboard arithmetic automatic, and it is worth doing away from the guitar so you are recalling rather than counting.",d:"nm-up"},
- {id:"s8d",t:"Any interval below a note",l:"The same again downwards, which is much harder.",w:"Downward spelling is the weak side for almost everyone, and it is what you need when working out a bass line or voicing a chord under a melody note. Murray Brown's inversion rule is the shortcut: a 5th below is the same note as a 4th above, an octave down.",d:"nm-dn"},
+ {id:"s8d",t:"Any interval below a note",l:"The same again downwards, which is much harder.",w:"Downward spelling is the side almost everyone has to build deliberately, and it is what you need when working out a bass line or voicing a chord under a melody note. The inversion rule is the shortcut: a 5th below is the same note as a 4th above, an octave down.",d:"nm-dn"},
  {id:"s8e",t:"Chord tones",l:"Name the 3rd, 5th or 7th of a named chord.",w:"The last step from spelling to playing. If you can name the 7th of an A flat dominant chord without working up from the root, you can find it on the neck. The chord sounds as you answer, with the target note brought forward in the arpeggio.",d:"nm-ch"}]},
 {n:"Form and time",why:"Hearing the shape of a whole section, not just the moment. This is what lets you map a song rather than name a chord.",steps:[
- {id:"s9a",t:"Four bars or eight",l:"Count the bars. The click marks every beat, with an accent on the downbeat.",w:"Baione's blues chapter sets this as a listening task in its own right: work out the form and arrangement by ear, including how long each section lasts. Start with the two commonest lengths. Count in bars, not beats, and let the accented downbeat do the counting for you.",d:"fm-bars",o:["b4", "b8"]},
+ {id:"s9a",t:"Four bars or eight",l:"Count the bars. The click marks every beat, with an accent on the downbeat.",w:"This is a listening task in its own right: work out the form and arrangement by ear, including how long each section lasts. Start with the two commonest lengths. Count in bars, not beats, and let the accented downbeat do the counting for you.",d:"fm-bars",o:["b4", "b8"]},
  {id:"s9b",t:"All four section lengths",l:"Four, eight, twelve or sixteen bars.",w:"The harmony here is deliberately plain and switches between major and minor, because a length should not come with its own sound attached. In real music twelve bars usually means a blues, but if this exercise always played one you would learn to recognise the blues rather than to count. Sixteen is long enough that you have to count in groups of four.",d:"fm-bars"},
- {id:"s9c",t:"How long each chord lasts",l:"Same eight bars every time. Only the rate of change moves.",w:"The other half of Baione's question: for how many measures does each chord last. This is what separates a progression that moves from a riff that sits still, and it is usually the first thing you need when writing a song down.",d:"fm-len"},
- {id:"s9d",t:"Beats and tuning",l:"Two notes together. Listen for waves rather than pitch.",w:"When two pitches are nearly identical they interfere and produce audible beats, slow waves in the volume. Baione's tuning method is to ignore the pitch and listen for those waves: keep adjusting until they disappear. It is a more reliable way to tune than trying to hear the interval, and it is the same skill that tells you a guitar has drifted.",d:"fm-tune"}]},
+ {id:"s9c",t:"How long each chord lasts",l:"Same eight bars every time. Only the rate of change moves.",w:"The other half of the question: for how many measures does each chord last. This is what separates a progression that moves from a riff that sits still, and it is usually the first thing you need when writing a song down.",d:"fm-len"},
+ {id:"s9d",t:"Beats and tuning",l:"Two notes together. Listen for waves rather than pitch.",w:"When two pitches are nearly identical they interfere and produce audible beats, slow waves in the volume. The tuning method is to ignore the pitch and listen for those waves: keep adjusting until they disappear. It is a more reliable way to tune than trying to hear the interval, and it is the same skill that tells you a guitar has drifted.",d:"fm-tune"}]},
 {n:"Rhythm",why:"Time rather than pitch. Count first; the feel arrives later.",steps:[
- {id:"s10a",t:"Quarters, eighths, sixteenths",l:"How many hits fit inside one beat. Count, do not feel, to begin with.",w:"Subdivision is how many even parts the beat is cut into. Baione makes this the foundation of the whole rhythmic side: understanding and feeling subdivisions is what lets you play every other kind of groove. Leavitt's instruction is the practical one - count the rhythm until you can feel the phrase, and eventually you recognise whole groups without counting at all.",d:"subdiv",o:["q", "e", "s16"]},
- {id:"s10b",t:"Triplets against sixteenths",l:"Three per beat or four. Both sound busy; only one divides the beat evenly in two.",w:"This is the pair almost everyone confuses. A triplet cuts the beat into three, a sixteenth into four. The tell is that sixteenths subdivide again into pairs you can tap, while triplets never resolve into an even count. Getting this reliable is what makes swing legible later.",d:"subdiv",o:["t8", "s16"]},
+ {id:"s10a",t:"Quarters, eighths, sixteenths",l:"How many hits fit inside one beat. Count, do not feel, to begin with.",w:"Subdivision is how many even parts the beat is cut into. This is the foundation of the whole rhythmic side: understanding and feeling subdivisions is what lets you play every other kind of groove. The practical instruction is to count the rhythm until you can feel the phrase, and eventually you recognise whole groups without counting at all.",d:"subdiv",o:["q", "e", "s16"]},
+ {id:"s10b",t:"Triplets or sixteenths",l:"Three per beat or four. Both sound busy; only one divides the beat evenly in two.",w:"This is the pair almost everyone confuses. A triplet cuts the beat into three, a sixteenth into four. The tell is that sixteenths subdivide again into pairs you can tap, while triplets never resolve into an even count. Getting this reliable is what makes swing legible later.",d:"subdiv",o:["t8", "s16"]},
  {id:"s10c",t:"All eight subdivisions",l:"From quarter notes to thirty-seconds, including the awkward ones.",w:"Quintuplets and septuplets do not fit the pulse comfortably, which is exactly why they are worth hearing. At the top end, thirty-seconds stop being a rhythm you count and become a texture.",d:"subdiv"},
- {id:"s10d",t:"Simple time",l:"Two, three or four beats to the bar. Count from the accent.",w:"In simple time the beat divides into two. Carter's ordering puts time signatures before subdivision complexity, and the top number of the signature is what you are counting here: how many beats pass before the accent comes round again.",d:"metre",o:["44", "34", "24"]},
+ {id:"s10d",t:"Simple time",l:"Two, three or four beats to the bar. Count from the accent.",w:"In simple time the beat divides into two. Time signatures come before subdivision complexity, and the top number of the signature is what you are counting here: how many beats pass before the accent comes round again.",d:"metre",o:["44", "34", "24"]},
  {id:"s10e",t:"Compound time",l:"6/8, 9/8 and 12/8. The beat divides into three, not two.",w:"That is the whole difference: in compound time each beat splits in three, which is what produces the lilt. 12/8 is the metre behind most slow blues, and it is why a slow blues feels like it is rolling rather than marching.",d:"metre",o:["68", "98", "128"]},
  {id:"s10f",t:"All eight metres",l:"Adding 5/4 and 7/8, where the bar does not divide evenly.",w:"Odd metres are grouped rather than counted flat: 7/8 is felt as 3+2+2 or 2+2+3, and which grouping it is changes the character completely. Progressive metal lives here.",d:"metre"},
- {id:"s10g",t:"Straight or swung",l:"Are the two halves of the beat equal, or is the first one longer?",w:"Baione states it plainly: eighth notes in a shuffle are usually played as triplets even though they are written as straight eighths. Straight means the beat splits evenly in two; swung means it splits in three and you hear the first and third.",d:"feel",o:["str8", "sw8"]},
+ {id:"s10g",t:"Straight or swung",l:"Are the two halves of the beat equal, or is the first one longer?",w:"Stated plainly: eighth notes in a shuffle are usually played as triplets even though they are written as straight eighths. Straight means the beat splits evenly in two; swung means it splits in three and you hear the first and third.",d:"feel",o:["str8", "sw8"]},
  {id:"s10h",t:"All four feels",l:"Adding straight sixteenths and the gallop.",w:"The gallop is a dotted eighth followed by a sixteenth, so the second note arrives late and clipped. It is the rhythm most galloping metal riffs are built from, and it is not the same thing as a swing even though both are uneven.",d:"feel"},
  {id:"s10i",t:"Tempo estimate",l:"Name the speed in beats per minute, to the nearest band.",w:"Useful anchors: 60 bpm is one beat per second, and 120 is the default on nearly every drum machine, so most people already know that speed without realising. Estimate against those two rather than trying to count.",d:"tempo"},
  {id:"s10j",t:"Polyrhythm",l:"Two rhythms at once. Name the ratio.",w:"Three against two is the one to learn first because everything else is measured against it. In four against three neither side lines up until the end of the cycle, and by seven against four you stop hearing two rhythms and start hearing one uneven texture.",d:"poly"}]},
@@ -1587,6 +1858,15 @@ steps:[ {id:"s1a",t:"Minor 3rd vs major 3rd",l:"One semitone apart. The lower no
 KEYS.forEach(function(k,i){DECKS.push({id:"ky-"+k.id,g:"Keys",
  name:k.n+" major",tier:1+Math.floor(i/3),kind:"keyq",keys:[k.id],
  opts:keyOpts([k]),cols:3});});
+[["di-c",["C"],true,"From the tonic, in C major",1],
+ ["di-cany",["C"],false,"Any two notes, in C major",2],
+ ["di-sharp",["G","D","A"],true,"From the tonic, sharp keys",2],
+ ["di-sharpany",["G","D","A","E","B"],false,"Any two notes, sharp keys",3],
+ ["di-flatany",["F","Bb","Eb","Ab","Db"],false,"Any two notes, flat keys",3],
+ ["di-all",KEYS.map(function(k){return k.id;}),false,"Any two notes, all twelve",4]]
+ .forEach(function(d){DECKS.push({id:d[0],g:"iv",name:d[3],tier:d[4],kind:"dint",
+  keys:d[1],tonicOnly:d[2],opts:diOpts(d[2]),cols:3});});
+
 DECKS.push({id:"ky-sharp",g:"Keys",name:"The sharp keys",tier:3,kind:"keyq",
  keys:["C","G","D","A","E","B"],opts:keyOpts([keyById("C"),keyById("G"),
  keyById("D"),keyById("A"),keyById("E"),keyById("B")]),cols:3});
@@ -1599,95 +1879,175 @@ DECKS.push({id:"ky-all",g:"Keys",name:"All twelve keys",tier:4,kind:"keyq",
 
 /* ==================== TRACKS: theory / ear / sound ===================== */
 const GROUNDWORK={n:"Groundwork",tr:"Theory",
-why:"Read this first - it is the one chapter the others assume. The three facts everything else is derived from, and no listening required.",
+why:"Read this first - it is the one chapter the others assume. Where the notes came from, and what everything else is derived from.",
 lesson:[
 ["h","Why this comes first"],
-["p","Two questions get asked constantly in the rest of this book. What is the relative minor of a key, and what are the chords in a key. Both look like things you memorise. Neither is. Memorised separately they are ninety-odd unrelated facts; derived, they come from about three. This chapter is those three, and nothing here needs headphones."],
+["p","Music theory is a set of tools for answering questions about what you are hearing and playing. What key is this. What chords belong in it. Why does that note pull towards the next one. What makes one scale sound different from another. This chapter builds the two tools everything else leans on hardest:"],
+["ul",[
+"The major scale formula - tone, tone, semitone, tone, tone, tone, semitone, using each letter name once. That spells any key, and every mode and minor scale later on is described as a change to it.",
+"The fixed order the accidentals arrive in - sharps F C G D A E B, flats the same list backwards. That reads any key signature."]],
+["p","From those two you can work out which chords live in a key, which is the question that comes up most often the moment you start playing with other people. One smaller result falls out at the same time: the relative minor sits on degree 6. It is worth knowing, but it matters less than the two above, and minor is only the first of the alternatives - the modes arrive later and are built the same way."],
+["p","Working these out is how you start. Repetition is how you finish: the drills exist so that the answers stop being arithmetic and become recall."],
 ["h","The alphabet, and the two joins"],
 ["p","Music uses seven letters, A to G, then starts again. A **semitone** is the smallest distance in Western music - one fret on the guitar, or one piano key counting the black ones. A **tone**, also called a **whole step**, is simply two semitones."],
-["p","Between most neighbouring letters there is a tone, but at two places there is only a semitone with no note in between: E to F, and B to C. Steve Krenz, a guitar teacher known for drilling fundamentals until they are automatic rather than merely understood, singles these two out, because forgetting them is the commonest source of wrong scale spellings."],
+["p","Between most neighbouring letters there is a tone, but at two places there is only a semitone with no note in between: E to F, and B to C. Forgetting those two is the commonest source of wrong scale spellings."],
+["kbd",null,true],
+["p","On a keyboard the two joins are visible: every other pair of white keys has a black key between them, and these two do not. On a guitar they are the two places where the pattern of the fretboard changes."],
 ["p","An **accidental** is a sign that raises or lowers a letter by a semitone - a sharp raises, a flat lowers. Every accidental you will ever write exists to keep a pattern regular in spite of those two joins."],
 ["ex","Counting from E","E up a tone is F sharp, not F, because E to F is only a semitone and a tone has to go one further. E up a semitone is F. Compare with C: C up a tone is D, because C to D already contains a gap."],
+["kbd",["E:start","F:semitone","F#:tone"]],
 ["h","The generator: the major scale formula"],
-["p","A **scale** is an ordered set of notes spanning an **octave** - the distance from a note to the next note of the same name, twelve semitones up, and the **major scale** is the one everything else in this book is measured against. In every key it uses the same pattern of steps from its starting note: tone, tone, semitone, tone, tone, tone, semitone. Written short: W W H W W H W. That is the generator. Krenz is blunt that this pattern, and the key signatures it produces, have to be memorised the way multiplication tables are, because everything downstream assumes it."],
+["p","A **scale** is an ordered set of notes spanning an **octave** - the distance from a note to the next of the same name, and the **major scale** is the one everything else is measured against. In every key it uses the same pattern of steps from its starting note: tone, tone, semitone, tone, tone, tone, semitone. Written short: W W H W W H W. That is the generator. This pattern, and the key signatures it produces, have to be memorised the way multiplication tables are, because everything downstream assumes it."],
 ["p","Each note of a scale is called a **degree**, numbered 1 to 7 from the starting note. Degree 1 is the **tonic** - the note the scale is named after and the one that sounds like home."],
 ["p","One more rule stops the spelling going wrong: use each letter name exactly once. A scale runs A B C D E F G in order, whatever accidentals it needs. If you find yourself writing two of the same letter, or skipping one, the spelling is wrong even if the sounds are right."],
 ["ex","Building G major from scratch","Start on G and apply W W H W W H W. G, tone to A, tone to B, semitone to C, tone to D, tone to E, tone to F sharp - because E to F is only a semitone and we need a tone. Then semitone from F sharp to G. Result: G A B C D E F sharp. Seven letters, each used once, one sharp."],
+["kbd",["G:1","A:2","B:3","C:4","D:5","E:6","F#:7"]],
 ["ex","Building F major from scratch","Start on F. Tone to G, tone to A, semitone to B flat - not A sharp, because A is already used and B has not been. Tone to C, tone to D, tone to E, semitone to F. Result: F G A B flat C D E. One flat."],
+["kbd",["F:1","G:2","A:3","Bb:4","C:5","D:6","E:7"]],
 ["h","Key signatures, and the order they arrive in"],
 ["p","Rather than rebuild every scale from the formula each time, the accidentals are collected at the front of the stave as a **key signature** - the fixed set of sharps or flats that applies for the whole piece. A signature never mixes sharps and flats."],
 ["p","They always arrive in a fixed order. Sharps: F, C, G, D, A, E, B. Flats: exactly the reverse, B, E, A, D, G, C, F. So a key with three sharps has F sharp, C sharp and G sharp, never some other three."],
-["p","The keys themselves arrive in fifths. An **interval** is the distance between two notes, and a fifth spans five letter names. James Murray Brown, a theorist known for reducing the rudiments to rules you apply rather than facts you recite, builds the keys this way: C has nothing, the key a fifth above C is G with one sharp, a fifth above that is D with two, and so on. Going the other way, a fifth below C is F with one flat, then B flat with two. This is why you practise in this order rather than chromatically: each key differs from the last by exactly one accidental, so each is a small edit rather than a fresh problem."],
+["p","An **interval** is the distance between two notes, named by how many letter names it spans. Most intervals come in major and minor forms, but four do not: the unison, the 4th, the 5th and the octave are called **perfect**. The reason is that they stay perfect when you turn them upside down. Move the lower note of a **perfect 4th** up an octave and it becomes a **perfect 5th**; do the same to a major 3rd and it becomes a minor 6th. Perfect intervals also have the simplest frequency ratios of any interval, which is why they sound so settled."],
+["p","The keys themselves arrive in fifths. The keys are built this way: C has nothing, the key a fifth above C is G with one sharp, a fifth above that is D with two, and so on. Going the other way, a fifth below C is F with one flat, then B flat with two. This is why you practise in this order rather than chromatically: each key differs from the last by exactly one accidental, so each is a small edit rather than a fresh problem."],
+["cof"],
+["p","Read it clockwise from C and each step adds one sharp; anticlockwise adds one flat. The inner ring is each key's relative minor, which shares its signature. The two sides meet at the bottom, where the same pitches are written either way."],
 ["p","The **leading note** is degree 7, a semitone below the tonic, so named because it leans upward into it."],
-["src","Murray Brown gives the rule for reading a signature backwards. In a major key the last sharp is the leading note, so the tonic is the semitone above it. The last flat is degree 4, so the tonic is the flat before it. Four sharps ends on D sharp, a semitone below E, so the key is E major."],
+["p","There is a rule for reading a signature backwards. In a major key the last sharp is the leading note, so the tonic is the semitone above it. The last flat is degree 4, so the tonic is the flat before it. Four sharps ends on D sharp, a semitone below E, so the key is E major."],
 ["q","A key signature has two sharps. Which two, and what major key is it?","F sharp and C sharp, because sharps always arrive in the order F C G D A E B. The last sharp is C sharp, and the tonic sits a semitone above it, so the key is D major."],
 ["q","Build A major using the formula, and say how many sharps it has.","A, tone to B, tone to C sharp, semitone to D, tone to E, tone to F sharp, tone to G sharp, semitone to A. Three sharps - F sharp, C sharp, G sharp, which is the first three of the sharp order, as it must be."],
-["h","Derived fact one: the relative minor"],
+["h","Working out the relative minor"],
 ["p","The **relative minor** of a major key starts on degree 6 of that key and uses exactly the same seven notes, so it carries the same key signature. Count up to degree 6 and you have it."],
-["p","Krenz gives a shortcut alongside: degree 6 can be reached by going up six steps or down two, which on the guitar means three frets down the same string. Use the shortcut for speed once you can already derive it, not instead of deriving it. The counting is what explains why the signatures match; the shortcut explains nothing."],
+["p","There is a shortcut alongside: degree 6 can be reached by going up six steps or down two, which on the guitar means three frets down the same string. Use the shortcut for speed once you can already derive it, not instead of deriving it. The counting is what explains why the signatures match; the shortcut explains nothing."],
 ["q","Relative minor of E flat major?","C minor. E flat major is E flat, F, G, A flat, B flat, C - degree 6 is C. Both carry three flats."],
 ["q","A piece has four flats and is in a minor key. Which minor key?","F minor. Four flats is A flat major, since the last flat is D flat and the flat before it is A flat. The relative minor starts on degree 6 of A flat major - A flat, B flat, C, D flat, E flat, F - so F minor."],
-["h","Derived fact two: the chords in a key"],
+["h","Working out the chords in a key"],
 ["p","A **triad** is a three-note chord. Build one on any degree of the scale by taking that note, skipping one, taking the next, skipping one, taking the next. The note it is built from is the **root**."],
 ["p","The interval from the root to the middle note is a **3rd**, and its size decides the chord's **quality** - the word for which flavour of chord it is. Four semitones makes it major and three makes it minor, a difference of one semitone."],
 ["p","Do this on all seven degrees using only notes from the key and a pattern falls out that is the same in every major key: major, minor, minor, major, major, minor, diminished. Written in **Roman numerals** - the standard way of naming a chord by its degree rather than its letter - that is I, ii, iii, IV, V, vi and vii, with lower case marking the minor ones. **Diminished** means both the 3rd and the 5th are small, which is why the chord on degree 7 sounds unstable."],
-["p","Do not take the pattern on trust. Build it yourself in two or three keys and watch it appear, because the point is that it is a consequence rather than a rule. Murray Brown gives the reason: a triad's quality is decided by the 3rd above its root, and the fixed spacing of the major scale forces those thirds into that order."],
+["p","Do not take the pattern on trust. Build it yourself in two or three keys and watch it appear, because the point is that it is a consequence rather than a rule. The reason: a triad's quality is decided by the 3rd above its root, and the fixed spacing of the major scale forces those thirds into that order."],
 ["ex","The ii chord of D major","D major is D E F sharp G A B C sharp. Degree 2 is E. Skip F sharp, take G. Skip A, take B. So E G B. E up to G is three semitones, a minor 3rd, so the chord is E minor, which matches the pattern, since the second chord in any major key is minor."],
+["kbd",["E:root","G:3rd","B:5th"]],
 ["q","What is the V chord of B flat major, and what quality?","F major. B flat major is B flat, C, D, E flat, F, G, A. Degree 5 is F; stack thirds within the key and you get F, A, C. The fifth chord of any major key is major."],
 ["q","You are in the key of A and a piece uses an F sharp minor chord. Which numeral is that?","vi. A major is A B C sharp D E F sharp G sharp, so F sharp is degree 6, and the sixth chord in a major key is minor."],
 ["h","How to use the drills"],
-["p","The next chapter takes these three facts around the circle of fifths one key at a time, starting at C where there is nothing to remember. Each key adds a single accidental to the one before, and the drill asks scale degrees, relative minors, triad roots and key signatures in that key until they are automatic. Review steps at the end of each side mix the keys back together, because the point is not to be fluent in a key when you already know which key is coming."]
+["p","The next chapter takes all of this around the circle of fifths one key at a time, starting at C where there is nothing to remember. Each key adds a single accidental to the one before, and the drill asks scale degrees, relative minors, triad roots and key signatures in that key until they are automatic. Review steps at the end of each side mix the keys back together, because the point is not to be fluent in a key when you already know which key is coming."],
+["h","Did you know"],
+["p","None of this was designed. It was measured, on a string, and you can check it on a guitar in a minute."],
+["p","Tighten a string until it sounds the pitch you want. That is your starting note. Now stop it exactly halfway - the twelfth fret - and pluck again. It vibrates twice as fast and sounds the same note higher: the octave, a ratio of 2 to 1. Those are your two boundaries, and the scale lives between them."],
+["p","Stop the string at two thirds of its length and you get a perfect 5th, a ratio of 3 to 2. At three quarters you get a perfect 4th, 4 to 3. The simple ratios are why these intervals sound settled, and the old way of writing the whole set was as four string lengths: 12, 9, 8 and 6."],
+["p","Now repeat the 5th. Take two thirds again, and again, folding each result back inside the octave by doubling when it climbs too high. Six of those, plus one taken downwards, gives seven notes - and the gaps between them come out tone, tone, semitone, tone, tone, tone, semitone. The formula at the top of this chapter is not a rule anyone chose. It is what a string does."],
+["p","Two footnotes. Halving the gap over and over does not work, tempting though it looks: those midpoints just crowd in on the twelfth fret without landing on a scale. And stacking twelve fifths overshoots seven octaves by a hair, which is why the circle of fifths does not quite close, and why since the seventeenth century the octave has been split into twelve equal parts instead - every key alike, and every key very slightly out. That is the tuning your guitar uses."],
+["go","kyC","C major - scale degrees, chords and the key signature","Start the first drill"]
 ],
 steps:[]};
 
-const CIRCLESTAGE={n:"Around the circle",tr:"Theory",
+const CIRCLESTAGE={n:"The Circle of 5ths",tr:"Theory",
 why:"One key at a time, each adding a single accidental to the last.",
 lesson:[
 ["h","Why this order"],
 ["p","Twelve keys practised chromatically - C, C sharp, D - are twelve unrelated problems. Practised in fifths they are one problem twelve times, because each key shares six of its seven notes with the one before and differs by exactly one accidental. Arranged as a loop this is called the **circle of fifths**, and it is also the order the key signatures were built in, so the sharps and flats accumulate in their proper sequence as you go."],
+["cof"],
 ["p","C first, because it has no accidentals at all and every answer is a plain letter. Then G, one sharp. Then D, two. Work up the sharp side to B, then come back and take the flat side down from F. The two review steps recombine each side, and the final step mixes all twelve."],
 ["h","How to answer, rather than recall"],
 ["p","Each question in these drills has a derivation, and the derivation is the thing worth practising. Speed arrives on its own once the method is reliable; it does not arrive from guessing faster."],
-["ex","Scale degree","Say the scale from the tonic, on your fingers if that helps, and stop at the degree asked for. Do not jump - the jumping comes later, and it comes from having said the scale enough times."],
-["ex","Relative minor","Count to degree 6. Check it by asking whether both keys would carry the same accidentals; if they would not, the count went wrong."],
-["ex","Triad root","The numeral tells you the degree, so this is a scale-degree question wearing a disguise. The quality is given in the prompt so you can check it against the pattern - major, minor, minor, major, major, minor, diminished."],
-["ex","Last accidental","Sharps arrive F C G D A E B, flats arrive B E A D G C F. Count that many into the sequence and read off the last one. Three sharps means F, C, G, so the answer is G sharp."],
+["how","Scale degree","Say the scale from the tonic, on your fingers if that helps, and stop at the degree asked for. Do not jump - the jumping comes later, and it comes from having said the scale enough times."],
+["how","Relative minor","Count to degree 6. Check it by asking whether both keys would carry the same accidentals; if they would not, the count went wrong."],
+["how","Triad root","The numeral tells you the degree, so this is a scale-degree question wearing a disguise. The quality is given in the prompt so you can check it against the pattern - major, minor, minor, major, major, minor, diminished."],
+["how","Last accidental","Count as many into the sequence below as the key has, and read off the one you land on."],
+["accord"],
 ["p","Each key plays its own major scale as you answer, ending on the note you chose, so the spelling and the sound attach to one another rather than staying separate skills."]
 ],
 steps:KEYS.map(function(k,i){
  const pos=i===0?"No accidentals at all, so every answer is a plain letter name.":
   (k.sig+", and six of its seven notes are shared with "+KEYS[i-1].n+" major.");
- return {id:"ky"+k.id,t:k.n+" major",l:pos,
-  w:"Scale degrees, the relative minor, triad roots and the key signature of "+k.n+
-   " major. "+(i===0?"Start here even if it feels trivial - the method you build on C is the method you will use on the keys that are not trivial.":
-   "Derive rather than recall: run the formula from "+k.n+" if you are unsure, and check that the accidentals match "+k.sig+"."),
-  d:"ky-"+k.id};})
+ /* The key, the count, and which ones. Nothing about the exercise itself -
+    the drill explains itself once you are in it. */
+ const WORD=["no","one","two","three","four","five","six","seven"];
+ const m=k.sig.match(/^(\d+) (sharp|flat)/);
+ const w=m?(k.n+" major has "+WORD[+m[1]]+" "+m[2]+(+m[1]>1?"s":"")+": "+
+   sigNotes(k).split("  ").join(", ")+"."):
+  (k.n+" major has no sharps or flats.");
+ return {id:"ky"+k.id,t:k.n+" major",l:pos,w:w,d:"ky-"+k.id};})
  .concat([
  {id:"kySharp",t:"The sharp keys mixed",l:"C, G, D, A, E and B, shuffled together.",
   w:"Fluency in a key while you know which key is coming is not fluency. This step removes that cue and mixes the six sharp-side keys, which is where the accidental order F C G D A E B stops being a list you recite and starts being something you use.",d:"ky-sharp"},
  {id:"kyFlat",t:"The flat keys mixed",l:"F, B flat, E flat, A flat, D flat and G flat, shuffled together.",
   w:"The same again on the flat side. Flats arrive B E A D G C F, the exact reverse of the sharps, and the read-off rule changes: the last flat is the 4th degree rather than the leading note.",d:"ky-flat"},
  {id:"kyAll",t:"All twelve keys",l:"The whole circle, in any order, with no warning.",
-  w:"The end point. Every question here is one you have already answered in isolation; what is being tested now is whether you can get to the right key fast enough that the derivation still fits in the time you have. This is the state that makes the rest of the book readable, because worked examples stop being tied to C.",d:"ky-all"}])};
+  w:"The end point. Every question here is one you have already answered in isolation; what is being tested now is whether you can get to the right key fast enough that the derivation still fits in the time you have. This is the state that makes everything later readable, because worked examples stop being tied to C.",d:"ky-all"}])};
 
 /* Theory first, then ear, then sound. Scores are keyed by step id, so
    reordering here never disturbs recorded progress. */
+const INKEYSTAGE={n:"Intervals inside a key",tr:"Listening",
+why:"The same two notes, but with the key sounding first so you have something to measure against.",
+lesson:[
+["h","Why this is easier than it looks"],
+["p","Naming an interval from two bare notes is a measurement with no reference point. Naming one inside a key is different: the key gives you a home note, and every other note has a settled relationship to it. Most people find the 6th hard in isolation and obvious in context, because in context it is just degree 6 of a scale they already know."],
+["p","Each question here plays the tonic chord first, then the two notes, then both together. The chord is not decoration - it is what makes this a different skill from the chromatic interval drills. Let it land before you judge anything."],
+["h","How the steps grow"],
+["ul",[
+"C major first, measured from the tonic. Seven answers only, and every one is a degree of a scale you have already spelled.",
+"Then any two notes of C major, which brings in the minor 2nds, 3rds, 6ths and 7ths that only appear between the upper degrees.",
+"Then the sharp keys, then the flat keys, then all twelve - the same skill with the reference point moving."]],
+["p","The tritone is the one worth watching for. Inside a major scale it happens in exactly one place, between degrees 4 and 7, and it is the reason the dominant 7th chord pulls the way it does."],
+["h","What to listen for"],
+["p","Sing the tonic back to yourself after the chord, then sing up to the lower of the two notes. Once you know which degree you are standing on, the interval is arithmetic you have already done in the theory track. That is the whole trick, and it is why this chapter sits alongside the circle of fifths rather than after it."]
+],
+steps:[
+ {id:"diC",pre:"kyC",t:"From the tonic, in C major",l:"Seven intervals, all measured up from C.",
+  w:"The gentlest version of interval recognition. The key is established by a chord, the lower note is always the tonic, and the answer is always a degree of C major. If you can spell C major you already know every answer here; the job is attaching the sound to the name.",d:"di-c"},
+ {id:"diCany",pre:"kyC",t:"Any two notes, in C major",l:"Both notes drawn from C major, neither necessarily the tonic.",
+  w:"Now the lower note moves. This is where the minor 2nd, minor 3rd, minor 6th and minor 7th appear, because those only occur between the upper degrees of a major scale - D to F is a minor 3rd even though C to E is a major one. Same seven notes, far more intervals.",d:"di-cany"},
+ {id:"diSharp",pre:"kyG",t:"From the tonic, sharp keys",l:"G, D and A, still measured from the tonic.",
+  w:"The same seven answers with the reference point moving. If this feels harder than C major, the difficulty is holding the new tonic in your head rather than hearing the interval, which is worth knowing about yourself.",d:"di-sharp"},
+ {id:"diSharpAny",pre:"kySharp",t:"Any two notes, sharp keys",l:"G, D, A, E and B, any two degrees.",
+  w:"Full range of intervals across five keys. At this point the chord at the start is doing real work: without it you would be back to chromatic guessing.",d:"di-sharpany"},
+ {id:"diFlatAny",pre:"kyFlat",t:"Any two notes, flat keys",l:"F, B flat, E flat, A flat and D flat, any two degrees.",
+  w:"The flat side. Nothing new to learn, but the tonic sits in less familiar places, and that alone changes how quickly you can find degree 1.",d:"di-flatany"},
+ {id:"diAll",pre:"kyAll",t:"Any two notes, all twelve keys",l:"The whole circle, any two degrees, no warning.",
+  w:"The end point of this chapter. Every interval, every key, still with the tonic sounded first. When this is comfortable, the chromatic interval chapter is the same task with the reference point taken away.",d:"di-all"}]};
+
 STAGES.unshift(GROUNDWORK,CIRCLESTAGE);
+/* Contextual intervals are easier than bare ones, so they sit before the
+   chromatic interval chapter rather than after it. */
+(function(){const at=STAGES.map(function(x){return x.n;}).indexOf("Major and minor");
+ if(at>-1)STAGES.splice(at+1,0,INKEYSTAGE);else STAGES.push(INKEYSTAGE);})();
 (function(){const nm=STAGES.filter(function(x){return x.n==="Naming the notes";})[0];
  if(nm){nm.tr="Theory";STAGES.splice(STAGES.indexOf(nm),1);STAGES.splice(2,0,nm);}
- STAGES.forEach(function(x){if(!x.tr)x.tr=(x.n==="An ear for sound")?"Sound":"Ear";});})();
+ STAGES.forEach(function(x){if(!x.tr)x.tr=(x.n==="An ear for sound")?"Production":"Listening";});})();
 
 /* Nothing here is locked. The three tracks are meant to be run alongside one
    another, and each carries its own progress marker to make that visible. */
-const TRACKWHY={Theory:"What the notes are called and how they are derived. No headphones needed, so this is the track for odd five minutes. Read Groundwork before anything else; after that, work through the keys at your own pace alongside the ear track.",
- Ear:"Recognising sounds. Quiet room, headphones, short sessions. The first few chapters need no theory at all - start them today. The harmony chapters later on assume you can name the chords in a key, so let the theory track stay a little ahead of them.",
- Sound:"Not what the notes are, but what has been done to them. Independent of both other tracks; take it whenever you like."};
+const TRACKWHY={Theory:"What the notes are called and how they are derived. No headphones needed, so this is the track for odd five minutes. Read Groundwork before anything else; after that, work through the keys at your own pace alongside the listening track.",
+ Listening:"Recognising sounds by ear. Quiet room, headphones, short sessions. The first few chapters need no theory at all - start them today. The harmony chapters later on assume you can name the chords in a key, so let the theory track stay a little ahead of them.",
+ Production:"Not what the notes are, but what has been done to them. Frequency, filters and the shape of a sound. Open from the start and independent of the other two, so take it whenever you like."};
 const ALLSTEPS=[];STAGES.forEach((st,si)=>st.steps.forEach(s=>{s.stage=si;ALLSTEPS.push(s);}));
 
 /* Build a runtime deck for a step. Stats stay under the base deck id. */
-function stepDeck(step){
+/* A step that uses its deck's whole option set can be narrowed by the user
+   before drilling. The choice is remembered per step. Scoring and the pass
+   rule always read the full set, so narrowing is practice, not a shortcut. */
+const NOPICK=["keyq","spell","spellch"];
+function pickable(step){
+ if(step.o)return false;
+ const b=DECKS.filter(function(d){return d.id===step.d;})[0];
+ /* Only where the options are named sounds you could sensibly leave out. In
+    the key and spelling drills the options are just note names, so narrowing
+    them would remove answers rather than material. */
+ return !!b&&b.opts.length>=6&&NOPICK.indexOf(b.kind)<0;}
+function pickedKeys(step){
+ const p=S.pick&&S.pick[step.id];
+ return (p&&p.length>=2)?p:null;}
+function stepDeck(step,forDrill){
  const base=DECKS.filter(d=>d.id===step.d)[0];
- if(!step.o)return base;
+ if(!step.o){
+  const pk=forDrill?pickedKeys(step):null;
+  if(!pk)return base;
+  const po=base.opts.filter(function(x){return pk.indexOf(x.k)>-1;});
+  const pset=base.set?base.set.filter(function(x){return pk.indexOf(x.k)>-1;}):null;
+  return Object.assign({},base,{opts:po,
+   cols:po.length<=2?1:po.length<=4?2:base.cols,
+   set:pset&&pset.length?pset:base.set});}
  /* One rule everywhere: the deck's canonical order, never the order a step
     happens to list them in. A sound therefore never changes position. */
  const o=base.opts.filter(x=>step.o.indexOf(x.k)>-1);
@@ -1700,11 +2060,12 @@ function stepDeck(step){
 const PER_OPT=5;   /* every sound in a step must be heard this many times */
 function stepStats(step){
  const d=stepDeck(step);let a=0,c=0,covered=0,least=Infinity,leastName="";
+ let deep=0;
  d.opts.forEach(o=>{const s=S.stats[step.d+":"+o.k]||{a:0,c:0};
-  a+=s.a;c+=s.c;if(s.a>0)covered++;
+  a+=s.a;c+=s.c;if(s.a>0)covered++;if(s.a>=PER_OPT)deep++;
   if(s.a<least){least=s.a;leastName=o.full||o.n;}});
  if(least===Infinity)least=0;
- return{a:a,c:c,acc:a?c/a:null,total:d.opts.length,covered:covered,
+ return{a:a,c:c,acc:a?c/a:null,total:d.opts.length,covered:covered,deep:deep,
   full:covered===d.opts.length,least:least,leastName:leastName,
   ready:least>=PER_OPT,need:PER_OPT};
 }
@@ -1718,6 +2079,28 @@ function currentStep(){
  return ALLSTEPS[ALLSTEPS.length-1];}
 /* The tracks run alongside each other, so each keeps its own "you are here"
    rather than sharing one pointer that would imply a single queue. */
+/* A step with a prerequisite is not offered until that step is passed, so
+   "Intervals in C major" waits for C major but not for the whole circle. */
+function stepReady(st){
+ if(!st.pre)return true;
+ const p=ALLSTEPS.filter(function(x){return x.id===st.pre;})[0];
+ return !p||stepDone(p);}
+/* The tracks run alongside each other, so rather than leave the choice open,
+   the track with the least progress gets the recommendation. */
+function suggestNext(){
+ const per={}, done={}, total={};
+ ALLSTEPS.forEach(function(st){const tr=STAGES[st.stage].tr;
+  total[tr]=(total[tr]||0)+1;
+  if(stepDone(st)){done[tr]=(done[tr]||0)+1;return;}
+  if(!per[tr]&&stepReady(st))per[tr]=st;});
+ /* Rank by how far through a track you are, not by how many steps you have
+    done, or the shortest track would always win. Sound is a separate interest
+    from the music itself, so it is offered rather than pushed. */
+ const list=Object.keys(per).map(function(tr){
+  return {tr:tr,step:per[tr],frac:(done[tr]||0)/(total[tr]||1),
+   rank:tr==="Production"?1:0};});
+ list.sort(function(a,b){return a.rank-b.rank||a.frac-b.frac;});
+ return list;}
 function trackPointers(){const m={};
  ALLSTEPS.forEach(function(st){const tr=STAGES[st.stage].tr;
   if(m[tr]===undefined&&!stepDone(st))m[tr]=st.stage;});
@@ -1732,9 +2115,9 @@ function excerpt(t){if(!t)return"";
  let out=parts[0].trim(), i=1;
  while(out.length<60&&i<parts.length){out+=" "+parts[i].trim();i++;}
  return out;}
-const LOGNOTES={"0.0": "Start at two notes and add one only when the shorter length is boringly easy. Length is the variable that makes dictation hard, far more than the notes themselves.", "0.1": "Stepwise motion first, then leaps, then chromatics. A line that only steps can be worked out by ear alone; a line that leaps needs you to recognise intervals.", "0.2": "The same melodic skill in different harmonic surroundings. A phrase in a modal context is harder because the tonic is less obvious.", "0.3": "The number of replays is the difficulty dial. Unlimited replays is study; a single hearing is the real test, and worth attempting long before you can do it.", "0.4": "Short-term pitch memory, tested by delay. If you can still sing a phrase back thirty seconds later you are holding it as music rather than as a fading impression.", "1.0": "Real transcription, away from this app. Use software that slows audio without changing pitch. Bass lines first: fewer notes, lower register, easier to isolate.", "1.1": "Following individual voices rather than whole chords. Ligon's rule gives you the shortcut - sevenths tend to fall to thirds - so if you can find the 7th you can often predict the next note.", "2.0": "Writing rhythm down. Tap the pulse with one hand and the rhythm with the other before attempting to notate anything.", "2.1": "Patterns specific to metal, where the kick drum carries most of the rhythmic information. Count the subdivision rather than the pattern.", "2.2": "The hardest rhythmic material. Metric modulation in particular needs the pulse held externally, so use a metronome you can ignore.", "3.0": "Compression is easiest to hear on the way out rather than the way in: listen for the sound swelling back up between hits rather than for the reduction itself.", "3.1": "Reverb and delay. Judge the tail after the sound stops, not the sound itself. Pre-delay is the gap before the tail begins.", "3.2": "All three modulation effects sweep a filter or a delay. Chorus is thickest, flanger has a jet-like sweep, phaser is subtler and more hollow.", "3.3": "Gain staging by ear. Overdrive keeps the note's attack, fuzz destroys it. The amount of gain is easier to judge on single notes than on chords.", "3.4": "Stereo width and placement. Check in mono occasionally: anything that disappears has a phase problem.", "3.5": "Identifying instruments and sources. Start with families, then specific instruments, then the settings used on them.", "3.6": "EQ applied to real material rather than noise. Much harder than the drill in Chapter 11, because the source already has a spectrum of its own.", "4.0": "Matching a pitch with your voice. This is the foundation of every other singing skill, and it needs a real instrument or tuner to check against.", "4.1": "Producing intervals rather than recognising them. Singing an interval proves you have internalised it; recognising one only proves you can compare.", "4.2": "Singing scale degrees on cue against a held tonic. The vocal counterpart of Chapter 5.", "4.3": "Arpeggios by voice. Guide tones - the 3rd and 7th - are the ones worth singing over a ii-V-I, because they are what actually moves.", "4.4": "Singing scales from a given tonic. Slowly, and check against an instrument, or you will drift and reinforce the drift.", "4.5": "Reading and singing at once. The hardest combination in this list, and the one music schools spend years on.", "4.6": "Holding your own line against something else. Start with a drone, end with harmonising against a recording.", "4.7": "Applying Complete Vocal Technique modes while keeping pitch accurate. Effort tends to pull pitch sharp, so check rather than assume.", "5.0": "Fine pitch discrimination. Chapter 9 drills the beat-rate method; these are the finer distinctions that method eventually makes audible."};
+const LOGNOTES={"0.0": "Start at two notes and add one only when the shorter length is boringly easy. Length is the variable that makes dictation hard, far more than the notes themselves.", "0.1": "Stepwise motion first, then leaps, then chromatics. A line that only steps can be worked out by ear alone; a line that leaps needs you to recognise intervals.", "0.2": "The same melodic skill in different harmonic surroundings. A phrase in a modal context is harder because the tonic is less obvious.", "0.3": "The number of replays is the difficulty dial. Unlimited replays is study; a single hearing is the real test, and worth attempting long before you can do it.", "0.4": "Short-term pitch memory, tested by delay. If you can still sing a phrase back thirty seconds later you are holding it as music rather than as a fading impression.", "1.0": "Real transcription, away from this app. Use software that slows audio without changing pitch. Bass lines first: fewer notes, lower register, easier to isolate.", "1.1": "Following individual voices rather than whole chords. The shortcut is that sevenths tend to fall to thirds, so if you can find the 7th you can often predict the next note.", "2.0": "Writing rhythm down. Tap the pulse with one hand and the rhythm with the other before attempting to notate anything.", "2.1": "Patterns specific to metal, where the kick drum carries most of the rhythmic information. Count the subdivision rather than the pattern.", "2.2": "The hardest rhythmic material. Metric modulation in particular needs the pulse held externally, so use a metronome you can ignore.", "3.0": "Compression is easiest to hear on the way out rather than the way in: listen for the sound swelling back up between hits rather than for the reduction itself.", "3.1": "Reverb and delay. Judge the tail after the sound stops, not the sound itself. Pre-delay is the gap before the tail begins.", "3.2": "All three modulation effects sweep a filter or a delay. Chorus is thickest, flanger has a jet-like sweep, phaser is subtler and more hollow.", "3.3": "Gain staging by ear. Overdrive keeps the note's attack, fuzz destroys it. The amount of gain is easier to judge on single notes than on chords.", "3.4": "Stereo width and placement. Check in mono occasionally: anything that disappears has a phase problem.", "3.5": "Identifying instruments and sources. Start with families, then specific instruments, then the settings used on them.", "3.6": "EQ applied to real material rather than noise. Much harder than the drill in Chapter 11, because the source already has a spectrum of its own.", "4.0": "Matching a pitch with your voice. This is the foundation of every other singing skill, and it needs a real instrument or tuner to check against.", "4.1": "Producing intervals rather than recognising them. Singing an interval proves you have internalised it; recognising one only proves you can compare.", "4.2": "Singing scale degrees on cue against a held tonic. The vocal counterpart of Chapter 5.", "4.3": "Arpeggios by voice. Guide tones - the 3rd and 7th - are the ones worth singing over a ii-V-I, because they are what actually moves.", "4.4": "Singing scales from a given tonic. Slowly, and check against an instrument, or you will drift and reinforce the drift.", "4.5": "Reading and singing at once. The hardest combination in this list, and the one music schools spend years on.", "4.6": "Holding your own line against something else. Start with a drone, end with harmonising against a recording.", "4.7": "Applying Complete Vocal Technique modes while keeping pitch accurate. Effort tends to pull pitch sharp, so check rather than assume.", "5.0": "Fine pitch discrimination. Chapter 9 drills the beat-rate method; these are the finer distinctions that method eventually makes audible."};
 const GLOSSARY=[
-["Closely related keys","The five keys reachable without leaving home by much: from C major they are D minor, E minor, F major, G major and A minor. Ligon reaches each one using the ii-V of the target key, and notes that most modulations in tonal music move no further than one accidental."],
+["Closely related keys","The five keys reachable without leaving home by much: from C major they are D minor, E minor, F major, G major and A minor. Each one is reached using the ii-V of the target key, and most modulations in tonal music move no further than one accidental."],
 ["Pivot","A chord shared by two keys, used to swing from one to the other without an abrupt jump."],
 ["Harmonic function","What a chord does in a key rather than what it is. UnCAGED Part 2 groups a major key into three: dominant chords pull to the tonic, pre-dominant chords set up a dominant, and tonic-expansion chords colour the tonic without leaving it."],
 ["Pre-dominant","A chord that typically comes before the dominant. IV and ii. Sometimes called subdominant function."],
@@ -1746,28 +2129,28 @@ const GLOSSARY=[
 ["Melodic interval","Two notes played one after the other. You can measure the distance because you hear them separately."],
 ["Harmonic interval","Two notes played at the same time. You cannot measure the gap, so you judge the quality of the blend instead."],
 ["Compound interval","An interval wider than an octave. A 9th is a 2nd plus an octave, an 11th is a 4th, a 13th is a 6th. Chord extensions are named this way."],
-["Inversion (interval)","Turning an interval upside down by moving the lower note up an octave, so it becomes the higher note. Murray Brown gives the rule in two halves. The number: a 2nd becomes a 7th, a 3rd becomes a 6th, a 4th becomes a 5th, and vice versa - the two always add up to nine. The quality: major becomes minor, minor becomes major, perfect stays perfect, diminished becomes augmented. So a minor 3rd inverted is a major 6th. C up to E flat is a minor 3rd; move the C up an octave and E flat up to C is a major 6th. Same two notes, different distance."],
-["Inversion (chord)","Which note of a chord is in the bass. Root position has the root at the bottom, 1st inversion the 3rd, 2nd inversion the 5th, 3rd inversion the 7th. Berklee's rule is that only the lowest note decides this, however the notes above it are arranged."],
+["Inversion (interval)","Turning an interval upside down by moving the lower note up an octave, so it becomes the higher note. The rule comes in two halves. The number: a 2nd becomes a 7th, a 3rd becomes a 6th, a 4th becomes a 5th, and vice versa - the two always add up to nine. The quality: major becomes minor, minor becomes major, perfect stays perfect, diminished becomes augmented. So a minor 3rd inverted is a major 6th. C up to E flat is a minor 3rd; move the C up an octave and E flat up to C is a major 6th. Same two notes, different distance."],
+["Inversion (chord)","Which note of a chord is in the bass. Root position has the root at the bottom, 1st inversion the 3rd, 2nd inversion the 5th, 3rd inversion the 7th. Only the lowest note decides this, however the notes above it are arranged."],
 ["Perfect","The quality of the unison, 4th, 5th and octave. They have the simplest frequency ratios and blend rather than colour. Inverted, a perfect interval stays perfect."],
 ["Major and minor (interval)","The two qualities available to 2nds, 3rds, 6ths and 7ths. Minor is always one semitone smaller than major."],
 ["Diminished","One semitone smaller than perfect or minor. A diminished 5th is a semitone below a perfect 5th."],
-["Augmented","One semitone larger than perfect or major. Murray Brown notes augmented intervals are avoided within a single voice because they are hard to sing in tune, while diminished ones are fine provided the line steps back inside the leap."],
-["Enharmonic","Two names for the same sound. F sharp and G flat are enharmonic. Berklee uses this to avoid double flats when spelling diminished 7 chords."],
+["Augmented","One semitone larger than perfect or major. Augmented intervals are avoided within a single voice because they are hard to sing in tune, while diminished ones are fine provided the line steps back inside the leap."],
+["Enharmonic","Two names for the same sound. F sharp and G flat are enharmonic. This is used to avoid double flats when spelling diminished 7 chords."],
 ["Tritone","Three whole tones, six semitones, exactly half an octave. The only interval that inverts into itself."],
-["Consonance and dissonance","Ligon defines these as stability and instability inside the harmony rather than pleasant and unpleasant. A dissonance is a note that wants to move somewhere."],
-["Chord","Three or more notes sounded together. Berklee's definition; if they are played one after another instead it is an arpeggio."],
+["Consonance and dissonance","These mean stability and instability inside the harmony rather than pleasant and unpleasant. A dissonance is a note that wants to move somewhere."],
+["Chord","Three or more notes sounded together; if they are played one after another instead it is an arpeggio."],
 ["Arpeggio","The notes of a chord played one at a time rather than together."],
 ["Triad","A three-note chord built in 3rds: root, 3rd and 5th."],
 ["Root","The note a chord is named after and built from. Not necessarily the lowest note being played - see inversion."],
 ["Third, fifth, seventh","The other members of a chord, named by their interval above the root. The 3rd decides major or minor, the 5th decides diminished or augmented, the 7th decides how badly the chord wants to move."],
 ["Seventh chord","A four-note chord: a triad with a 7th added on top."],
 ["Suspended","A chord with the 3rd replaced by the 2nd or the 4th, so it is neither major nor minor."],
-["Close and open position","Close position keeps all the chord members inside one octave. Open position spreads them over more than one. Berklee treats this as separate from inversion - spacing does not change which note is in the bass."],
+["Close and open position","Close position keeps all the chord members inside one octave. Open position spreads them over more than one. This is separate from inversion - spacing does not change which note is in the bass."],
 ["Voicing","How a chord's notes are arranged and spaced, as opposed to which notes it contains."],
 ["Slash chord","A chord with a specified bass note, written C/E. Usually just an inversion by another name."],
 ["Scale degree","A note's position in a scale, counted from the tonic: 1 to 7. Hearing a note as a degree rather than as an interval from the previous note is a separate skill, and the more useful one."],
 ["Tonic","The note a key is built on and returns to. Degree 1. The note that feels like home."],
-["Leading tone","Degree 7 when it sits a semitone below the tonic. Murray Brown notes the raised 7th in harmonic minor exists precisely to create one."],
+["Leading tone","Degree 7 when it sits a semitone below the tonic. The raised 7th in harmonic minor exists precisely to create one."],
 ["Dominant","Degree 5 of a scale, or the chord built on it. The strongest pull back to the tonic."],
 ["Subdominant","Degree 4, or the chord built on it. IV to I is the plagal cadence."],
 ["Diatonic","Belonging to the key, using only its seven notes. A chromatic note is one from outside it."],
@@ -1775,22 +2158,22 @@ const GLOSSARY=[
 ["Parent scale","The scale a mode is drawn from. D Dorian's parent scale is C major - same notes, different tonic."],
 ["Relative minor","The minor key sharing a key signature with a major key, starting on its 6th degree. A minor is the relative minor of C major."],
 ["Parallel minor","The minor key with the same tonic. C minor is the parallel minor of C major."],
-["Pentatonic","A five-note scale. Carter's explanation is that two notes are omitted specifically to remove the semitone clashes, so nothing left can grate."],
+["Pentatonic","A five-note scale. Two notes are omitted specifically to remove the semitone clashes, so nothing left can grate."],
 ["Roman numerals","A way of naming chords by their scale degree rather than their letter, so a progression can be described in any key. Upper case is major, lower case minor."],
-["Cadence","How a phrase ends. Murray Brown names four principal types: perfect, plagal, imperfect and interrupted."],
+["Cadence","How a phrase ends. There are four principal types: perfect, plagal, imperfect and interrupted."],
 ["Progression","A sequence of chords."],
 ["Root motion","How far the bass moves between two chords, ignoring their quality. Down a 5th is the strongest."],
-["Voice leading","How each individual note moves from one chord to the next. Berklee's goal is for each voice to move as little as possible; Ligon adds the specific rule that sevenths fall to thirds."],
+["Voice leading","How each individual note moves from one chord to the next. The goal is for each voice to move as little as possible; The specific rule is that sevenths fall to thirds."],
 ["Common tone","A note shared by two consecutive chords. Keeping it in the same voice is the first principle of voice leading."],
 ["Modal interchange","Borrowing a chord from the parallel minor without leaving the major key. Also called a borrowed chord."],
-["Secondary dominant","A dominant 7th aimed at a chord other than the tonic. Ligon's word for what it does is tonicize: it makes the target briefly feel like home."],
+["Secondary dominant","A dominant 7th aimed at a chord other than the tonic. The word for what it does is tonicize: it makes the target briefly feel like home."],
 ["Tonicize","To make a chord temporarily sound like the tonic by approaching it with its own dominant, without properly changing key."],
 ["Modulation","An actual change of key centre, as opposed to a passing tonicization."],
 ["Tritone substitution","Replacing a dominant 7th with the one a tritone away. Both contain the same tritone, so only the bass really changes."],
 ["Bar","A group of beats marked off by the time signature. Also called a measure."],
 ["Downbeat","The first beat of a bar, and usually the accented one."],
-["Form","The shape of a whole piece: how long each section lasts, where they repeat, whether there is an intro or an ending. Baione sets working this out by ear as an exercise in its own right."],
-["Beats (tuning)","Slow waves in the volume you hear when two nearly identical pitches interfere. Baione's tuning method is to ignore the pitch and adjust until the waves disappear."],
+["Form","The shape of a whole piece: how long each section lasts, where they repeat, whether there is an intro or an ending. Working this out by ear is an exercise in its own right."],
+["Beats (tuning)","Slow waves in the volume you hear when two nearly identical pitches interfere. The tuning method is to ignore the pitch and adjust until the waves disappear."],
 ["Cents","A hundredth of a semitone. Used to describe how far out of tune something is."],
 ["First-time accuracy","What this app scores you on: the fraction you got right on the first press. Getting it on the second attempt still counts toward finishing the session, but it is recorded as wrong."],
 ["Coverage","Shown as 2/12 on a step. It means two of that step's twelve sounds have been tested. A step cannot pass until every sound has been heard at least five times on its own."]
@@ -1822,16 +2205,29 @@ function pathHTML(){
  /* Contents-page layout: one chapter open at a time, the rest collapsed to a
     single line, so the page stays roughly one screen however far you get. */
  const open=(V.openStage==null)?cur.stage:V.openStage;
+ const sug=suggestNext();
+ /* One recommendation, not two. This card is the only place the app says what
+    to do next; the path below is for browsing. */
+ const fresh=!ALLSTEPS.some(stepDone);
  let h='<div class="page"><header class="masthead">'+
   '<span class="brand">DLD Audio</span>'+
   '<h1 class="apptitle">Ear Trainer</h1>'+
-  '<span class="tally">'+done+' of '+ALLSTEPS.length+' internalised</span>'+
-  '</header>'+
-  '<button class="suggest" data-step="'+cur.id+'">'+
-   '<span class="suggest-label">Today</span>'+
-   '<span class="suggest-name">'+esc(cur.t)+'</span>'+
-   '<span class="suggest-why">'+esc(excerpt(cur.w))+'</span></button>'+
-  '<h2 class="group-title">The path</h2>';
+  '</header>';
+ if(fresh)h+='<button class="suggest" data-read="0">'+
+   '<span class="suggest-label">Start here</span>'+
+   '<span class="suggest-name">Read Groundwork</span>'+
+   '<span class="suggest-why">Twenty minutes, no headphones. It is the one chapter '+
+   'everything else assumes.</span></button>';
+ else if(sug.length){const top=sug[0];
+  h+='<button class="suggest" data-step="'+esc(top.step.id)+'">'+
+   '<span class="suggest-label">Today \u00b7 '+esc(STAGES[top.step.stage].n)+
+   ' \u00b7 '+esc(top.tr)+'</span>'+
+   '<span class="suggest-name">'+esc(top.step.t)+'</span>'+
+   '<span class="suggest-why">'+esc(excerpt(top.step.w))+'</span></button>';
+  const rest=sug.slice(1).filter(function(x){return x.step;});
+  if(rest.length)h+='<p class="nualt">Also open: '+
+   rest.map(function(x){return esc(x.step.t)+' ('+esc(x.tr)+')';}).join(', ')+'</p>';}
+ h+='<h2 class="group-title">The course</h2>';
 
  let lastTr=null;
  STAGES.forEach((st,si)=>{
@@ -1889,14 +2285,123 @@ function descPrefix(d){const k=d.kind;
  if(["subdiv","metre","feel","poly","tempo","eqband","eqtype","eqq",
      "bars","chordlen","tune","spell","spellch","keyq"].indexOf(k)>-1)return k;
  return "pr";}
-/* **term** marks a technical word at its first appearance in the coursebook. */
+/* **term** marks a technical word at its first appearance in the course. */
 function tm(x){return esc(x).replace(/\*\*([^*]+)\*\*/g,'<b class="tm">$1</b>');}
+/* One octave, C to C. marks is a list like ["G:1","A:2","F#:7"] - a note name,
+   optionally a colon and a label to print on the key. joins draws the two
+   places where consecutive letters have nothing between them. */
+const WHITEPOS={C:0,D:1,E:2,F:3,G:4,A:5,B:6},
+ BLACKPOS={"C\u266f":0,"D\u266d":0,"D\u266f":1,"E\u266d":1,"F\u266f":3,"G\u266d":3,
+  "G\u266f":4,"A\u266d":4,"A\u266f":5,"B\u266d":5};
+function normKeyName(x){return x.replace(/#/g,"\u266f").replace(/b$/,"\u266d")
+ .replace(/^([A-G])b/,"$1\u266d");}
+function octaveSVG(marks,joins){
+ /* Three octaves, but the window starts on G so that a C lands on the exact
+    middle key - index 10 of 0..20 - and that C is labelled as middle C.
+    Scales are then placed in the middle octave, indices 7..13, so whatever
+    the tonic, the run sits across the centre rather than hugging an edge. */
+ const NW=21, MID=10, OFF=4, W=66, BW=38, H=300, BH=185,
+  L=["C","D","E","F","G","A","B"], NOBLACK=["E","B"];
+ const letter=function(i){return L[(i+OFF)%7];};
+ const lit={}, blk={};
+ let cur=-1;
+ (marks||[]).forEach(function(m,mi){
+  const bits=String(m).split(":"), raw=normKeyName(bits[0].trim()),
+   lab=bits.length>1?bits[1]:"", ltr=raw[0],
+   sharp=raw.indexOf("\u266f")>-1, flat=raw.indexOf("\u266d")>-1;
+  let idx;
+  /* Start on whichever occurrence of the tonic leaves the run sitting across
+     the middle of the board rather than against an edge. A run is about seven
+     keys wide, so the ideal start is three below centre. */
+  if(mi===0){idx=7;let best=99;
+   for(let c=0;c<NW-7;c++)if(letter(c)===ltr&&Math.abs(c-(MID-3))<best){
+    best=Math.abs(c-(MID-3));idx=c;}}
+  else if(sharp&&letter(cur)===ltr)idx=cur;
+  else{idx=cur+1; while(idx<NW&&letter(idx)!==ltr)idx++;}
+  const whiteFlat=flat&&(ltr==="C"||ltr==="F"),
+   whiteSharp=sharp&&(ltr==="B"||ltr==="E");
+  if(whiteFlat){lit[idx-1]={n:raw,lab:lab}; cur=idx-1;}
+  else if(whiteSharp){lit[idx+1]={n:raw,lab:lab}; cur=idx+1;}
+  else if(sharp||flat){const after=flat?idx-1:idx;
+   blk[after]={n:raw,lab:lab}; cur=after;}
+  else{lit[idx]={n:raw,lab:lab}; cur=idx;}});
+ const any=(marks||[]).length>0;
+ let w="",b="",tx="",mk="";
+ for(let i=0;i<NW;i++){
+  const on=lit[i]!==undefined, cls=on?" on":(any?" off":"");
+  const n=on&&lit[i].n?lit[i].n:letter(i);
+  w+='<rect class="okw'+cls+'" x="'+(i*W)+'" y="0" width="'+(W-2)+'" height="'+H+'" rx="5"/>';
+  tx+='<text class="okl'+cls+'" x="'+(i*W+(W-2)/2)+'" y="'+(H-26)+'">'+n+'</text>';
+  if(on&&lit[i].lab)
+   tx+='<text class="okd" x="'+(i*W+(W-2)/2)+'" y="'+(H-72)+'">'+lit[i].lab+'</text>';}
+ for(let i=0;i<NW-1;i++){
+  if(NOBLACK.indexOf(letter(i))>-1)continue;   /* nothing above E or B */
+  const hit=blk[i], x=(i+1)*W-BW/2-1;
+  b+='<rect class="okb'+(hit?" on":"")+'" x="'+x+'" y="0" width="'+BW+
+   '" height="'+BH+'" rx="4"/>';
+  if(hit){b+='<text class="okbl" x="'+(x+BW/2)+'" y="'+(BH-22)+'">'+hit.n+'</text>';
+   if(hit.lab)b+='<text class="okbd" x="'+(x+BW/2)+'" y="'+(BH-62)+'">'+hit.lab+'</text>';}}
+ /* the centre key, named */
+ mk+='<text class="okmid" x="'+(MID*W+(W-2)/2)+'" y="'+(H+30)+'">middle C</text>';
+ if(joins){const said={};
+  for(let i=1;i<NW;i++){
+   const pair=letter(i-1)+letter(i);
+   if(pair!=="EF"&&pair!=="BC")continue;
+   const x=i*W-1;
+   mk+='<line class="okj" x1="'+x+'" y1="-8" x2="'+x+'" y2="'+(BH+10)+'"/>';
+   if(!said[pair]){said[pair]=1;
+    mk+='<text class="okc" x="'+x+'" y="'+(H+70)+'">'+letter(i-1)+" to "+letter(i)+'</text>'+
+     '<text class="okc2" x="'+x+'" y="'+(H+104)+'">no note between</text>';}}}
+ const vw=NW*W+14, vh=H+(joins?122:48);
+ return '<div class="okwrap"><svg class="oct" viewBox="-8 -16 '+vw+' '+vh+'" '+
+  'xmlns="http://www.w3.org/2000/svg">'+w+b+tx+mk+'</svg></div>';}
+
+/* The circle of fifths: majors outside, their relative minors inside. */
+/* The order the accidentals arrive in, as two sequences rather than a
+   sentence. Flats are the sharps read backwards, so they are shown that way. */
+function accOrderHTML(){
+ const sh=SHARPORD, fl=FLATORD;
+ let a='<div class="accrow"><span class="acclab">Sharps</span><span class="accseq">';
+ sh.forEach(function(n,i){a+='<span class="accchip"><b>'+(i+1)+'</b>'+n+'\u266f</span>';});
+ a+='</span></div>';
+ let b='<div class="accrow"><span class="acclab">Flats</span><span class="accseq">';
+ fl.forEach(function(n,i){b+='<span class="accchip flat"><b>'+(i+1)+'</b>'+n+'\u266d</span>';});
+ b+='</span></div>';
+ return '<div class="accord">'+a+b+
+  '<p class="accnote">Read the top row backwards and you have the bottom row. '+
+  'A key with four sharps uses the first four: F\u266f C\u266f G\u266f D\u266f, so the last one is D\u266f.</p></div>';}
+
+function circleSVG(){
+ const R=118,r=76,cx=150,cy=150;
+ let g='<circle class="cfring" cx="'+cx+'" cy="'+cy+'" r="'+((R+r)/2)+'"/>';
+ KEYS.forEach(function(k,i){
+  const a=(i*30-90)*Math.PI/180;
+  const x1=cx+R*Math.cos(a), y1=cy+R*Math.sin(a);
+  const x2=cx+r*Math.cos(a), y2=cy+r*Math.sin(a);
+  const n=k.sig==="no sharps or flats"?"":
+   k.sig.replace(/ sharps?/," \u266f").replace(/ flats?/," \u266d").replace(/ /,"");
+  g+='<text class="cfmaj" x="'+x1.toFixed(1)+'" y="'+(y1+5).toFixed(1)+'">'+k.n+'</text>';
+  if(n)g+='<text class="cfsig" x="'+x1.toFixed(1)+'" y="'+(y1+20).toFixed(1)+'">'+n+'</text>';
+  g+='<text class="cfmin" x="'+x2.toFixed(1)+'" y="'+(y2+4).toFixed(1)+'">'+k.rel+'m</text>';});
+ return '<div class="okwrap"><svg class="cof" viewBox="0 0 300 300" '+
+  'xmlns="http://www.w3.org/2000/svg">'+g+
+  '<text class="cfc" x="'+cx+'" y="'+(cy-6)+'">clockwise</text>'+
+  '<text class="cfc2" x="'+cx+'" y="'+(cy+12)+'">adds a sharp</text></svg></div>';}
+
 function lessonBlocks(ls){let h="";
  ls.forEach(b=>{const k=b[0];
   if(k==="h")h+='<h2>'+tm(b[1])+'</h2>';
   else if(k==="p")h+='<p>'+tm(b[1])+'</p>';
+  else if(k==="kbd")h+=octaveSVG(b[1],b[2]);
+  else if(k==="cof")h+=circleSVG();
+  else if(k==="go"){const st=ALLSTEPS.filter(function(x){return x.id===b[1];})[0];
+   if(st)h+='<button class="readbtn golink" data-open="'+esc(b[1])+'">'+
+    '<b>'+esc(b[3]||"Start here")+'</b>'+esc(b[2]||st.t)+'</button>';}
+  else if(k==="ul"){h+='<ul class="lul">';
+   b[1].forEach(function(x){h+='<li>'+tm(x)+'</li>';});h+='</ul>';}
   else if(k==="ex")h+='<div class="ex"><b>Worked example &mdash; '+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
-  else if(k==="src")h+='<div class="src"><b>Who says so</b>'+tm(b[1])+'</div>';
+  else if(k==="how")h+='<div class="ex"><b>'+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
+  else if(k==="accord")h+=accOrderHTML();
   else if(k==="q")h+='<details class="qa"><summary>'+tm(b[1])+'</summary>'+
    '<p class="ans">'+tm(b[2])+'</p></details>';});
  return h;}
@@ -1961,6 +2466,75 @@ function normNote(x){
 function notePc(n){if(!n)return -1;
  return (PCLET[n[0]]+(n.indexOf("\u266f")>-1?1:n.indexOf("\u266d")>-1?-1:0)+12)%12;}
 
+const QTYPE={deg:"Scale degrees",rel:"Relative minor",
+ tri:"Chords in the key",last:"Key signature"};
+/* Weakest first, and never a percentage from one or two answers - a single
+   slip out of two would read as 50% and send you after the wrong thing. */
+function weakRows(items){
+ const rows=items.filter(function(x){return x.a>0;});
+ rows.sort(function(x,y){
+  if(x.a<PER_OPT&&y.a>=PER_OPT)return 1;
+  if(y.a<PER_OPT&&x.a>=PER_OPT)return -1;
+  return (x.c/x.a)-(y.c/y.a);});
+ return rows;}
+function weakBlock(title,items,note){
+ const rows=weakRows(items), untested=items.filter(function(x){return !x.a;});
+ let h='<h2 class="group-title">'+esc(title)+'</h2>';
+ if(note)h+='<p class="note" style="margin-top:0">'+esc(note)+'</p>';
+ if(!rows.length&&!untested.length)return "";
+ h+='<div class="keytab">';
+ rows.forEach(function(x){const pc=Math.round(x.c/x.a*100), thin=x.a<PER_OPT;
+  h+='<div class="ktr kwk"><span class="knote">'+esc(x.n)+'</span>'+
+   '<span class="wbar"><span class="wfill'+(pc>=85?" ok":pc>=60?" mid":" bad")+
+   '" style="width:'+pc+'%"></span></span>'+
+   '<span class="wnum'+(thin?" thin":"")+'">'+(thin?x.a+" of "+PER_OPT:pc+"%")+'</span></div>';});
+ if(untested.length)h+='<div class="ktr kwk"><span class="knote">'+
+  esc(untested.map(function(x){return x.n;}).join("  "))+'</span>'+
+  '<span class="wbar"></span><span class="wnum thin">not yet</span></div>';
+ return h+'</div>';}
+function weakHTML(d){
+ const items=d.opts.map(function(o){const st=S.stats[d.id+":"+o.k]||{a:0,c:0};
+  return {n:o.full||o.n,a:st.a,c:st.c};});
+ const types=["deg","rel","tri","last"].map(function(t){
+  const st=S.stats[d.id+"#"+t]||{a:0,c:0};return {n:QTYPE[t],a:st.a,c:st.c};})
+  .filter(function(x){return x.a>0;});
+ /* Nothing attempted yet means nothing useful to say, so the panel stays away
+    rather than showing a column of blanks on a step you have not started. */
+ if(!items.some(function(x){return x.a>0;})&&!types.length)return "";
+ const unit=d.kind==="keyq"?"note":"sound";
+ let h=weakBlock("What to work on next",types,
+  "First-time accuracy by kind of question. The ones still bedding in are at the top.");
+ h+=weakBlock(types.length?("By "+unit):"What to work on next",items,
+  types.length?"":("First-time accuracy per "+unit+". The ones still bedding in are at the top."));
+ return h;}
+
+/* What a spelling drill should give you to check against: how many letter
+   names each interval spans, and how many semitones it contains. Those two
+   numbers are the whole method. */
+function ivTableHTML(d){
+ if(d.kind==="spellch"){
+  let h='<h2 class="group-title">The chords in this step</h2>'+
+   '<p class="note abnote" style="margin-top:0">Semitones above the root. Count the '+
+   'letter names first, then use these to fix the accidental.</p>'+
+   '<div class="keytab"><div class="ktr ktrh kiv"><span>Chord</span><span>3rd</span>'+
+   '<span>5th</span><span>7th</span></div>';
+  CHDEG.forEach(function(c){
+   h+='<div class="ktr kiv"><span class="knote">'+esc(c.n)+'</span>'+
+    '<span>'+c.v[1]+'</span><span>'+c.v[2]+'</span>'+
+    '<span>'+(c.v.length>3?c.v[3]:"\u2014")+'</span></div>';});
+  return h+'</div>';}
+ const set=d.set||IV;
+ let h='<h2 class="group-title">The intervals in this step</h2>'+
+  '<p class="note abnote" style="margin-top:0">The letter count decides which letter '+
+  'the answer is. The semitone count decides its accidental.</p>'+
+  '<div class="keytab"><div class="ktr ktrh kiv3"><span>Interval</span>'+
+  '<span>Letters</span><span>Semitones</span></div>';
+ set.forEach(function(iv){
+  h+='<div class="ktr kiv3"><span class="knote">'+esc(iv.full)+'</span>'+
+   '<span>'+(IVNUM[iv.k]||"\u2014")+(iv.k==="TT"?" or 5":"")+'</span>'+
+   '<span>'+iv.s+'</span></div>';});
+ return h+'</div>';}
+
 function keyTableHTML(d){
  const ks=d.keys.map(keyById);
  if(ks.length===1){const k=ks[0];
@@ -1973,11 +2547,11 @@ function keyTableHTML(d){
    h+='<div class="ktr"><span class="kdeg">'+(i+1)+'</span><span class="knote">'+esc(n)+
     '</span><span class="krom">'+esc(KROMAN[i])+'</span><span class="kqual">'+
     esc(n+' '+TRIQ[i])+'</span></div>';});
+  /* The leading note is always degree 7, which the table above already shows,
+     so it is not repeated. The last accidental is the last one listed. */
   h+='</div><div class="facts">'+
-   factRow("Key signature",esc(k.sig))+
-   (k.last?factRow("Last accidental",esc(k.last)):"")+
-   factRow("Relative minor",esc(k.rel)+" minor")+
-   factRow("Leading note",esc(k.sc[6]))+'</div>';
+   factRow("Key signature",esc(k.sig)+(sigNotes(k)?"  \u00b7  "+esc(sigNotes(k)):""))+
+   factRow("Relative minor",esc(k.rel)+" minor")+'</div>';
   return h;}
  let h='<h2 class="group-title">The keys in this step</h2>'+
   '<p class="note abnote" style="margin-top:0">'+ks.length+
@@ -1985,7 +2559,7 @@ function keyTableHTML(d){
   '<div class="keytab"><div class="ktr ktrh krev"><span>Key</span><span>Signature</span>'+
   '<span>Relative minor</span></div>';
  ks.forEach(function(k){h+='<div class="ktr krev"><span class="knote">'+esc(k.n)+
-  '</span><span>'+esc(k.sig)+'</span><span>'+esc(k.rel)+' minor</span></div>';});
+  '</span><span>'+esc(sigNotes(k)||k.sig)+'</span><span>'+esc(k.rel)+' minor</span></div>';});
  return h+'</div>';}
 
 function stepHTML(){
@@ -2003,6 +2577,7 @@ function stepHTML(){
     several sounds - so it gets the key written out instead. Sound stays in
     study and drill, where it is attached to an answer. */
  if(d.kind==="keyq"){h+=keyTableHTML(d);}
+ else if(d.kind==="spell"||d.kind==="spellch"){h+=ivTableHTML(d);}
  else{
  const pitched=abPitched(d);
  h+='<h2 class="group-title">Hear them side by side</h2>'+
@@ -2037,9 +2612,28 @@ function stepHTML(){
  h+='</div>';}
 
  h+='<div class="facts">'+
-  factRow("Sounds heard",ss.covered+" of "+ss.total)+
-  (ss.ready?"":factRow("Least tested",esc(ss.leastName)+" \u2014 "+ss.least+" of "+PER_OPT))+
+  /* Counted against the rule that actually decides a pass - every option
+     answered PER_OPT times - not against having seen each one once, which
+     read like a pass when the step was half done. */
+  factRow(["keyq","spell","spellch"].indexOf(stepDeck(step).kind)>-1
+   ?"Notes covered":"Sounds heard",
+   ss.deep+" of "+ss.total+"   ("+PER_OPT+" answers each)")+
   factRow("First-time accuracy",ss.a?Math.round(ss.acc*100)+"%  (85% to pass)":"\u2014")+'</div>';
+ if(pickable(step)){
+  const pk=pickedKeys(step), all=d.opts.length;
+  const on=function(k){return !pk||pk.indexOf(k)>-1;};
+  const count=d.opts.filter(function(o){return on(o.k);}).length;
+  h+='<h2 class="group-title">Choose what to drill</h2>'+
+   '<p class="note" style="margin-top:0">Tap to leave one out. '+
+   (pk?count+' of '+all+' selected. ':'All '+all+' selected. ')+
+   'Passing the step still needs all '+all+', so this is for practice.</p>'+
+   '<div class="pickgrid">';
+  d.opts.forEach(function(o){
+   h+='<button class="pickbtn'+(on(o.k)?" on":"")+'" data-pick="'+esc(o.k)+'">'+
+    esc(o.n)+'</button>';});
+  h+='</div>';
+  if(pk)h+='<button class="ghost wide" data-pickall="1">Select all '+all+'</button>';}
+ h+=weakHTML(d);
  h+='<button class="ghost wide" data-reset="'+step.id+'">'+
   (V.confirmReset===step.id?"Tap again to wipe this step's score":"Reset this step")+'</button>';
 
@@ -2047,7 +2641,7 @@ function stepHTML(){
  return h+'</div>';}
 /* ============================== PERSISTENCE ============================== */
 const KEY="bed-ear-trainer-v2";
-let S={stats:{},manual:{},started:{},totalCorrect:0,sessions:0,vizPractice:1};
+let S={stats:{},manual:{},started:{},pick:{},totalCorrect:0,sessions:0,vizPractice:1};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function record(id,ok){const c=S.stats[id]||{a:0,c:0};
@@ -2057,15 +2651,21 @@ function deckStats(d){let a=0,c=0,seen=0;
  return{attempts:a,acc:a?c/a:null,coverage:seen/d.opts.length};}
 function ratingFor(a,n){if(a===null||n<5)return 0;if(a<.4)return 1;if(a<.6)return 2;
  if(a<.8)return 3;if(a<.92)return 4;return n>=20?5:4;}
-const WORDS=["Untested","Can't hear it","Guessing","Slow but right","Reliable","Automatic"];
+const WORDS=["Not started","Just starting","Finding it","Getting there","Reliable","Automatic"];
+const BUILD="p23";   /* not shown; check via view-source if needed */   /* bump when the file changes */
 const TARGET=20;
+/* A key step is only passed once every note has been answered PER_OPT times,
+   so a session that stops short of that can never finish one. These run to
+   exactly the coverage the step demands: 35, 60 and 90. Ear decks are
+   unchanged - listening is slower and tires faster than typing. */
+function deckTarget(d){return d&&d.kind==="keyq"?d.opts.length*PER_OPT:TARGET;}
 
 /* ================================ STATE ================================= */
 let V={view:"path",deck:null,q:null,wrong:[],first:true,got:0,asked:0,clean:0,
  study:false,revealed:false,ring:false,openMod:null,showViz:false,
  openCat:null,learnCat:0,learnKey:null,learnRoot:0,learnHow:"up",
  stepId:null,abKey:null,abRoot:57,confirmReset:null,openStage:null,readStage:null,
- typed:"",msg:""};
+ typed:"",msg:"",anchor:null,anchorTop:0};
 let ringT=null;
 const el=()=>document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -2086,6 +2686,9 @@ function startDeck(d,study){V.deck=d;V.study=study;V.got=0;V.asked=0;V.clean=0;
 function submitTyped(){
  const box=document.getElementById("tin"), raw=box?box.value:"";
  const need=V.q.needQual, p=parseAnswer(raw);
+ /* Naming questions score by pitch but are marked on the written letter, so
+    the thing typed is compared against the spelling, not the answer key. */
+ const want=V.q.spell||V.q.answer;
  /* Unreadable or incomplete input is not a wrong answer, so it is not scored -
     the drill just asks again. Only a real, complete guess counts. */
  if(!p){V.msg=raw.trim()?"That is not a note name. Try something like A, F# or Bb.":
@@ -2094,6 +2697,14 @@ function submitTyped(){
    "diminished can be shortened to maj, m and dim.";V.typed=raw;render();return;}
  if(need&&!p.qual){V.msg="Name the quality too \u2014 is it major, minor or diminished?";
   V.typed=raw;render();return;}
+ if(V.q.spell){
+  if(p.note===want||(V.q.alt&&p.note===V.q.alt)){V.msg="";V.typed="";answer(V.q.answer);return;}
+  V.msg=notePc(p.note)===notePc(want)
+   ?p.note+" is the right pitch but the wrong letter. Count letter names first - "+
+    "the answer has to be some kind of "+want[0]+" - then fix the accidental."
+   :"Not "+p.note+". Count the letter names from the root before worrying about "+
+    "sharps or flats.";
+  V.typed="";answer(String(notePc(p.note)));return;}
  const wantQ=V.q.okQual;
  if(p.qual&&wantQ&&p.qual!==wantQ&&p.note===V.q.answer){
   V.msg="The root is right, but "+V.q.answer+" is not "+p.qual+" in this key. "+
@@ -2109,15 +2720,17 @@ function submitTyped(){
  else V.msg="Not "+p.note+". Work the scale up from the tonic and try again.";
  V.typed="";answer(p.note);}
 function answer(k){if(!V.q||V.wrong.indexOf(k)>-1)return;
- if(k===V.q.answer){if(V.first&&!V.study){record(V.deck.id+":"+V.q.answer,true);V.clean++;}
+ if(k===V.q.answer){if(V.first&&!V.study){record(V.deck.id+":"+V.q.answer,true);
+   if(V.q.qtype)record(V.deck.id+"#"+V.q.qtype,true);V.clean++;}
   V.got++;V.asked++;
   const b=document.querySelector('[data-opt="'+k+'"]');if(b)b.classList.add("hit");
-  if(!V.study&&V.got>=TARGET){kill();S.sessions++;save();V.view="done";render();return;}
+  if(!V.study&&V.got>=deckTarget(V.deck)){kill();S.sessions++;save();V.view="done";render();return;}
   if(!V.study&&S.vizPractice&&vizKind(V.deck)){V.showViz=true;V.revealed=true;render();
    setTimeout(nextQ,1100);}
   else if(V.study){V.revealed=true;render();setTimeout(nextQ,700);}
   else setTimeout(nextQ,420);}
- else{if(V.first&&!V.study)record(V.deck.id+":"+V.q.answer,false);
+ else{if(V.first&&!V.study){record(V.deck.id+":"+V.q.answer,false);
+   if(V.q.qtype)record(V.deck.id+"#"+V.q.qtype,false);}
   V.first=false;V.wrong.push(k);if(V.study)V.revealed=true;render();}}
 
 /* =============================== EXPORT ================================= */
@@ -2223,7 +2836,13 @@ function render(){
   path:pathHTML,step:stepHTML,backup:backupHTML,glossary:glossaryHTML,
   read:readHTML}[V.view]();
  lastPage=key;
- window.scrollTo(0,y);
+ if(V.anchor){
+  const a=document.querySelector(V.anchor);
+  if(a){const now=a.getBoundingClientRect().top;
+   window.scrollTo(0,Math.max(0,(window.scrollY||window.pageYOffset||0)+(now-V.anchorTop)));}
+  else window.scrollTo(0,y);
+  V.anchor=null;}
+ else window.scrollTo(0,y);
  /* Re-rendering replaces the box, so focus and caret have to be put back or
     every question would need an extra tap before typing. */
  if(V.view==="drill"&&V.deck&&V.deck.kind==="keyq"&&!V.study){
@@ -2264,7 +2883,8 @@ function homeHTML(){
   '<button class="ghost" data-export="1">Backup and restore</button></div>'+
   '<div class="foot"><button class="ghost" data-viz="1">Keyboard in practice: '+
   (S.vizPractice?"on":"off")+'</button></div>'+
-  '<p class="note">Practice runs to '+TARGET+' correct. Study mode reveals the answer and keeps no score.</p></div>';
+  '<p class="note">Practice runs to '+deckTarget(stepDeck(step))+' correct. '+
+   'Study mode reveals the answer and keeps no score.</p></div>';
  return h;}
 
 function keyLabel(o){
@@ -2274,17 +2894,23 @@ function drillHTML(){const d=V.deck;
  let h='<div class="drill"><div class="drill-top">'+
   '<button class="x" data-go="'+(V.stepId?"step":"home")+'">esc</button>'+
   '<div class="drill-name">'+esc(d.name)+'</div>'+
-  '<div class="count">'+(V.study?V.got:V.got+"/"+TARGET)+'</div></div>'+
-  '<div class="pline"><span style="width:'+(V.study?0:(V.got/TARGET)*100)+'%"></span></div>'+
+  '<div class="count">'+(V.study?V.got:V.got+"/"+deckTarget(d))+'</div></div>'+
+  '<div class="pline"><span style="width:'+(V.study?0:(V.got/deckTarget(d))*100)+'%"></span></div>'+
   (V.q.prompt?'<div class="prompt">'+esc(V.q.prompt)+'</div>':'')+
   '<button class="lamp'+(V.ring?" on":"")+'" id="lamp" data-replay="1">'+
   '<span class="lamp-glow"></span><span class="lamp-text">play again</span></button>';
- const seeViz=V.study||V.showViz;
+ /* A highlighted key tells you where the note is, not why it is spelled that
+    way, so the spelling drills show their working instead. */
+ const spelling=V.deck.kind==="spell"||V.deck.kind==="spellch";
+ const seeViz=(V.study||V.showViz)&&!spelling;
  const told=(V.study&&V.revealed)||V.showViz;
  if(seeViz)h+=vizHTML(V.deck,V.q,told);
- if(told)h+='<div class="reveal">'+esc(V.q.label)+'</div>';
+ if(told&&V.q.work)h+='<div class="work">'+
+   V.q.work.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+
+   '<b>'+esc(V.q.label)+'</b></div>';
+ else if(told)h+='<div class="reveal">'+esc(V.q.label)+'</div>';
  else if(!V.study&&!V.first)h+='<div class="reveal muted">Try again</div>';
- if(d.kind==="keyq"){
+ if(d.kind==="keyq"||d.kind==="spell"||d.kind==="spellch"){
   /* Options in scale order would answer a degree question by position alone,
      so the note has to be produced rather than picked out of a list. */
   h+='<div class="typed">'+
@@ -2296,8 +2922,11 @@ function drillHTML(){const d=V.deck;
   h+='<p class="note thint">'+(V.q.needQual
    ?'Note and quality, like G major, F#m or Bb dim. Spelling need not be exact.'
    :'Letter name only, with an accidental if it needs one. F#, Bb, f sharp and '+
-    'b flat are all understood.')+'</p>';
-  if(V.study&&!V.revealed)h+='<button class="ghost wide" data-tellme="1">Show me</button>';
+    'b flat are all understood.'+(V.q.spell
+     ?' The letter matters here: a 3rd above E flat is G flat, not F sharp.':''))+'</p>';
+  /* .ghost carries flex:1, and the drill page is a flex column, so it would
+     stretch to fill the page. This one sizes to its text. */
+  if(V.study&&!V.revealed)h+='<button class="tellme" data-tellme="1">Show the answer</button>';
   return h+'<button class="skip" data-skip="1">skip this one</button></div>';}
  h+='<div class="keys cols-'+d.cols+'">';
  d.opts.forEach(o=>{const dead=V.wrong.indexOf(o.k)>-1;
@@ -2335,7 +2964,7 @@ function progressHTML(){const rows=[];
   ds.forEach(x=>{h+='<div class="weak"><span class="weak-deck2">'+esc(x.d.name)+'</span>'+
    '<span class="bar sm"><span class="bar-fill" style="width:'+(x.s.acc*100)+'%"></span></span>'+
    '<span class="weak-num">'+Math.round(x.s.acc*100)+'%</span></div>';});});
- if(weak.length){h+='<h2 class="group-title">Weakest sounds</h2>';
+ if(weak.length){h+='<h2 class="group-title">Still bedding in</h2>';
   weak.forEach(r=>{h+='<div class="weak"><span class="weak-name">'+esc(r.o.n)+'</span>'+
    '<span class="weak-deck">'+esc(r.d.name)+'</span>'+
    '<span class="weak-num">'+Math.round(r.a*100)+'%</span>'+
@@ -2349,7 +2978,7 @@ function logHTML(){
  let h='<div class="page"><button class="x standalone" data-go="home">back</button>'+
   '<div class="eyebrow">Log by hand</div><h1 class="title">What it can\'t<br>play for you</h1>'+
   '<p class="sub">Needs an instrument, a microphone, or real recorded audio, so the app cannot test it. Tap a rating to cycle it.</p>'+
-  '<p class="note">The guidance below is mine rather than the books\u2019. None of your sources cover dictation, mixing or singing, so unlike the rest of the app there is nothing here I can point at.</p>';
+  '<p class="note">Dictation, mixing and singing are practised rather than studied, so what follows is a way of working rather than a set of rules.</p>';
  LOG.forEach((mod,mi)=>{const open=V.openMod===mi;
   h+='<button class="modhead'+(open?" open":"")+'" data-mod="'+mi+'">'+esc(mod[0])+
    '<span>'+(open?"&minus;":"+")+'</span></button>';
@@ -2399,6 +3028,12 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(t.dataset.how){V.learnHow=t.dataset.how;render();learnPlay();return;}
  if(t.dataset.stage!==undefined&&t.dataset.stage!==""){const si=+t.dataset.stage;
   const cur=(V.openStage==null)?currentStep().stage:V.openStage;
+  /* Opening a chapter usually closes another one above it, which removes
+     height from the document and drags the header you just tapped up off
+     screen. Hold that header where it is instead of holding the pixel
+     offset it happened to be at. */
+  V.anchor='[data-stage="'+si+'"]';
+  V.anchorTop=t.getBoundingClientRect().top;
   V.openStage=(si===cur)?-1:si;render();return;}
  if(t.dataset.reset){
   if(V.confirmReset===t.dataset.reset){
@@ -2413,18 +3048,17 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   var sd=stepDeck(ALLSTEPS.filter(function(x){return x.id===V.stepId})[0]);
   V.abKey=t.dataset.ab;
   render();playPlan(buildQuestion(sd,V.abKey,V.abRoot).plan);scheduleViz();return;}
- if(t.dataset.newroot){V.abRoot=newAbRoot();
-  var sd2=stepDeck(ALLSTEPS.filter(function(x){return x.id===V.stepId})[0]);
-  render();
-  if(V.abKey){playPlan(buildQuestion(sd2,V.abKey,V.abRoot).plan);scheduleViz();}
-  return;}
+ /* Randomise moves the root and nothing else. Replaying whichever quality
+    happened to be selected takes the comparison out of your hands - you
+    should pick what you hear, and in what order. */
+ if(t.dataset.newroot){kill();clearViz();V.abRoot=newAbRoot();render();return;}
  if(t.dataset.drill){var st=ALLSTEPS.filter(function(x){return x.id===t.dataset.drill})[0];
   if(!S.started)S.started={};S.started[st.id]=1;save();
-  startDeck(stepDeck(st),false);return;}
+  startDeck(stepDeck(st,true),false);return;}
  if(t.dataset.study&&ALLSTEPS.filter(function(x){return x.id===t.dataset.study}).length){
   var st2=ALLSTEPS.filter(function(x){return x.id===t.dataset.study})[0];
   if(!S.started)S.started={};S.started[st2.id]=1;save();
-  startDeck(stepDeck(st2),true);return;}
+  startDeck(stepDeck(st2,true),true);return;}
  if(t.dataset.viz){S.vizPractice=S.vizPractice?0:1;save();render();return;}
  if(t.dataset.export){V.view="backup";render();return;}
  if(t.dataset.bk==="share"){shareBackup();return;}
@@ -2440,6 +3074,17 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   V.readStage=+t.dataset.read;V.view="read";render();return;}
  if(t.dataset.open){kill();clearViz();V.stepId=t.dataset.open;V.abKey=null;
   V.view="step";render();return;}
+ if(t.dataset.pick){const st=ALLSTEPS.filter(function(x){return x.id===V.stepId;})[0];
+  if(st){const base=DECKS.filter(function(x){return x.id===st.d;})[0];
+   S.pick=S.pick||{};
+   let cur=(S.pick[st.id]||base.opts.map(function(o){return o.k;})).slice();
+   const i=cur.indexOf(t.dataset.pick);
+   if(i>-1){if(cur.length>2)cur.splice(i,1);}else cur.push(t.dataset.pick);
+   if(cur.length===base.opts.length)delete S.pick[st.id]; else S.pick[st.id]=cur;
+   save();render();}
+  return;}
+ if(t.dataset.pickall){const st=ALLSTEPS.filter(function(x){return x.id===V.stepId;})[0];
+  if(st&&S.pick){delete S.pick[st.id];save();render();}return;}
  if(t.dataset.submit){submitTyped();return;}
  if(t.dataset.tellme){V.revealed=true;V.msg="";render();return;}
  if(t.dataset.go){kill();clearViz();V.view=t.dataset.go;render();return;}
