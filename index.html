@@ -11,6 +11,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2316110E'/%3E%3Cg fill='%23E8A33D'%3E%3Crect x='12' y='12' width='12' height='12' rx='2'/%3E%3Crect x='28' y='12' width='12' height='12' rx='2'/%3E%3Crect x='44' y='12' width='8' height='12' rx='2'/%3E%3Crect x='12' y='28' width='12' height='12' rx='2'/%3E%3Crect x='28' y='28' width='12' height='12' rx='2'/%3E%3Crect x='44' y='28' width='8' height='12' rx='2'/%3E%3Crect x='12' y='44' width='12' height='8' rx='2'/%3E%3Crect x='28' y='44' width='12' height='8' rx='2'/%3E%3Crect x='44' y='44' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap');
+/* Noto Music, subset to the Unicode music blocks (U+2669-266F and
+   U+1D100-1D1FF). SIL Open Font License 1.1. Embedded because these
+   glyphs are missing from most phone fonts and would show as boxes. */
+@font-face{font-family:MusicSym;font-style:normal;font-weight:400;
+ src:url(data:font/woff2;base64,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) format('woff2');}
+
 :root{
   --bg:#16110E; --surface:#211913; --surface-2:#2C221A; --ink:#EDE0D0;
   --muted:#9A8874; --amber:#E8A33D; --ember:#D4826B; --moss:#7E9B5C;
@@ -133,6 +139,17 @@ svg.cof .cfc2{fill:var(--muted);font-size:12px;text-anchor:middle;letter-spacing
 .accchip b{position:absolute;top:2px;left:0;right:0;font-size:9px;font-weight:400;
  color:var(--muted);opacity:.8}
 .accnote{color:var(--muted);font-size:13px;line-height:1.55;margin:2px 0 0}
+svg.stave{width:100%;height:auto;display:block;margin:0 0 2px}
+svg.stave .stl{stroke:var(--muted);stroke-width:1.6;opacity:.75}
+svg.stave .clef{fill:var(--ink);font-family:MusicSym;font-size:56px}
+svg.stave .stacc{fill:var(--amber);font-size:56px;text-anchor:middle;
+ font-family:MusicSym}
+svg.stave .stnum{fill:var(--muted);font-size:15px;text-anchor:middle;
+ font-family:Georgia,"Times New Roman",serif}
+svg.stave .stlab{fill:var(--muted);font-size:15px;letter-spacing:.16em;
+ text-transform:uppercase;font-family:Georgia,"Times New Roman",serif}
+.figcap{color:var(--muted);font-size:11.5px;letter-spacing:.04em;text-align:center;
+ margin:-4px 0 22px;opacity:.85}
 .tm{color:var(--amber);font-weight:600}
 .lsn .ex{background:var(--surface);border-left:3px solid var(--amber);border-radius:0 7px 7px 0;
  padding:12px 14px;margin:0 0 15px}
@@ -1828,15 +1845,15 @@ steps:[ {id:"s1a",t:"Major or minor 3rd, in sequence",l:"One semitone apart. The
 {id:"s7h",t:"Modulation",l:"Two keys, back to back. Name the distance between them.",w:"Modulation is a change of key centre. Name the distance: up a semitone, to the dominant, to the relative or parallel minor, or a chromatic mediant. This is the ear behind hearing how a song moves between keys, and the last skill you need before you can work out how a piece bridges one key to another.",d:"modul"},
  {id:"s7j",t:"Closely related keys",l:"Home, then a ii-V, then the new key. Which degree did you land on?",w:"This is an ear training exercise in its own right, and it is the mechanism behind a key change rather than just its distance. He lists five closely related keys - from C major they are D minor, E minor, F major, G major and A minor - and gets to each one using the ii-V of the target. His instruction is to sing them: give yourself a starting pitch, sing through the modulation, then check yourself. Once these are reliable he moves to remote keys. This is the last thing you need in order to hear how a piece bridges one key to another.",d:"close"}]},
 {n:"Naming the notes",why:"Knowing what a sound is called, not only what it sounds like. Do these anywhere; no headphones needed.",steps:[
- {id:"s8b",t:"Anchors above a note",l:"The 3rds you know plus the perfect intervals, from any starting note.",w:"The same five intervals you learned as anchors by ear, now as spellings. Being able to name a 5th above any note is what lets you work out a chord on the fretboard without counting frets one at a time.",d:"nm-anch"},
- {id:"s8c",t:"Any interval above a note",l:"All twelve, from any of the twelve starting notes.",w:"One hundred and forty-four combinations. This is the drill that makes the fretboard arithmetic automatic, and it is worth doing away from the guitar so you are recalling rather than counting.",d:"nm-up"},
+ {id:"s8b",t:"Anchors above a note",l:"The 3rds you know plus the perfect intervals, from any starting note.",w:"The same five intervals you learned as anchors by ear, now as spellings. Being able to name a 5th above any note is what lets you build a chord straight off, without working it out one note at a time.",d:"nm-anch"},
+ {id:"s8c",t:"Any interval above a note",l:"All twelve, from any of the twelve starting notes.",w:"One hundred and forty-four combinations. This is the drill that makes the fretboard arithmetic automatic, and it is worth doing away from your instrument so you are recalling rather than counting.",d:"nm-up"},
  {id:"s8d",t:"Any interval below a note",l:"The same again downwards, which is much harder.",w:"Downward spelling is the side almost everyone has to build deliberately, and it is what you need when working out a bass line or voicing a chord under a melody note. The inversion rule is the shortcut: a 5th below is the same note as a 4th above, an octave down.",d:"nm-dn"},
  {id:"s8e",t:"Chord tones",l:"Name the 3rd, 5th or 7th of a named chord.",w:"The last step from spelling to playing. If you can name the 7th of an A flat dominant chord without working up from the root, you can find it on the neck. The chord sounds as you answer, with the target note brought forward in the arpeggio.",d:"nm-ch"}]},
 {n:"Form and time",why:"Hearing the shape of a whole section, not just the moment. This is what lets you map a song rather than name a chord.",steps:[
  {id:"s9a",t:"Four bars or eight",l:"Count the bars. The click marks every beat, with an accent on the downbeat.",w:"This is a listening task in its own right: work out the form and arrangement by ear, including how long each section lasts. Start with the two commonest lengths. Count in bars, not beats, and let the accented downbeat do the counting for you.",d:"fm-bars",o:["b4", "b8"]},
  {id:"s9b",t:"All four section lengths",l:"Four, eight, twelve or sixteen bars.",w:"The harmony here is deliberately plain and switches between major and minor, because a length should not come with its own sound attached. In real music twelve bars usually means a blues, but if this exercise always played one you would learn to recognise the blues rather than to count. Sixteen is long enough that you have to count in groups of four.",d:"fm-bars"},
  {id:"s9c",t:"How long each chord lasts",l:"Same eight bars every time. Only the rate of change moves.",w:"The other half of the question: for how many measures does each chord last. This is what separates a progression that moves from a riff that sits still, and it is usually the first thing you need when writing a song down.",d:"fm-len"},
- {id:"s9d",t:"Beats and tuning",l:"Two notes together. Listen for waves rather than pitch.",w:"When two pitches are nearly identical they interfere and produce audible beats, slow waves in the volume. The tuning method is to ignore the pitch and listen for those waves: keep adjusting until they disappear. It is a more reliable way to tune than trying to hear the interval, and it is the same skill that tells you a guitar has drifted.",d:"fm-tune"}]},
+ {id:"s9d",t:"Beats and tuning",l:"Two notes together. Listen for waves rather than pitch.",w:"When two pitches are nearly identical they interfere and produce audible beats, slow waves in the volume. The tuning method is to ignore the pitch and listen for those waves: keep adjusting until they disappear. It is a more reliable way to tune than trying to hear the interval, and it is the same skill that tells you an instrument has drifted.",d:"fm-tune"}]},
 {n:"Rhythm",why:"Time rather than pitch. Count first; the feel arrives later.",steps:[
  {id:"s10a",t:"Quarters, eighths, sixteenths",l:"How many hits fit inside one beat. Count, do not feel, to begin with.",w:"Subdivision is how many even parts the beat is cut into. This is the foundation of the whole rhythmic side: understanding and feeling subdivisions is what lets you play every other kind of groove. The practical instruction is to count the rhythm until you can feel the phrase, and eventually you recognise whole groups without counting at all.",d:"subdiv",o:["q", "e", "s16"]},
  {id:"s10b",t:"Triplets or sixteenths",l:"Three per beat or four. Both sound busy; only one divides the beat evenly in two.",w:"This is the pair almost everyone confuses. A triplet cuts the beat into three, a sixteenth into four. The tell is that sixteenths subdivide again into pairs you can tap, while triplets never resolve into an even count. Getting this reliable is what makes swing legible later.",d:"subdiv",o:["t8", "s16"]},
@@ -1879,37 +1896,65 @@ DECKS.push({id:"ky-all",g:"Keys",name:"All twelve keys",tier:4,kind:"keyq",
 
 /* ==================== TRACKS: theory / ear / sound ===================== */
 const GROUNDWORK={n:"Groundwork",tr:"Theory",
-why:"Read this first - it is the one chapter the others assume. Where the notes came from, and what everything else is derived from.",
+why:"This is the one chapter that all others assume you know: where the notes come from, and what everything else is derived from.",
 lesson:[
 ["h","Why this comes first"],
-["p","Music theory is a set of tools for answering questions about what you are hearing and playing. What key is this. What chords belong in it. Why does that note pull towards the next one. What makes one scale sound different from another. This chapter builds the two tools everything else leans on hardest:"],
+["p","Music theory is a set of tools for answering questions about what you are hearing and playing."],
 ["ul",[
-"The major scale formula - tone, tone, semitone, tone, tone, tone, semitone, using each letter name once. That spells any key, and every mode and minor scale later on is described as a change to it.",
-"The fixed order the accidentals arrive in - sharps F C G D A E B, flats the same list backwards. That reads any key signature."]],
-["p","From those two you can work out which chords live in a key, which is the question that comes up most often the moment you start playing with other people. One smaller result falls out at the same time: the relative minor sits on degree 6. It is worth knowing, but it matters less than the two above, and minor is only the first of the alternatives - the modes arrive later and are built the same way."],
-["p","Working these out is how you start. Repetition is how you finish: the drills exist so that the answers stop being arithmetic and become recall."],
-["h","The alphabet, and the two joins"],
-["p","Music uses seven letters, A to G, then starts again. A **semitone** is the smallest distance in Western music - one fret on the guitar, or one piano key counting the black ones. A **tone**, also called a **whole step**, is simply two semitones."],
-["p","Between most neighbouring letters there is a tone, but at two places there is only a semitone with no note in between: E to F, and B to C. Forgetting those two is the commonest source of wrong scale spellings."],
-["kbd",null,true],
-["p","On a keyboard the two joins are visible: every other pair of white keys has a black key between them, and these two do not. On a guitar they are the two places where the pattern of the fretboard changes."],
-["p","An **accidental** is a sign that raises or lowers a letter by a semitone - a sharp raises, a flat lowers. Every accidental you will ever write exists to keep a pattern regular in spite of those two joins."],
-["ex","Counting from E","E up a tone is F sharp, not F, because E to F is only a semitone and a tone has to go one further. E up a semitone is F. Compare with C: C up a tone is D, because C to D already contains a gap."],
-["kbd",["E:start","F:semitone","F#:tone"]],
-["h","The generator: the major scale formula"],
-["p","A **scale** is an ordered set of notes spanning an **octave** - the distance from a note to the next of the same name, and the **major scale** is the one everything else is measured against. In every key it uses the same pattern of steps from its starting note: tone, tone, semitone, tone, tone, tone, semitone. Written short: W W H W W H W. That is the generator. This pattern, and the key signatures it produces, have to be memorised the way multiplication tables are, because everything downstream assumes it."],
+"What key is this in?",
+"What chords belong to it?",
+"Why does that note pull towards the next one?",
+"Why does this sequence of notes sound good while another does not?",
+"What makes one scale sound different from another?"]],
+["p","This chapter covers the tools that everything else leans on."],
+["p","Working these out manually is how you start. Repetition is how you finish: the drills in this course exist so that the answers stop being arithmetic and become recall."],
+["h","The musical alphabet"],
+["p","Western music uses 12 notes which are made up of 7 letters, A to G, and then repeats."],
+["p","So how do we get 12 notes with just 7 letters?"],
+["p","The five extra notes sit between letters, and they are named by moving off a letter you already have. A **sharp** (\u266f) raises a letter to the note just above it. A **flat** (\u266d) lowers a letter to the note just below it."],
+["p","That means one note can have two names. The note between A and B is A sharp coming from below, or B flat coming from above. Same note, but named differently depending on where you start from."],
+["p","The distance you move is a **semitone**, the smallest distance in Western music: one key on a piano counting the black ones, or one fret on a guitar. A **tone**, also called a **whole step**, is simply two semitones."],
+["p","**Accidental** is the word for these signs as a group. A sharp raises a letter by a semitone, a flat lowers it by a semitone. There are also naturals (\u266e) but we will come to that later."],
+["p","On a piano, moving to the right raises the pitch while moving to the left lowers it. So a sharp moves a note one key to the right and a flat moves a note one key to the left."],
+["p","Between most neighbouring letters there is a tone, but at two places there is only a semitone with no note in between: E to F, and B to C."],
+["p","On a piano the gaps are easily visible:"],
+["kbd",null,true,"The musical alphabet"],
+["p","Every two white keys have a black key in between, except for B and C, and E and F."],
+["p","So the seven letters give seven white keys, and the five places that take an accidental give five black ones."],
+["how","Counting from E","E up a tone is F sharp, not F, because E to F is only a semitone and a tone has to go one further. E up a semitone is F. Compare with C: C up a tone is D, because C to D already contains a gap."],
+["kbd",["E:start","F:semitone","F#:tone"],false,"Counting a tone and a semitone from E"],
+["h","The major scale"],
+["p","The foundation of Western music."],
+["p","Think Sound of Music."],
+["p","Do - Re - Mi - Fa - So - La - Ti - Do"],
+["p","These are not note names. Each one stands for a particular step within a major scale, and they apply to any key."],
+["p","It is built using a specific formula that can start from any note which sets the key:"],
+["p","Starting note > tone > tone > semitone > tone > tone > tone > semitone"],
+["p","Every other scale is a derivation of this one with specific changes."],
+["p","Start from C and run the formula and you get C D E F G A B: seven letters and nothing else. C is the one key that needs no accidentals at all, which is why theory starts there. Everything else is described as a departure from it."],
+["p","Move to another key and accidentals appear, but not at random. Count up five letters from C - C, D, E, F, G - and you land on G, whose scale needs one sharp, F\u266f. Count up five from G and you land on D, which keeps F\u266f and adds C\u266f. Every new key holds on to the accidentals of the one before it and adds exactly one more."],
+["p","The fixed order the accidentals arrive in; sharps F C G D A E B, flats the same list backwards: B E A D G C F."],
+["accord","The order the accidentals arrive in"],
+["h","Spelling a scale correctly"],
+["p","A **scale** is an ordered set of notes spanning an **octave** - the distance from a note to the next of the same name. The **major scale** is the one everything else is measured against, and its formula is usually written short: W W H W W H W, where W is a whole tone and H is a half one, which is a semitone. That pattern, and the key signatures it produces, have to be memorised the way multiplication tables are, because everything downstream assumes it."],
 ["p","Each note of a scale is called a **degree**, numbered 1 to 7 from the starting note. Degree 1 is the **tonic** - the note the scale is named after and the one that sounds like home."],
 ["p","One more rule stops the spelling going wrong: use each letter name exactly once. A scale runs A B C D E F G in order, whatever accidentals it needs. If you find yourself writing two of the same letter, or skipping one, the spelling is wrong even if the sounds are right."],
 ["ex","Building G major from scratch","Start on G and apply W W H W W H W. G, tone to A, tone to B, semitone to C, tone to D, tone to E, tone to F sharp - because E to F is only a semitone and we need a tone. Then semitone from F sharp to G. Result: G A B C D E F sharp. Seven letters, each used once, one sharp."],
-["kbd",["G:1","A:2","B:3","C:4","D:5","E:6","F#:7"]],
+["kbd",["G:1","A:2","B:3","C:4","D:5","E:6","F#:7"],false,"G major built from the formula"],
 ["ex","Building F major from scratch","Start on F. Tone to G, tone to A, semitone to B flat - not A sharp, because A is already used and B has not been. Tone to C, tone to D, tone to E, semitone to F. Result: F G A B flat C D E. One flat."],
-["kbd",["F:1","G:2","A:3","Bb:4","C:5","D:6","E:7"]],
+["kbd",["F:1","G:2","A:3","Bb:4","C:5","D:6","E:7"],false,"F major built from the formula"],
 ["h","Key signatures, and the order they arrive in"],
+["p","Written music is set on a **stave**: five lines and four spaces. Higher on the stave means higher in pitch, and each line or space in turn is the next letter of the alphabet."],
+["p","A **clef** at the start fixes which letter goes where. The treble clef curls around the second line from the bottom, and that line is G, which is why it is also called the G clef. From there the letters simply run on: A in the space above it, B on the middle line, and so on up to F on the top line."],
+["p","You are never asked to read notation in this course, since the drills use letter names and sound. But the stave is how key signatures are written down, so it is worth being able to read this much of it."],
 ["p","Rather than rebuild every scale from the formula each time, the accidentals are collected at the front of the stave as a **key signature** - the fixed set of sharps or flats that applies for the whole piece. A signature never mixes sharps and flats."],
-["p","They always arrive in a fixed order. Sharps: F, C, G, D, A, E, B. Flats: exactly the reverse, B, E, A, D, G, C, F. So a key with three sharps has F sharp, C sharp and G sharp, never some other three."],
+["p","Those same seven, in that same order, are what a signature writes down. Below they are shown where they actually sit."],
+["stave",true,7,"Sharps","The seven sharps in order on the stave"],
+["stave",false,7,"Flats","The seven flats in order on the stave"],
+["p","Each accidental sits on the line or in the space of the letter it alters. A key takes as many as it needs from the front of the list and stops: three sharps means F sharp, C sharp and G sharp, never some other three."],
 ["p","An **interval** is the distance between two notes, named by how many letter names it spans. Most intervals come in major and minor forms, but four do not: the unison, the 4th, the 5th and the octave are called **perfect**. The reason is that they stay perfect when you turn them upside down. Move the lower note of a **perfect 4th** up an octave and it becomes a **perfect 5th**; do the same to a major 3rd and it becomes a minor 6th. Perfect intervals also have the simplest frequency ratios of any interval, which is why they sound so settled."],
-["p","The keys themselves arrive in fifths. The keys are built this way: C has nothing, the key a fifth above C is G with one sharp, a fifth above that is D with two, and so on. Going the other way, a fifth below C is F with one flat, then B flat with two. This is why you practise in this order rather than chromatically: each key differs from the last by exactly one accidental, so each is a small edit rather than a fresh problem."],
-["cof"],
+["p","Counting up five letters, as the keys did earlier, is that same 5th, and the keys run along it in both directions. Going down instead of up, a 5th below C is F with one flat, then B flat with two. This is why you practise in this order rather than chromatically: each key differs from the last by exactly one accidental, so each is a small edit rather than a fresh problem."],
+["cof","The circle of fifths"],
 ["p","Read it clockwise from C and each step adds one sharp; anticlockwise adds one flat. The inner ring is each key's relative minor, which shares its signature. The two sides meet at the bottom, where the same pitches are written either way."],
 ["p","The **leading note** is degree 7, a semitone below the tonic, so named because it leans upward into it."],
 ["p","There is a rule for reading a signature backwards. In a major key the last sharp is the leading note, so the tonic is the semitone above it. The last flat is degree 4, so the tonic is the flat before it. Four sharps ends on D sharp, a semitone below E, so the key is E major."],
@@ -1917,7 +1962,9 @@ lesson:[
 ["q","Build A major using the formula, and say how many sharps it has.","A, tone to B, tone to C sharp, semitone to D, tone to E, tone to F sharp, tone to G sharp, semitone to A. Three sharps - F sharp, C sharp, G sharp, which is the first three of the sharp order, as it must be."],
 ["h","Working out the relative minor"],
 ["p","The **relative minor** of a major key starts on degree 6 of that key and uses exactly the same seven notes, so it carries the same key signature. Count up to degree 6 and you have it."],
-["p","There is a shortcut alongside: degree 6 can be reached by going up six steps or down two, which on the guitar means three frets down the same string. Use the shortcut for speed once you can already derive it, not instead of deriving it. The counting is what explains why the signatures match; the shortcut explains nothing."],
+["p","There is a shortcut alongside: degree 6 can be reached by going up six steps or down two, which on a keyboard is three keys down counting the black ones, and on a guitar three frets down the same string."],
+["p","Sharing seven notes does not mean sharing a sound. C major and A minor use the same letters, but the home note has moved, so every interval is now measured from A rather than C. The 3rd above that home note is minor instead of major, and that one difference is what you hear."],
+["p","Most Western music sits in either a major or a minor key, so this is the second of the two basic colours rather than a footnote to the first. Minor is also bigger than this one scale: it comes in three forms, natural, harmonic and melodic, and it gets a chapter of its own."],
 ["q","Relative minor of E flat major?","C minor. E flat major is E flat, F, G, A flat, B flat, C - degree 6 is C. Both carry three flats."],
 ["q","A piece has four flats and is in a minor key. Which minor key?","F minor. Four flats is A flat major, since the last flat is D flat and the flat before it is A flat. The relative minor starts on degree 6 of A flat major - A flat, B flat, C, D flat, E flat, F - so F minor."],
 ["h","Working out the chords in a key"],
@@ -1926,17 +1973,18 @@ lesson:[
 ["p","Do this on all seven degrees using only notes from the key and a pattern falls out that is the same in every major key: major, minor, minor, major, major, minor, diminished. Written in **Roman numerals** - the standard way of naming a chord by its degree rather than its letter - that is I, ii, iii, IV, V, vi and vii, with lower case marking the minor ones. **Diminished** means both the 3rd and the 5th are small, which is why the chord on degree 7 sounds unstable."],
 ["p","Do not take the pattern on trust. Build it yourself in two or three keys and watch it appear, because the point is that it is a consequence rather than a rule. The reason: a triad's quality is decided by the 3rd above its root, and the fixed spacing of the major scale forces those thirds into that order."],
 ["ex","The ii chord of D major","D major is D E F sharp G A B C sharp. Degree 2 is E. Skip F sharp, take G. Skip A, take B. So E G B. E up to G is three semitones, a minor 3rd, so the chord is E minor, which matches the pattern, since the second chord in any major key is minor."],
-["kbd",["E:root","G:3rd","B:5th"]],
+["kbd",["E:root","G:3rd","B:5th"],false,"The ii chord of D major"],
 ["q","What is the V chord of B flat major, and what quality?","F major. B flat major is B flat, C, D, E flat, F, G, A. Degree 5 is F; stack thirds within the key and you get F, A, C. The fifth chord of any major key is major."],
 ["q","You are in the key of A and a piece uses an F sharp minor chord. Which numeral is that?","vi. A major is A B C sharp D E F sharp G sharp, so F sharp is degree 6, and the sixth chord in a major key is minor."],
 ["h","How to use the drills"],
 ["p","The next chapter takes all of this around the circle of fifths one key at a time, starting at C where there is nothing to remember. Each key adds a single accidental to the one before, and the drill asks scale degrees, relative minors, triad roots and key signatures in that key until they are automatic. Review steps at the end of each side mix the keys back together, because the point is not to be fluent in a key when you already know which key is coming."],
 ["h","Did you know"],
-["p","None of this was designed. It was measured, on a string, and you can check it on a guitar in a minute."],
-["p","Tighten a string until it sounds the pitch you want. That is your starting note. Now stop it exactly halfway - the twelfth fret - and pluck again. It vibrates twice as fast and sounds the same note higher: the octave, a ratio of 2 to 1. Those are your two boundaries, and the scale lives between them."],
-["p","Stop the string at two thirds of its length and you get a perfect 5th, a ratio of 3 to 2. At three quarters you get a perfect 4th, 4 to 3. The simple ratios are why these intervals sound settled, and the old way of writing the whole set was as four string lengths: 12, 9, 8 and 6."],
-["p","Now repeat the 5th. Take two thirds again, and again, folding each result back inside the octave by doubling when it climbs too high. Six of those, plus one taken downwards, gives seven notes - and the gaps between them come out tone, tone, semitone, tone, tone, tone, semitone. The formula at the top of this chapter is not a rule anyone chose. It is what a string does."],
-["p","Two footnotes. Halving the gap over and over does not work, tempting though it looks: those midpoints just crowd in on the twelfth fret without landing on a scale. And stacking twelve fifths overshoots seven octaves by a hair, which is why the circle of fifths does not quite close, and why since the seventeenth century the octave has been split into twelve equal parts instead - every key alike, and every key very slightly out. That is the tuning your guitar uses."],
+["p","The octave and the 5th were not invented. They were measured, and the measuring is older than any written music."],
+["p","Stretch a string and it sounds a pitch. Stop it exactly halfway and it vibrates twice as fast, sounding the same note higher: the octave, a ratio of 2 to 1. Stop it at two thirds of its length and you get a perfect 5th, a ratio of 3 to 2. At three quarters, a perfect 4th, 4 to 3. The ancient way of writing the whole set down was as four lengths: 12, 9, 8 and 6."],
+["p","You do not need a string in front of you to meet any of this. It is why an octave sounds like the same note rather than a different one, why a 5th sounds settled under almost anything, and why those two intervals turn up in music from places that had no contact with each other. Simple ratios are simply easier for an ear to hear as one sound instead of two."],
+["p","What happens next is where choice comes in. Repeat the 5th: take two thirds again, and again, folding each result back inside the octave by doubling whenever it climbs too high. Six of those, plus one taken downwards, gives seven notes. Put them in order and the gaps between them come out tone, tone, semitone, tone, tone, tone, semitone, which is the formula this chapter opened with."],
+["p","So the raw material is physics, but the major scale is a design. Nothing in the ratios forced anyone to take seven notes rather than five, or to space them in that particular order, or to treat the first of them as home. Other traditions built other things from the same measurements: scales of five notes, scales with intervals smaller than a semitone, systems that divide the octave a different number of ways. The major scale is the arrangement Western music settled on, and it is the one everything in this course is measured against."],
+["p","Two footnotes. Halving the gap over and over does not work, tempting though it looks: those midpoints crowd in on the halfway mark without ever landing on a scale. And stacking twelve 5ths overshoots seven octaves by a hair, which is why the circle of fifths does not quite close, and why since the seventeenth century the octave has been split into twelve equal parts instead - every key alike, and every key very slightly out. That is the tuning almost every instrument you will play is tuned to."],
 ["go","kyC","C major - scale degrees, chords and the key signature","Start the first drill"]
 ],
 steps:[]};
@@ -1946,7 +1994,7 @@ why:"One key at a time, each adding a single accidental to the last.",
 lesson:[
 ["h","Why this order"],
 ["p","Twelve keys practised chromatically - C, C sharp, D - are twelve unrelated problems. Practised in fifths they are one problem twelve times, because each key shares six of its seven notes with the one before and differs by exactly one accidental. Arranged as a loop this is called the **circle of fifths**, and it is also the order the key signatures were built in, so the sharps and flats accumulate in their proper sequence as you go."],
-["cof"],
+["cof","The circle of fifths"],
 ["p","C first, because it has no accidentals at all and every answer is a plain letter. Then G, one sharp. Then D, two. Work up the sharp side to B, then come back and take the flat side down from F. The two review steps recombine each side, and the final step mixes all twelve."],
 ["h","How to answer, rather than recall"],
 ["p","Each question in these drills has a derivation, and the derivation is the thing worth practising. Speed arrives on its own once the method is reliable; it does not arrive from guessing faster."],
@@ -1954,7 +2002,7 @@ lesson:[
 ["how","Relative minor","Count to degree 6. Check it by asking whether both keys would carry the same accidentals; if they would not, the count went wrong."],
 ["how","Triad root","The numeral tells you the degree, so this is a scale-degree question wearing a disguise. The quality is given in the prompt so you can check it against the pattern - major, minor, minor, major, major, minor, diminished."],
 ["how","Last accidental","Count as many into the sequence below as the key has, and read off the one you land on."],
-["accord"],
+["accord","The order the accidentals arrive in"],
 ["p","Each key plays its own major scale as you answer, ending on the note you chose, so the spelling and the sound attach to one another rather than staying separate skills."]
 ],
 steps:KEYS.map(function(k,i){
@@ -2343,15 +2391,25 @@ function octaveSVG(marks,joins){
    if(hit.lab)b+='<text class="okbd" x="'+(x+BW/2)+'" y="'+(BH-62)+'">'+hit.lab+'</text>';}}
  /* the centre key, named */
  mk+='<text class="okmid" x="'+(MID*W+(W-2)/2)+'" y="'+(H+30)+'">middle C</text>';
- if(joins){const said={};
+ if(joins){
+  /* Mark every join, but caption the one nearest the middle of the board -
+     a caption on the far-left occurrence reads as if it applies only there. */
+  const best={};
+  for(let i=1;i<NW;i++){const pr=letter(i-1)+letter(i);
+   if(pr!=="EF"&&pr!=="BC")continue;
+   if(best[pr]===undefined||Math.abs(i-MID)<Math.abs(best[pr]-MID))best[pr]=i;}
   for(let i=1;i<NW;i++){
    const pair=letter(i-1)+letter(i);
    if(pair!=="EF"&&pair!=="BC")continue;
    const x=i*W-1;
    mk+='<line class="okj" x1="'+x+'" y1="-8" x2="'+x+'" y2="'+(BH+10)+'"/>';
-   if(!said[pair]){said[pair]=1;
-    mk+='<text class="okc" x="'+x+'" y="'+(H+70)+'">'+letter(i-1)+" to "+letter(i)+'</text>'+
-     '<text class="okc2" x="'+x+'" y="'+(H+104)+'">no note between</text>';}}}
+   if(best[pair]===i)
+    mk+='<text class="okc" x="'+x+'" y="'+(H+70)+'">'+letter(i-1)+" to "+letter(i)+'</text>';}
+  /* One caption for both, centred between them, instead of two that overlap. */
+  const xs=Object.keys(best).map(function(kk){return best[kk]*W-1;});
+  if(xs.length)mk+='<text class="okc2" x="'+
+   ((Math.min.apply(null,xs)+Math.max.apply(null,xs))/2)+'" y="'+(H+104)+
+   '">no note between</text>';}
  const vw=NW*W+14, vh=H+(joins?122:48);
  return '<div class="okwrap"><svg class="oct" viewBox="-8 -16 '+vw+' '+vh+'" '+
   'xmlns="http://www.w3.org/2000/svg">'+w+b+tx+mk+'</svg></div>';}
@@ -2369,7 +2427,37 @@ function accOrderHTML(){
  b+='</span></div>';
  return '<div class="accord">'+a+b+
   '<p class="accnote">Read the top row backwards and you have the bottom row. '+
-  'A key with four sharps uses the first four: F\u266f C\u266f G\u266f D\u266f, so the last one is D\u266f.</p></div>';}
+  'A key with four sharps always uses the first four: F\u266f C\u266f G\u266f D\u266f.</p></div>';}
+
+/* A stave with a key signature written on it. Positions are the conventional
+   ones: on a treble stave the top line is F, and each half-step down the
+   diagram is one line or space. */
+const STAVEY={"F5":0,"E5":7,"D5":14,"C5":21,"B4":28,"A4":35,"G4":42,"F4":49,"E4":56,"G5":-7};
+const SHARPPOS=[["F","F5"],["C","C5"],["G","G5"],["D","D5"],["A","A4"],["E","E5"],["B","B4"]];
+const FLATPOS =[["B","B4"],["E","E5"],["A","A4"],["D","D5"],["G","G4"],["C","C5"],["F","F4"]];
+function staveSVG(sharp,n,label){
+ const L=60, W=34, top=0, bot=56, count=(n==null?7:n);
+ const set=sharp?SHARPPOS:FLATPOS, mark=sharp?"\u266f":"\u266d";
+ const wide=L+18+count*W+24;
+ let g="";
+ for(let i=0;i<5;i++)g+='<line class="stl" x1="0" y1="'+(i*14)+'" x2="'+wide+'" y2="'+(i*14)+'"/>';
+ /* The staff glyph in this font is exactly one em tall with its baseline on
+    the bottom line, so a clef set at font-size 56 - the height of this stave -
+    lands in the right place with its baseline on the bottom line too. */
+ g+='<text class="clef" x="4" y="'+bot+'">\ud834\udd1e</text>';
+ for(let i=0;i<count;i++){
+  const x=L+18+i*W;
+  /* Accidentals in this font centre 0.131 em above their baseline, so the
+     baseline goes that far below the note's line or space. */
+  g+='<text class="stacc" x="'+x+'" y="'+(STAVEY[set[i][1]]+7.3)+'">'+mark+'</text>'+
+   '<text class="stnum" x="'+x+'" y="'+80+'">'+(i+1)+'</text>';}
+ /* Vertical room worked out from the font rather than guessed. At font-size 56
+    the clef reaches 18.7 above the top line and 22.3 below the bottom one, and
+    a sharp sitting above the stave reaches 28.2 above it. The label then needs
+    to clear all of that, so it sits at -42. */
+ return '<div class="okwrap"><svg class="stave" viewBox="-10 -58 '+(wide+20)+' 152" '+
+  'xmlns="http://www.w3.org/2000/svg">'+g+
+  '<text class="stlab" x="0" y="-42">'+esc(label||"")+'</text></svg></div>';}
 
 function circleSVG(){
  const R=118,r=76,cx=150,cy=150;
@@ -2388,20 +2476,25 @@ function circleSVG(){
   '<text class="cfc" x="'+cx+'" y="'+(cy-6)+'">clockwise</text>'+
   '<text class="cfc2" x="'+cx+'" y="'+(cy+12)+'">adds a sharp</text></svg></div>';}
 
-function lessonBlocks(ls){let h="";
+function lessonBlocks(ls,ch){let h="",fig=0;
+ /* Every visual gets a number and a name, so it can be referred to and listed. */
+ const cap=function(name){fig++;
+  return '<p class="figcap">Figure '+(ch||1)+'.'+fig+
+   (name?' \u2014 '+esc(name):'')+'</p>';};
  ls.forEach(b=>{const k=b[0];
   if(k==="h")h+='<h2>'+tm(b[1])+'</h2>';
   else if(k==="p")h+='<p>'+tm(b[1])+'</p>';
-  else if(k==="kbd")h+=octaveSVG(b[1],b[2]);
-  else if(k==="cof")h+=circleSVG();
+  else if(k==="kbd")h+=octaveSVG(b[1],b[2])+cap(b[3]);
+  else if(k==="cof")h+=circleSVG()+cap(b[1]);
   else if(k==="go"){const st=ALLSTEPS.filter(function(x){return x.id===b[1];})[0];
    if(st)h+='<button class="readbtn golink" data-open="'+esc(b[1])+'">'+
     '<b>'+esc(b[3]||"Start here")+'</b>'+esc(b[2]||st.t)+'</button>';}
   else if(k==="ul"){h+='<ul class="lul">';
    b[1].forEach(function(x){h+='<li>'+tm(x)+'</li>';});h+='</ul>';}
-  else if(k==="ex")h+='<div class="ex"><b>Worked example &mdash; '+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
+  else if(k==="ex")h+='<div class="ex"><b>'+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
   else if(k==="how")h+='<div class="ex"><b>'+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
-  else if(k==="accord")h+=accOrderHTML();
+  else if(k==="accord")h+=accOrderHTML()+cap(b[1]);
+  else if(k==="stave")h+=staveSVG(b[1],b[2],b[3])+cap(b[4]);
   else if(k==="q")h+='<details class="qa"><summary>'+tm(b[1])+'</summary>'+
    '<p class="ans">'+tm(b[2])+'</p></details>';});
  return h;}
@@ -2413,9 +2506,10 @@ function readHTML(){
   '<h1 class="title">'+esc(st.n)+'</h1>'+
   '<p class="sub">'+esc(st.why)+'</p>'+
   '<button class="glosslink" data-go="glossary">Not sure of a word? Glossary</button>'+
-  '<div class="lsn">'+lessonBlocks(st.lesson)+'</div>'+
-  '<h2 class="group-title">Now take it to the ear</h2>'+
-  '<p class="note" style="margin-top:0">Reading it is half of it. These are the exercises this chapter was written for.</p>';
+  '<div class="lsn">'+lessonBlocks(st.lesson,si+1)+'</div>'+
+  (st.steps.length?'<h2 class="group-title">Now take it to the ear</h2>'+
+   '<p class="note" style="margin-top:0">Reading it is half of it. These are the '+
+   'exercises this chapter was written for.</p>':'');
  st.steps.forEach(s=>{h+='<button class="readbtn" data-open="'+s.id+'"><b>'+
   esc(stepDone(s)?"Passed":"Exercise")+'</b>'+esc(s.t)+'</button>';});
  return h+'</div>';}
@@ -2652,7 +2746,7 @@ function deckStats(d){let a=0,c=0,seen=0;
 function ratingFor(a,n){if(a===null||n<5)return 0;if(a<.4)return 1;if(a<.6)return 2;
  if(a<.8)return 3;if(a<.92)return 4;return n>=20?5:4;}
 const WORDS=["Not started","Just starting","Finding it","Getting there","Reliable","Automatic"];
-const BUILD="p23";   /* not shown; check via view-source if needed */   /* bump when the file changes */
+const BUILD="p42";   /* not shown; check via view-source if needed */   /* bump when the file changes */
 const TARGET=20;
 /* A key step is only passed once every note has been answered PER_OPT times,
    so a session that stops short of that can never finish one. These run to
