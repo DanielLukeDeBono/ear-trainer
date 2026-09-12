@@ -148,6 +148,7 @@ svg.stave .stnum{fill:var(--muted);font-size:15px;text-anchor:middle;
  font-family:Georgia,"Times New Roman",serif}
 svg.stave .stlab{fill:var(--muted);font-size:15px;letter-spacing:.16em;
  text-transform:uppercase;font-family:Georgia,"Times New Roman",serif}
+.figfrom{display:block;font-size:11px;letter-spacing:.04em;opacity:.7;margin-top:2px}
 .figcap{color:var(--muted);font-size:11.5px;letter-spacing:.04em;text-align:center;
  margin:-4px 0 22px;opacity:.85}
 .tm{color:var(--amber);font-weight:600}
@@ -349,9 +350,24 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
  color:var(--amber);font-weight:600;margin-bottom:7px}
 .apptitle{flex:1;margin:0;font-family:Oswald,"Arial Narrow",Impact,sans-serif;
  font-weight:600;font-size:27px;line-height:1;letter-spacing:.01em;text-transform:uppercase}
-.actions{display:flex;gap:8px;margin:0 0 26px}
-.actions .primary{flex:2;margin-top:0}
-.actions .half{flex:1;padding:17px 6px}
+.ladder{margin:0 0 26px}
+.rung{display:flex;align-items:center;width:100%;text-align:left;
+ border-radius:9px;padding:14px 16px;font:inherit;cursor:pointer;margin:0 0 8px}
+.rung:last-child{margin-bottom:0}
+.rung-n{flex:0 0 auto;width:23px;height:23px;border-radius:50%;margin-right:13px;
+ text-align:center;line-height:21px;font-size:11px;font-weight:600;
+ font-family:Oswald,"Arial Narrow",sans-serif}
+.rung-b{display:block;flex:1 1 auto;min-width:0}
+.rung-t{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.rung-w{display:block;font-size:12.5px;line-height:1.45;margin-top:2px;opacity:.75}
+/* Weight climbs with the order: a listen you can walk away from, a study that
+   keeps no score, then the one that counts. */
+.rung.listen{background:none;border:1px dashed rgba(232,163,61,.4);color:var(--amber)}
+.rung.listen .rung-n{border:1px solid rgba(232,163,61,.45);color:var(--amber)}
+.rung.study{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.rung.study .rung-n{border:1px solid var(--line);color:var(--muted)}
+.rung.test{background:var(--amber);border:1px solid var(--amber);color:#1A1208}
+.rung.test .rung-n{background:rgba(26,18,8,.20);color:#1A1208}
 
 .theory{color:var(--ink);font-size:14.5px;line-height:1.62;margin:0 0 18px;opacity:.92}
 .tcards{margin-bottom:8px}
@@ -396,6 +412,27 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .lognote{color:var(--muted);font-size:12.5px;line-height:1.55;margin:0 0 12px}
 .gletter{font-family:Oswald,"Arial Narrow",sans-serif;font-size:13px;color:var(--muted);
  letter-spacing:.2em;margin:18px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+
+/* ---- hear it first ---- */
+.st-scales{display:grid;gap:7px;margin:0 0 18px}
+.st-scales.c2{grid-template-columns:repeat(2,1fr)}
+.st-scales.c3{grid-template-columns:repeat(3,1fr)}
+.st-play{display:flex;gap:8px;margin:0 0 6px}
+.st-play button{flex:1;background:var(--surface);border:1px solid rgba(232,163,61,.22);
+ border-radius:9px;color:var(--amber);font:inherit;font-size:13px;font-weight:600;
+ letter-spacing:.14em;text-transform:uppercase;padding:20px 6px;cursor:pointer}
+.st-play button.on{background:rgba(232,163,61,.14)}
+.st-degs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 4px}
+.st-deg{background:var(--surface-2);border:1px solid var(--line);border-radius:7px;
+ color:var(--ink);font:inherit;padding:12px 4px;cursor:pointer;text-align:center}
+.st-deg.on{border-color:var(--amber)}
+.st-deg.out{opacity:.5}
+.st-deg.out b{color:var(--muted)}
+.st-deg b{display:block;font-family:Oswald,"Arial Narrow",sans-serif;font-size:17px;
+ line-height:1.1;color:var(--amber);font-weight:600}
+.st-deg span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.st-sing{border:1px dashed rgba(232,163,61,.34);border-radius:9px;padding:13px 14px;
+ margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -692,6 +729,31 @@ const ORD=["1st","2nd","3rd","4th","5th","6th","7th"];
 const SHARPORD=["F","C","G","D","A","E","B"], FLATORD=["B","E","A","D","G","C","F"];
 /* Spell the signature out in order rather than just counting it: the order is
    the thing being learned, and the last one is then simply the last one. */
+/* Raising a degree never changes its letter. A flat becomes a natural, a
+   natural becomes a sharp, and a sharp becomes a double sharp - which is why
+   G sharp minor needs one and no other minor key does. */
+function raiseNote(n){
+ if(n.indexOf("\u266d")>-1)return n[0];
+ if(n.indexOf("\u266f")>-1)return n[0]+"\u266f\u266f";
+ return n[0]+"\u266f";}
+const MINOFF={nat:[0,2,3,5,7,8,10],harm:[0,2,3,5,7,8,11],mel:[0,2,3,5,7,9,11]};
+const FORMNAME={nat:"natural",harm:"harmonic",mel:"melodic"};
+/* The twelve minor keys, spelled from their own tonic and derived from the
+   major table rather than typed out again, so the two cannot disagree. */
+const MINKEYS=KEYS.map(function(k){
+ const nat=k.sc.slice(5).concat(k.sc.slice(0,5));
+ const nm=k.rel;
+ return {id:nm[0]+(nm.indexOf("\u266f")>-1?"s":nm.indexOf("\u266d")>-1?"f":""),
+  n:nm, pc:(k.pc+9)%12, rel:k.n, sig:k.sig,
+  nat:nat,
+  harm:nat.map(function(x,i){return i===6?raiseNote(x):x;}),
+  mel:nat.map(function(x,i){return i>=5?raiseNote(x):x;})};});
+function minById(id){const m=MINKEYS.filter(function(k){return k.id===id;});
+ return m.length?m[0]:null;}
+function minOpts(ks,forms){const seen={},out=[];
+ ks.forEach(function(k){forms.forEach(function(f){k[f].forEach(function(n){
+  if(!seen[n]){seen[n]=1;out.push({k:n,n:n});}});});});
+ return out;}
 function sigNotes(k){
  const m=k.sig.match(/^(\d+) (sharp|flat)/);
  if(!m)return "";
@@ -805,12 +867,34 @@ const GROUPS=["Intervals","Chords","Scales","Harmony","Rhythm","Production","Nam
 let actx=null,live=[],noiseBuf=null;
 /* Every event in one plan is scheduled from a single origin on the audio
    clock, and the keyboard reads that same origin, so the two cannot drift. */
-let planBase=null,vizBase=null,irCache=null,pbus=null;
+let planBase=null,vizBase=null,irCache=null,pbus=null,ctxWaking=false,planSeq=0,mbus=null;
 function baseT(c){return planBase==null?c.currentTime:planBase;}
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function ctx(){if(!actx){const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();}
- if(actx.state==="suspended")actx.resume();return actx;}
-function kill(){live.forEach(n=>{try{n.stop()}catch(e){}});live=[];}
+ /* Building one plan calls this dozens of times, and each call used to fire
+    another resume, so a single tap started a pile of them. */
+ if(actx.state!=="running"&&!ctxWaking){ctxWaking=true;
+  const done=function(){ctxWaking=false;};
+  try{const p=actx.resume();if(p&&p.then)p.then(done,done);else done();}
+  catch(e){done();}}
+ return actx;}
+/* Stopping an oscillator mid-cycle at full amplitude is a click, and a plan
+   holds seventy of them. That was tolerable when a replay was occasional; the
+   listen phase is built around tapping the same thing over and over, so the
+   bus is faded to silence first and restored well inside the next plan's lead. */
+const KILL_FADE=0.018;
+function kill(){const nodes=live;live=[];
+ if(!nodes.length)return;
+ const c=actx;
+ if(!c){nodes.forEach(n=>{try{n.stop()}catch(e){}});return;}
+ const t=c.currentTime, off=t+KILL_FADE;
+ if(mbus){const g=mbus.gain;
+  try{g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);
+   g.linearRampToValueAtTime(.0001,off);
+   g.setValueAtTime(.0001,off+.004);
+   g.linearRampToValueAtTime(1,off+.022);}
+  catch(e){try{g.value=1;}catch(e2){}}}
+ nodes.forEach(n=>{try{n.stop(off+.004)}catch(e){try{n.stop()}catch(e2){}}});}
 /* A short room, built from decaying noise with a few early reflections. This
    is what gives the notes depth; without it they sound like test tones. */
 function pianoIR(){const c=ctx();if(irCache)return irCache;
@@ -824,6 +908,8 @@ function pianoIR(){const c=ctx();if(irCache)return irCache;
  irCache=b;return b;}
 /* One shared chain: notes go dry to the output and a little goes to the room.
    Clicks and the EQ noise deliberately stay out of it. */
+function master(){const c=ctx();if(mbus)return mbus;
+ const g=c.createGain();g.gain.value=1;g.connect(c.destination);mbus=g;return g;}
 function pianoBus(){const c=ctx();if(pbus)return pbus;
  const dry=c.createGain();dry.gain.value=.88;
  /* send x wet is what you actually hear against the dry level. At .15 x .45
@@ -837,7 +923,7 @@ function pianoBus(){const c=ctx();if(pbus)return pbus;
  const lim=c.createDynamicsCompressor();
  lim.threshold.value=-8;lim.knee.value=6;lim.ratio.value=8;
  lim.attack.value=.004;lim.release.value=.12;
- dry.connect(lp);wet.connect(lp);lp.connect(lim);lim.connect(c.destination);
+ dry.connect(lp);wet.connect(lp);lp.connect(lim);lim.connect(master());
  send.connect(conv);conv.connect(wet);
  pbus={dry:dry,send:send};return pbus;}
 
@@ -900,7 +986,7 @@ function click(at,freq,vol){const c=ctx(),o=c.createOscillator(),g=c.createGain(
  o.type="square";o.frequency.value=freq;const t=baseT(c)+at;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.002);
  g.gain.exponentialRampToValueAtTime(.0001,t+.06);
- o.connect(g).connect(c.destination);o.start(t);o.stop(t+.09);live.push(o);}
+ o.connect(g).connect(master());o.start(t);o.stop(t+.09);live.push(o);}
 function noise(){const c=ctx();if(noiseBuf)return noiseBuf;
  const len=c.sampleRate*3,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
  let b0=0,b1=0,b2=0;
@@ -915,9 +1001,25 @@ function filtered(at,dur,type,freq,gain,q){const c=ctx();
  const g=c.createGain();const t=baseT(c)+at;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.04);
  g.gain.setValueAtTime(.5,t+dur-.06);g.gain.linearRampToValueAtTime(0,t+dur);
- s.connect(f).connect(g).connect(c.destination);s.start(t);s.stop(t+dur+.02);live.push(s);}
+ s.connect(f).connect(g).connect(master());s.start(t);s.stop(t+dur+.02);live.push(s);}
 
-function playPlan(plan){kill();const c=ctx();
+/* A suspended context's clock does not advance. Laying a plan out against it
+   put every event in the past by the time the hardware actually started, so
+   the whole line arrived as one chord: eight notes and eight hammer knocks
+   together, which is the static, and nothing where it belonged, which is the
+   drift. Wait for the clock to be running, then lay the plan out against it. */
+function playPlan(plan){kill();const c=ctx();const mine=++planSeq;
+ const go=function(deferred){
+  if(mine!==planSeq)return;                /* a newer tap has taken over */
+  layPlan(plan,c);
+  if(deferred)scheduleViz();               /* callers already ran it too early */
+ };
+ if(c.state==="running"){go(false);return;}
+ try{const p=c.resume();
+  if(p&&p.then)p.then(function(){go(true);},function(){go(true);});
+  else go(false);}
+ catch(e){go(false);}}
+function layPlan(plan,c){
  /* A short lead so node construction finishes before the first event, and so
     the first visual timeout is a positive number rather than already overdue. */
  planBase=c.currentTime+0.14;
@@ -1056,6 +1158,40 @@ function buildQuestion(deck,force,fixedRoot){
   t.push({m:base+MAJOFF[di%7],t:8*sp+0.30,d:1.8,v:0.26,hl:1});
   return{answer:ans,plan:{tones:t},label:ans+(need||okq?" "+(need||okq):""),
    prompt:prompt,needQual:need,okQual:need||okq,qtype:ty};
+ }
+ if(K==="minq"){
+  const ks=deck.keys.map(minById).filter(Boolean);
+  const forms=deck.forms||["nat","harm","mel"];
+  /* Answer first, weighted to the least-tested spelling, then a key and form
+     that can produce it - the same reason as the key drills. Choosing the form
+     first would bury the raised degrees, which are the whole point here. */
+  let target=force;
+  if(!target){let fewest=Infinity,pool=[];
+   deck.opts.forEach(function(o){const st=S.stats[deck.id+":"+o.k]||{a:0};
+    if(st.a<fewest){fewest=st.a;pool=[o.k];}
+    else if(st.a===fewest)pool.push(o.k);});
+   target=pool[Math.floor(Math.random()*pool.length)];}
+  const cand=[];
+  ks.forEach(function(k){forms.forEach(function(f){
+   k[f].forEach(function(n,i){if(n===target)cand.push({k:k,f:f,i:i});});});});
+  const pickC=cand.length?cand[Math.floor(Math.random()*cand.length)]
+   :{k:ks[0],f:forms[0],i:0};
+  const k=pickC.k, f=pickC.f, di=pickC.i, ans=k[f][di];
+  /* A degree the form actually alters can be asked the other way round: name
+     what changed, rather than count to it. */
+  const moved=(f==="harm"&&di===6)||(f==="mel"&&di>=5);
+  const types=["deg"]; if(moved)types.push("chg");
+  const ty=types[Math.floor(Math.random()*types.length)];
+  let prompt;
+  if(ty==="chg")prompt=f==="harm"
+   ?"The note harmonic minor raises in "+k.n+" minor"
+   :"The "+ORD[di]+" degree, raised, in "+k.n+" melodic minor going up";
+  else prompt="The "+ORD[di]+" degree of "+k.n+" "+FORMNAME[f]+" minor"+
+   (f==="mel"?", going up":"");
+  const base=48+k.pc, off=MINOFF[f], sp=0.40, t=[];
+  for(let i=0;i<8;i++)t.push({m:base+(i<7?off[i]:12),t:i*sp,d:0.62,v:0.10});
+  t.push({m:base+off[di%7],t:8*sp+0.30,d:1.8,v:0.26,hl:1});
+  return{answer:ans,spell:ans,plan:{tones:t},label:ans,prompt:prompt,qtype:ty};
  }
  if(K==="spell"){
   if(force){const pc=+force;return{answer:force,plan:{tones:[{m:60+pc,t:0,d:1.8}]},
@@ -1385,7 +1521,7 @@ const DESC={
 "pr:vi":"The relative minor. From C you land on A minor - identical key signature, new tonic, so nothing changes except which note feels like home.",
 "pr:rest":"Settled. The chord sits where it is. Either the tonic itself, or one of the chords that shares two notes with it and so colours home rather than leaving it.",
 "pr:pull":"Wants to move. The chord strains back toward the tonic. You do not need to know its name to hear this - the pull is a separate thing from the chord's quality.",
-"pr:ton":"Tonic function. The chords that feel like home or an extension of it: I, and also vi and iii. UnCAGED Part 2 calls vi and iii tonic expansion chords, because each shares two notes with the I chord, so moving there does not feel like going anywhere.",
+"pr:ton":"Tonic function. The chords that feel like home or an extension of it: I, and also vi and iii. The last two are called tonic-expansion chords, because each shares two notes with the I chord, so moving there does not feel like going anywhere.",
 "pr:pre":"Pre-dominant function. IV and ii. The rising action of the story: they typically come before a dominant chord on the way into a cadence.",
 "pr:dom":"Dominant function. V and vii diminished. Both are tensions that want to resolve to the tonic, which is why they can substitute for each other.",
 "subdiv:q":"Quarter notes. One hit per beat, nothing between them. This is the pulse itself.",
@@ -1836,7 +1972,7 @@ steps:[ {id:"s1a",t:"Major or minor 3rd, in sequence",l:"One semitone apart. The
 {n:"Movement",why:"Where chords go, not just what they are. This is the stage that answers key-change questions.",steps:[ {id:"s7a",t:"Perfect or plagal cadence",l:"V to I against IV to I. One has a leading tone, the other does not.",w:"A cadence is how a phrase ends. V to I carries a leading tone that rises a semitone into the tonic, which is why it sounds like arrival. The raised 7th in harmonic minor exists precisely to supply that leading tone.",d:"cad",o:["pac", "plag"]},
  {id:"s7b",t:"All five cadences",l:"Including the deceptive, which resolves to the wrong chord on purpose.",w:"Five ways to end a phrase. The deceptive cadence resolves the dominant to vi instead of I: the chord you were promised, withheld.",d:"cad"},
  {id:"s7c",t:"The four common progressions",l:"Same four chords in different orders. Listen to where the minor chord falls.",w:"Where the minor chord falls in the loop changes the emotional weight completely, even though the harmony is identical.",d:"pr-maj",o:["1451", "1645", "1564", "6415"]},
- {id:"s7c2",t:"Harmonic function",l:"A I chord sets the key, then one more. What is that second chord doing?",w:"Chords group by what they do, not by what they are. UnCAGED Part 2 divides a major key into three functions. Dominant chords, V and vii diminished, are tensions pulling back to the tonic. Pre-dominant chords, IV and ii, are the rising action that sets up a dominant. Tonic-expansion chords, vi and iii, barely move at all, because each shares two notes with the I chord and so colours the tonic rather than leaving it. Hearing function rather than chord names is what lets you predict where a piece is going, and it is the ear behind working out how one key moves to another.",d:"fn-maj"},
+ {id:"s7c2",t:"Harmonic function",l:"A I chord sets the key, then one more. What is that second chord doing?",w:"Chords group by what they do, not by what they are. A major key divides into three functions. Dominant chords, V and vii diminished, are tensions pulling back to the tonic. Pre-dominant chords, IV and ii, are the rising action that sets up a dominant. Tonic-expansion chords, vi and iii, barely move at all, because each shares two notes with the I chord and so colours the tonic rather than leaving it. Hearing function rather than chord names is what lets you predict where a piece is going, and it is the ear behind working out how one key moves to another.",d:"fn-maj"},
  {id:"s7d",t:"Minor progressions",l:"Including the flat-6 flat-7 loop most metal is built on.",w:"Natural minor has no leading tone, so these progressions circle rather than resolve, which is what makes them loop so comfortably under a riff.",d:"pr-min"},
  {id:"s7e",t:"Modal interchange",l:"A chord borrowed from the parallel minor. The flat 7 first, it is everywhere.",w:"Modal interchange borrows a chord from the parallel minor without leaving the major key. A minor iv in a major key is probably the saddest single substitution available to you.",d:"borrow",o:["b7", "b6", "iv"]},
  {id:"s7f",t:"All borrowed chords",l:"Including the Neapolitan, a major chord on the flat 2nd.",w:"The full set. The Neapolitan is built on the lowered 2nd and almost always heads for the dominant.",d:"borrow"},
@@ -1884,6 +2020,17 @@ KEYS.forEach(function(k,i){DECKS.push({id:"ky-"+k.id,g:"Keys",
  .forEach(function(d){DECKS.push({id:d[0],g:"iv",name:d[3],tier:d[4],kind:"dint",
   keys:d[1],tonicOnly:d[2],opts:diOpts(d[2]),cols:3});});
 
+[["mn-nat",MINKEYS.map(function(k){return k.id;}),["nat"],"Natural minor",2],
+ ["mn-harm-s",["A","E","B","Fs","Cs","Gs"],["harm"],"Harmonic minor, sharp keys",3],
+ ["mn-harm-f",["Ef","Bf","F","C","G","D"],["harm"],"Harmonic minor, flat keys",3],
+ ["mn-mel-s",["A","E","B","Fs","Cs","Gs"],["mel"],"Melodic minor, sharp keys",4],
+ ["mn-mel-f",["Ef","Bf","F","C","G","D"],["mel"],"Melodic minor, flat keys",4],
+ ["mn-all",MINKEYS.map(function(k){return k.id;}),["nat","harm","mel"],
+  "All three forms",4]]
+ .forEach(function(d){
+  const ks=d[1].map(minById).filter(Boolean);
+  DECKS.push({id:d[0],g:"Keys",name:d[3],tier:d[4],kind:"minq",
+   keys:d[1],forms:d[2],opts:minOpts(ks,d[2]),cols:3});});
 DECKS.push({id:"ky-sharp",g:"Keys",name:"The sharp keys",tier:3,kind:"keyq",
  keys:["C","G","D","A","E","B"],opts:keyOpts([keyById("C"),keyById("G"),
  keyById("D"),keyById("A"),keyById("E"),keyById("B")]),cols:3});
@@ -1914,7 +2061,7 @@ lesson:[
 ["p","The five extra notes sit between letters, and they are named by moving off a letter you already have. A **sharp** (\u266f) raises a letter to the note just above it. A **flat** (\u266d) lowers a letter to the note just below it."],
 ["p","That means one note can have two names. The note between A and B is A sharp coming from below, or B flat coming from above. Same note, but named differently depending on where you start from."],
 ["p","The distance you move is a **semitone**, the smallest distance in Western music: one key on a piano counting the black ones, or one fret on a guitar. A **tone**, also called a **whole step**, is simply two semitones."],
-["p","**Accidental** is the word for these signs as a group. A sharp raises a letter by a semitone, a flat lowers it by a semitone. There are also naturals (\u266e) but we will come to that later."],
+["p","**Accidental** is the word for these signs as a group. A sharp raises a letter by a semitone, a flat lowers it by a semitone. There is a third sign, the natural (\u266e), which cancels either one and returns a letter to its plain form. It has nothing to do until a scale raises a degree that is already flattened, so it is taken up in the minor scales chapter, where that happens in six keys out of twelve."],
 ["p","On a piano, moving to the right raises the pitch while moving to the left lowers it. So a sharp moves a note one key to the right and a flat moves a note one key to the left."],
 ["p","Between most neighbouring letters there is a tone, but at two places there is only a semitone with no note in between: E to F, and B to C."],
 ["p","On a piano the gaps are easily visible:"],
@@ -1994,16 +2141,17 @@ why:"One key at a time, each adding a single accidental to the last.",
 lesson:[
 ["h","Why this order"],
 ["p","Twelve keys practised chromatically - C, C sharp, D - are twelve unrelated problems. Practised in fifths they are one problem twelve times, because each key shares six of its seven notes with the one before and differs by exactly one accidental. Arranged as a loop this is called the **circle of fifths**, and it is also the order the key signatures were built in, so the sharps and flats accumulate in their proper sequence as you go."],
-["cof","The circle of fifths"],
+["figref","cof","The circle of fifths"],
 ["p","C first, because it has no accidentals at all and every answer is a plain letter. Then G, one sharp. Then D, two. Work up the sharp side to B, then come back and take the flat side down from F. The two review steps recombine each side, and the final step mixes all twelve."],
 ["h","How to answer, rather than recall"],
 ["p","Each question in these drills has a derivation, and the derivation is the thing worth practising. Speed arrives on its own once the method is reliable; it does not arrive from guessing faster."],
 ["how","Scale degree","Say the scale from the tonic, on your fingers if that helps, and stop at the degree asked for. Do not jump - the jumping comes later, and it comes from having said the scale enough times."],
 ["how","Relative minor","Count to degree 6. Check it by asking whether both keys would carry the same accidentals; if they would not, the count went wrong."],
 ["how","Triad root","The numeral tells you the degree, so this is a scale-degree question wearing a disguise. The quality is given in the prompt so you can check it against the pattern - major, minor, minor, major, major, minor, diminished."],
-["how","Last accidental","Count as many into the sequence below as the key has, and read off the one you land on."],
-["accord","The order the accidentals arrive in"],
-["p","Each key plays its own major scale as you answer, ending on the note you chose, so the spelling and the sound attach to one another rather than staying separate skills."]
+["how","Reading a signature backwards","Two facts turn a signature into a key name without counting from C each time. On the sharp side the last sharp is the 7th degree, so the key sits one semitone above it: F sharp as the last sharp means G major. On the flat side the last flat is the 4th degree, so the key is the flat before it: B flat, E flat, A flat means A flat major. Both readings count into the same sequence."],
+["figref","accord","The order the accidentals arrive in"],
+["p","Each key plays its own major scale as you answer, ending on the note you chose, so the spelling and the sound attach to one another rather than staying separate skills."],
+["p","Every key step opens with a listen before anything is asked: the scale up, the scale down, and one degree at a time against the tonic, with the names on screen. Nothing is counted there, so it can be left and returned to whenever a key stops feeling familiar."]
 ],
 steps:KEYS.map(function(k,i){
  const pos=i===0?"No accidentals at all, so every answer is a plain letter name.":
@@ -2026,6 +2174,49 @@ steps:KEYS.map(function(k,i){
 
 /* Theory first, then ear, then sound. Scores are keyed by step id, so
    reordering here never disturbs recorded progress. */
+const MINORSTAGE={n:"Minor scales",tr:"Theory",
+why:"Three scales share the name. Which one, and what moved.",
+lesson:[
+["h","Three scales, one name"],
+["p","Minor is not one scale. Three of them share the name, share a tonic and share a key signature, and they differ from one another by a single note or two. So the work here is not spelling a scale from a formula. It is knowing which of the three is in front of you and what has moved."],
+["p","The first is **natural minor**. It takes the seven notes of its relative major and runs them from the 6th degree, so it asks for no new accidentals at all: A natural minor is the plain letters from A, exactly as C major is the plain letters from C."],
+["kbd",["A:1","B:2","C:3","D:4","E:5","F:6","G:7"],false,"A natural minor"],
+["p","Because the notes are shared, the key signature is shared too. Every minor key carries the signature of its relative major, so the count of sharps or flats already learned on the major side comes across unchanged."],
+["h","Harmonic minor, and why the 7th moves"],
+["p","Natural minor has a flat 7th, a whole tone below the tonic. That is a long way to travel to get home, and it is why natural minor can sound like it is circling rather than arriving. **Harmonic minor** raises the 7th degree by a semitone so that it sits directly under the tonic and leans on it - giving minor the leading note that natural minor does not have."],
+["p","Nothing else moves. One note in seven, and the key signature stays exactly as it was: the raised note is written in each time it occurs rather than declared at the front."],
+["p","Raising it also opens a gap. From the flat 6th up to the raised 7th is a step and a half, wider than any step in a major scale, and that stretch is the sound harmonic minor is known for."],
+["h","Naturals"],
+["p","Raising a degree never changes its letter. It is the same degree with the same letter name, a semitone higher, and the sign in front of it is whichever one gets it there."],
+["p","On the sharp side that sign is a sharp: E natural minor has D as its 7th, so E harmonic minor has D sharp."],
+["p","On the flat side the degree is already flattened, so raising it does not call for a sharp. It calls for the flat to be taken away, and the sign that does that is a **natural**, written \u266e. This is where it earns its keep: C natural minor has B flat as its 7th, and C harmonic minor has B natural - the same letter, one semitone apart, and no sharp anywhere in sight."],
+["kbd",["C:1","D:2","Eb:3","F:4","G:5","Ab:6","Bb:7"],false,"C natural minor"],
+["kbd",["C:1","D:2","Eb:3","F:4","G:5","Ab:6","B:7"],false,"C harmonic minor, the 7th raised to a natural"],
+["p","One key needs more than a natural. G sharp minor already has F sharp as its 7th, and raising something that is already sharp gives a **double sharp**, written with two sharp signs. G sharp minor is the only minor key where this comes up, and the rule has not changed: same letter, raised again."],
+["h","Melodic minor"],
+["p","Harmonic minor bought a leading note at the price of that wide gap. **Melodic minor** closes the gap by raising the 6th as well, so the top of the scale walks up in even steps into the tonic. Two notes move rather than one, both in the same direction and for the same reason."],
+["kbd",["C:1","D:2","Eb:3","F:4","G:5","A:6","B:7"],false,"C melodic minor going up"],
+["p","These drills use the ascending form, the one with both raises in it. Going down there is nothing for the raises to do, and the scale is usually written as natural minor again."],
+["h","What the drills ask"],
+["p","The form is always named in the prompt, so nothing has to be guessed. What is being asked is what that form does."],
+["how","Counting to a degree","Say the natural minor from the tonic and stop at the degree asked for. If the form is harmonic, raise the 7th as you reach it; if melodic, raise the 6th and the 7th. The count fixes the letter, so the only thing left to decide is the sign."],
+["how","Naming what moved","Go straight to the degree the form changes - the 7th for harmonic, the 6th and 7th for melodic - and raise it. Keep the letter and change the sign: a flat becomes a natural, a plain letter becomes a sharp, a sharp becomes a double sharp."],
+["p","Each key plays its own scale in the form being asked about, ending on the note you chose. Every step also opens with a listen before anything is asked, so the three forms can be heard against one another before they have to be named."]
+],
+steps:[
+{id:"mnNat",t:"Natural minor",l:"All twelve, spelled from their own tonic.",
+ w:"No note is raised here, so this step is the baseline the other two are measured against. Every answer is a note the relative major already contains, which means a wrong answer is nearly always a miscount rather than a wrong accidental.",d:"mn-nat"},
+{id:"mnHarmS",t:"Harmonic minor, sharp keys",l:"A, E, B, F sharp, C sharp and G sharp minor.",
+ w:"The 7th goes up a semitone and nothing else changes. On this side of the circle raising it adds a sharp, which is the straightforward case - and in G sharp minor it adds a second sharp to a note that already had one.",d:"mn-harm-s"},
+{id:"mnHarmF",t:"Harmonic minor, flat keys",l:"E flat, B flat, F, C, G and D minor.",
+ w:"The same single raise, but on this side the 7th is usually already flattened, and raising a flat cancels it rather than adding a sharp. In E flat, B flat, F and C minor the answer comes out as a plain letter. G and D minor start with a plain 7th, so theirs takes a sharp exactly as the other side does.",d:"mn-harm-f"},
+{id:"mnMelS",t:"Melodic minor, sharp keys",l:"Both the 6th and the 7th, on the sharp side.",
+ w:"Two raises instead of one. The 7th is the one already practised; the 6th is new, and it is the note that separates melodic from harmonic.",d:"mn-mel-s"},
+{id:"mnMelF",t:"Melodic minor, flat keys",l:"Both raises, where both produce naturals.",
+ w:"The raised 6th comes out as a plain letter in all six of these keys and the raised 7th in four of them, so most answers here cancel a flat rather than add a sharp. Whichever sign it takes, a melodic minor reads as a major scale with a flat 3rd, which is exactly what it is.",d:"mn-mel-f"},
+{id:"mnAll",t:"All three forms",l:"Any key, any form, named in the prompt.",
+ w:"The end point. Every question has been answered before in isolation; what is being tested is whether the named form immediately tells you which degrees are in their natural minor places and which are not.",d:"mn-all"}
+]};
 const INKEYSTAGE={n:"Intervals inside a key",tr:"Listening",
 why:"The same two notes, but with the key sounding first so you have something to measure against.",
 lesson:[
@@ -2062,20 +2253,21 @@ STAGES.unshift(GROUNDWORK,CIRCLESTAGE);
  if(at>-1)STAGES.splice(at+1,0,INKEYSTAGE);else STAGES.push(INKEYSTAGE);})();
 (function(){const nm=STAGES.filter(function(x){return x.n==="Naming the notes";})[0];
  if(nm){nm.tr="Theory";STAGES.splice(STAGES.indexOf(nm),1);STAGES.splice(2,0,nm);}
+ STAGES.splice(2,0,MINORSTAGE);
  STAGES.forEach(function(x){if(!x.tr)x.tr=(x.n==="An ear for sound")?"Production":"Listening";});})();
 
 /* Nothing here is locked. The three tracks are meant to be run alongside one
    another, and each carries its own progress marker to make that visible. */
-const TRACKWHY={Theory:"What the notes are called and how they are derived. No headphones needed, so this is the track for odd five minutes. Read Groundwork before anything else; after that, work through the keys at your own pace alongside the listening track.",
- Listening:"Recognising sounds by ear. Quiet room, headphones, short sessions. The first few chapters need no theory at all - start them today. The harmony chapters later on assume you can name the chords in a key, so let the theory track stay a little ahead of them.",
- Production:"Not what the notes are, but what has been done to them. Frequency, filters and the shape of a sound. Open from the start and independent of the other two, so take it whenever you like."};
+const TRACKWHY={Theory:"What the notes are called, and where the names come from. Groundwork builds a scale from nothing, then the keys arrive one at a time in fifths, each adding a single accidental to the last: its degrees, its relative minor, and the chords standing on each degree. The last chapter turns it around and names an interval above or below a note you are given.",
+ Listening:"Recognising sounds by ear rather than by name. It opens with the split everything else is measured against, major against minor, and widens from there: the intervals of a key, the stable ones and the restless ones, sevenths, the modes, whole progressions, and the shape of time and rhythm.",
+ Production:"Not what the notes are, but what has been done to them. Where a sound sits in the frequency range, what a filter takes away, and how narrowly it does it. It shares nothing with the other two tracks and stands on its own."};
 const ALLSTEPS=[];STAGES.forEach((st,si)=>st.steps.forEach(s=>{s.stage=si;ALLSTEPS.push(s);}));
 
 /* Build a runtime deck for a step. Stats stay under the base deck id. */
 /* A step that uses its deck's whole option set can be narrowed by the user
    before drilling. The choice is remembered per step. Scoring and the pass
    rule always read the full set, so narrowing is practice, not a shortcut. */
-const NOPICK=["keyq","spell","spellch"];
+const NOPICK=["keyq","minq","spell","spellch"];
 function pickable(step){
  if(step.o)return false;
  const b=DECKS.filter(function(d){return d.id===step.d;})[0];
@@ -2167,7 +2359,7 @@ const LOGNOTES={"0.0": "Start at two notes and add one only when the shorter len
 const GLOSSARY=[
 ["Closely related keys","The five keys reachable without leaving home by much: from C major they are D minor, E minor, F major, G major and A minor. Each one is reached using the ii-V of the target key, and most modulations in tonal music move no further than one accidental."],
 ["Pivot","A chord shared by two keys, used to swing from one to the other without an abrupt jump."],
-["Harmonic function","What a chord does in a key rather than what it is. UnCAGED Part 2 groups a major key into three: dominant chords pull to the tonic, pre-dominant chords set up a dominant, and tonic-expansion chords colour the tonic without leaving it."],
+["Harmonic function","What a chord does in a key rather than what it is. A major key groups into three: dominant chords pull to the tonic, pre-dominant chords set up a dominant, and tonic-expansion chords colour the tonic without leaving it."],
 ["Pre-dominant","A chord that typically comes before the dominant. IV and ii. Sometimes called subdominant function."],
 ["Tonic expansion","vi and iii. They share two notes with the I chord, so moving to them does not feel like going anywhere - they colour the tonic instead."],
 ["Chord scale","Playing every triad of a scale in order, all in the same inversion. A way of surveying which chords a key contains."],
@@ -2323,6 +2515,161 @@ function abRootName(){const pc=((V.abRoot%12)+12)%12;
  const m=ROOTS.filter(x=>x.pc===pc);return m.length?m[0].n:"";}
 function abPitched(d){const k=vizKind(d);return k==="piano"||k==="strip";}
 
+/* ------------------------- hear it first -------------------------------- */
+/* Several drills ask you to name something against a tonic before anything has
+   played you that tonic's scale with the names attached. This phase does it:
+   up, down, and one degree at a time, with nothing asked and nothing scored.
+   It covers the key drills, the in-key interval drills, the scale drills and
+   the scale-degree drills, because all four measure against a home note. */
+const STEEP_SP=0.46, STEEP_D=0.80;
+const STEEP_KINDS=["scale","keyq","dint","degree","minq"];
+function steepable(deck){return !!deck&&STEEP_KINDS.indexOf(deck.kind)>-1;}
+/* Scale options are ordered darkest to brightest, so the first of them is
+   Locrian or Altered - the wrong thing to hear first. The phase opens instead
+   on whichever of these the step contains, because the rest are described
+   against it. Keyed decks open on the first key they use, which is C. */
+const STEEP_REF=["ion","mm","hm","majp","aeo"];
+const MAJ_STEPS=[0,2,4,5,7,9,11,12], MIN_STEPS=[0,2,3,5,7,8,10,12];
+const MAJ_LABS=["1","2","3","4","5","6","7","8"];
+const MIN_LABS_F={nat:["1","2","\u266d3","4","5","\u266d6","\u266d7","8"],
+ harm:["1","2","\u266d3","4","5","\u266d6","7","8"],
+ mel:["1","2","\u266d3","4","5","6","7","8"]};
+const MIN_LABS=["1","2","\u266d3","4","5","\u266d6","\u266d7","8"];
+function steepDeck(){
+ const st=ALLSTEPS.filter(function(x){return x.id===V.stepId;})[0];
+ return st?stepDeck(st,true):null;}
+function steepFirst(deck){
+ if(!deck)return null;
+ if(deck.kind==="keyq"||deck.kind==="dint"||deck.kind==="minq")
+  return (deck.keys&&deck.keys.length)?deck.keys[0]:null;
+ if(deck.kind==="degree")return null;
+ if(!deck.opts.length)return null;
+ for(let i=0;i<STEEP_REF.length;i++){
+  const m=deck.opts.filter(function(o){return o.k===STEEP_REF[i];});
+  if(m.length)return m[0].k;}
+ return deck.opts[0].k;}
+
+/* One description for every kind, so the view below never branches on kind.
+   semis are the notes of the line that plays; degs are the buttons, which are
+   the same thing except in the degree drills, where the answers are chromatic
+   and the scale is only seven of them. */
+function steepSubject(){
+ const d=steepDeck(); if(!steepable(d))return null;
+ if(d.kind==="keyq"||d.kind==="dint"){
+  const ks=(d.keys||[]).map(keyById).filter(Boolean);
+  if(!ks.length)return null;
+  const m=ks.filter(function(x){return x.id===V.steepKey;});
+  const k=m.length?m[0]:ks[0];
+  return{pick:"key",picks:ks.map(function(x){return{k:x.id,n:x.n};}),
+   name:k.n+" major",root:48+k.pc,movable:false,
+   semis:MAJ_STEPS,
+   degs:MAJ_STEPS.map(function(v,i){
+    return{v:v,lab:MAJ_LABS[i],sub:i===7?k.sc[0]:k.sc[i],out:false};})};}
+ if(d.kind==="minq"){
+  const ks=(d.keys||[]).map(minById).filter(Boolean);
+  if(!ks.length)return null;
+  const mk=ks.filter(function(x){return x.id===V.steepKey;});
+  const k=mk.length?mk[0]:ks[0];
+  const fs=d.forms||["nat"];
+  const f=fs.indexOf(V.steepForm)>-1?V.steepForm:fs[0];
+  const semis=MINOFF[f].concat([12]), labs=MIN_LABS_F[f];
+  return{pick:"key",picks:ks.map(function(x){return{k:x.id,n:x.n};}),
+   forms:fs.length>1?fs.map(function(x){
+    return{k:x,n:FORMNAME[x].charAt(0).toUpperCase()+FORMNAME[x].slice(1)};}):[],
+   form:f,
+   name:k.n+" "+FORMNAME[f]+" minor",root:48+k.pc,movable:false,
+   semis:semis,
+   degs:semis.map(function(v,i){
+    return{v:v,lab:labs[i],sub:i===7?k[f][0]:k[f][i],out:false};})};}
+ if(d.kind==="degree"){
+  const mn=d.mode==="min";
+  const semis=mn?MIN_STEPS:MAJ_STEPS, labs=mn?MIN_LABS:MAJ_LABS;
+  /* The answers in this drill are the movable syllables, and the five notes
+     between the scale steps are among them, so they are shown here too rather
+     than met first as an answer button. */
+  const degs=[{v:0,lab:"do",sub:"home",out:false}];
+  DEG.forEach(function(o){
+   degs.push({v:o.s,lab:o.n,sub:o.full,out:semis.indexOf(o.s)<0});});
+  return{pick:null,picks:[],name:mn?"The minor scale":"The major scale",
+   root:V.abRoot,movable:true,semis:semis,degs:degs,
+   inkey:labs.map(function(l,i){return{lab:l,v:semis[i]};})};}
+ const os=d.opts, m=os.filter(function(o){return o.k===V.steepKey;});
+ const f=steepFirst(d);
+ const o=m.length?m[0]:os.filter(function(x){return x.k===f;})[0]||os[0];
+ if(!o)return null;
+ const seq=o.v.concat([12]), labs=degrees(o.v,o.ls).concat(["8"]);
+ return{pick:"scale",picks:os.map(function(x){return{k:x.k,n:x.n};}),
+  name:o.full||o.n,root:V.abRoot,movable:true,semis:seq,
+  degs:seq.map(function(v,i){
+   return{v:v,lab:labs[i],sub:noteName(V.abRoot+v),out:false};})};}
+
+function steepPlan(how,di){
+ const su=steepSubject(); if(!su)return{tones:[]};
+ if(how==="deg"){
+  const t=[{m:su.root,t:0,d:1.15,v:.20}];
+  const g=su.degs[di];
+  if(g&&g.v!==0)t.push({m:su.root+g.v,t:.95,d:1.7,v:.26,hl:1});
+  return{tones:t};}
+ const line=how==="down"?su.semis.slice().reverse():su.semis;
+ return{tones:line.map(function(v,i){
+  return{m:su.root+v,t:i*STEEP_SP,d:STEEP_D,v:.19};})};}
+function steepPlay(how,di){
+ kill();V.steepHow=how;V.steepDeg=(di===undefined?null:di);
+ render();playPlan(steepPlan(how,di));scheduleViz();}
+
+function steepHTML(){
+ const d=steepDeck(), su=steepSubject();
+ if(!su)return '<div class="page"><button class="x standalone" data-go="step">back</button></div>';
+ let h='<div class="page"><button class="x standalone" data-go="step">back</button>'+
+  '<div class="eyebrow">Hear it first</div>'+
+  '<h1 class="title">'+esc(su.name)+'</h1>'+
+  '<p class="sub">Play it until it is familiar. Nothing is asked here and nothing '+
+  'is counted, so stay as long as you want to.</p>';
+ if(su.forms&&su.forms.length>1){
+  h+='<h2 class="group-title">Which form</h2><div class="st-scales c3">';
+  su.forms.forEach(function(x){
+   h+='<button class="abbtn'+(x.k===su.form?" on":"")+'" data-stform="'+esc(x.k)+'">'+
+    esc(x.n)+'</button>';});
+  h+='</div>';}
+ if(su.picks.length>1){
+  h+='<h2 class="group-title">'+(su.pick==="key"?"Which key":"Which one")+'</h2>'+
+   '<div class="st-scales c'+(su.picks.length<=2?2:3)+'">';
+  const cur=steepCurrentPick(su);
+  su.picks.forEach(function(x){
+   h+='<button class="abbtn'+(x.k===cur?" on":"")+'" data-stopt="'+esc(x.k)+'">'+
+    esc(x.n)+'</button>';});
+  h+='</div>';}
+ if(su.movable)h+='<div class="rootbar"><span class="rootnow">Root <b>'+abRootName()+
+  '</b></span><button class="rootnew" data-newroot="1">Randomise</button></div>';
+ h+='<div class="st-play">'+
+  '<button'+(V.steepHow==="up"?' class="on"':'')+' data-stplay="up">Up</button>'+
+  '<button'+(V.steepHow==="down"?' class="on"':'')+' data-stplay="down">Down</button>'+
+  '</div>'+
+  '<p class="note">The whole scale, slower than the drill plays it.</p>';
+ if(V.steepHow)h+=vizHTML({kind:"scale"},{plan:steepPlan(V.steepHow,V.steepDeg)},true);
+ h+='<h2 class="group-title">One degree at a time</h2>'+
+  '<p class="listen">Each one plays the tonic first, then the degree, so you hear '+
+  'it against home rather than on its own.</p>'+
+  '<div class="st-degs">';
+ su.degs.forEach(function(g,i){
+  h+='<button class="st-deg'+(g.out?" out":"")+
+   (V.steepHow==="deg"&&V.steepDeg===i?" on":"")+
+   '" data-stdeg="'+i+'"><b>'+esc(g.lab)+'</b>'+
+   '<span>'+esc(g.sub)+'</span></button>';});
+ h+='</div>';
+ if(su.degs.some(function(g){return g.out;}))
+  h+='<p class="note">The dimmed ones sit between the scale steps rather than in '+
+   'the scale itself. The drill asks for those too, so they are here to hear.</p>';
+ h+='<div class="st-sing">Sing or hum along if you can. Producing a note settles it '+
+  'faster than hearing it does, and nothing here is listening, so it is only for '+
+  'your own benefit.</div>'+
+  '<button class="primary" data-study="'+esc(V.stepId||"")+'">Now try it, answers shown</button>'+
+  '<button class="ghost wide" data-go="step">Back to the step</button></div>';
+ return h;}
+function steepCurrentPick(su){
+ const hit=su.picks.filter(function(x){return x.k===V.steepKey;});
+ return hit.length?hit[0].k:(su.picks.length?su.picks[0].k:null);}
+
 /* ------------------------------ a step page ----------------------------- */
 function descPrefix(d){const k=d.kind;
  if(k==="interval"||k==="compound"||k==="degree")return "iv";
@@ -2476,6 +2823,25 @@ function circleSVG(){
   '<text class="cfc" x="'+cx+'" y="'+(cy-6)+'">clockwise</text>'+
   '<text class="cfc2" x="'+cx+'" y="'+(cy+12)+'">adds a sharp</text></svg></div>';}
 
+const FIGKINDS=["kbd","cof","accord","stave"];
+/* Where a figure of this kind is first numbered, so a later chapter can point
+   at that number instead of minting its own. */
+function figHome(kind){
+ for(let i=0;i<STAGES.length;i++){
+  const ls=STAGES[i].lesson; if(!ls)continue;
+  let f=0;
+  for(let j=0;j<ls.length;j++){
+   const k=ls[j][0];
+   if(FIGKINDS.indexOf(k)<0)continue;
+   f++;
+   if(k===kind)return{ch:i+1,fig:f,stage:STAGES[i].n};}}
+ return null;}
+function figSVG(kind,b){
+ if(kind==="cof")return circleSVG();
+ if(kind==="accord")return accOrderHTML();
+ if(kind==="kbd")return octaveSVG(b[3],b[4]);
+ if(kind==="stave")return staveSVG(b[3],b[4],b[5]);
+ return "";}
 function lessonBlocks(ls,ch){let h="",fig=0;
  /* Every visual gets a number and a name, so it can be referred to and listed. */
  const cap=function(name){fig++;
@@ -2494,6 +2860,12 @@ function lessonBlocks(ls,ch){let h="",fig=0;
   else if(k==="ex")h+='<div class="ex"><b>'+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
   else if(k==="how")h+='<div class="ex"><b>'+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
   else if(k==="accord")h+=accOrderHTML()+cap(b[1]);
+  else if(k==="figref"){const home=figHome(b[1]);
+   h+=figSVG(b[1],b)+'<p class="figcap">'+
+    (home?'Figure '+home.ch+'.'+home.fig:'Figure')+
+    (b[2]?' \u2014 '+esc(b[2]):'')+
+    (home?'<span class="figfrom">first shown in '+esc(home.stage)+'</span>':'')+
+    '</p>';}
   else if(k==="stave")h+=staveSVG(b[1],b[2],b[3])+cap(b[4]);
   else if(k==="q")h+='<details class="qa"><summary>'+tm(b[1])+'</summary>'+
    '<p class="ans">'+tm(b[2])+'</p></details>';});
@@ -2544,21 +2916,31 @@ function normQual(x){if(!x)return null;
    reads as B major while "bbmajor" reads as B flat major. */
 function parseAnswer(x){
  const t=(x||"").toLowerCase().replace(/[\s.\-_]/g,"")
-  .replace(/sharps?|\u266f/g,"#").replace(/flats?|\u266d/g,"b")
+  .replace(/doublesharps?|\ud834\udd2a/g,"##").replace(/doubleflats?|\ud834\udd2b/g,"bb")
+  .replace(/sharp(s(?!harp))?|\u266f/g,"#").replace(/flat(s(?!lat))?|\u266d/g,"b")
   .replace(/natural/g,"");
- const m=t.match(/^([a-g])(#|b)?(.*)$/);
+ const m=t.match(/^([a-g])(##|bb|x|#|b)?(.*)$/);
  if(!m)return null;
- return {note:m[1].toUpperCase()+(m[2]==="#"?"\u266f":m[2]==="b"?"\u266d":""),
+ return {note:m[1].toUpperCase()+accSign(m[2]),
   qual:m[3]?normQual(m[3]):null, junk:!!(m[3]&&!normQual(m[3]))};}
+function accSign(a){
+ if(a==="##"||a==="x")return "\u266f\u266f";
+ if(a==="bb")return "\u266d\u266d";
+ if(a==="#")return "\u266f";
+ if(a==="b")return "\u266d";
+ return "";}
 function normNote(x){
  let t=(x||"").toLowerCase().replace(/[\s.]/g,"")
-  .replace(/sharps?|\u266f/g,"#").replace(/flats?|\u266d/g,"b")
+  .replace(/doublesharps?|\ud834\udd2a/g,"##").replace(/doubleflats?|\ud834\udd2b/g,"bb")
+  .replace(/sharp(s(?!harp))?|\u266f/g,"#").replace(/flat(s(?!lat))?|\u266d/g,"b")
   .replace(/natural/g,"");
- const m=t.match(/^([a-g])(#|b)?$/);
+ const m=t.match(/^([a-g])(##|bb|x|#|b)?$/);
  if(!m)return null;
- return m[1].toUpperCase()+(m[2]==="#"?"\u266f":m[2]==="b"?"\u266d":"");}
+ return m[1].toUpperCase()+accSign(m[2]);}
 function notePc(n){if(!n)return -1;
- return (PCLET[n[0]]+(n.indexOf("\u266f")>-1?1:n.indexOf("\u266d")>-1?-1:0)+12)%12;}
+ /* count the signs rather than look for one, so a double sharp shifts by two */
+ const sh=(n.match(/\u266f/g)||[]).length, fl=(n.match(/\u266d/g)||[]).length;
+ return (PCLET[n[0]]+sh-fl+12)%12;}
 
 const QTYPE={deg:"Scale degrees",rel:"Relative minor",
  tri:"Chords in the key",last:"Key signature"};
@@ -2663,13 +3045,31 @@ function stepHTML(){
   '<div class="eyebrow">'+esc(STAGES[step.stage].n)+'</div>'+
   '<h1 class="title">'+esc(step.t)+'</h1>'+
   '<p class="sub theorytop">'+esc(step.w||step.l)+'</p>'+
-  '<button class="glosslink" data-go="glossary">Not sure of a word? Glossary</button>'+
-  '<div class="actions"><button class="primary" data-drill="'+step.id+'">Drill it</button>'+
-  '<button class="ghost half" data-study="'+step.id+'">Study mode</button></div>';
+  '<button class="glosslink" data-go="glossary">Not sure of a word? Glossary</button>';
+
+ /* Listen, study, test, in that order and in that much weight. Naming a sound
+    you have never heard named is guesswork, so the listen comes first wherever
+    the questions are asked against a home note; where they are not, the ladder
+    is two rungs and numbers itself accordingly. */
+ const rungs=[];
+ if(steepable(d))rungs.push(["listen","Hear it first",
+  "No questions, and nothing is counted.",'data-steep="1"']);
+ rungs.push(["study","Study mode","The answer is shown, and no score is kept.",
+  'data-study="'+step.id+'"']);
+ rungs.push(["test","Drill it","Scored, and runs to "+deckTarget(stepDeck(step,true))+
+  " correct.",'data-drill="'+step.id+'"']);
+ h+='<div class="ladder">';
+ rungs.forEach(function(r,i){
+  h+='<button class="rung '+r[0]+'" '+r[3]+'>'+
+   '<span class="rung-n">'+(i+1)+'</span><span class="rung-b">'+
+   '<span class="rung-t">'+r[1]+'</span>'+
+   '<span class="rung-w">'+r[2]+'</span></span></button>';});
+ h+='</div>';
 
  /* A key deck has no "options" to compare - the key is the subject, not one of
-    several sounds - so it gets the key written out instead. Sound stays in
-    study and drill, where it is attached to an answer. */
+    several sounds - so it gets the key written out instead. The side-by-side
+    panel stays off for that reason; sound reaches this page through the
+    unscored listen above, and is attached to an answer in study and drill. */
  if(d.kind==="keyq"){h+=keyTableHTML(d);}
  else if(d.kind==="spell"||d.kind==="spellch"){h+=ivTableHTML(d);}
  else{
@@ -2746,20 +3146,22 @@ function deckStats(d){let a=0,c=0,seen=0;
 function ratingFor(a,n){if(a===null||n<5)return 0;if(a<.4)return 1;if(a<.6)return 2;
  if(a<.8)return 3;if(a<.92)return 4;return n>=20?5:4;}
 const WORDS=["Not started","Just starting","Finding it","Getting there","Reliable","Automatic"];
-const BUILD="p42";   /* not shown; check via view-source if needed */   /* bump when the file changes */
+const BUILD="p52";   /* not shown; check via view-source if needed */   /* bump when the file changes */
 const TARGET=20;
 /* A key step is only passed once every note has been answered PER_OPT times,
    so a session that stops short of that can never finish one. These run to
    exactly the coverage the step demands: 35, 60 and 90. Ear decks are
    unchanged - listening is slower and tires faster than typing. */
-function deckTarget(d){return d&&d.kind==="keyq"?d.opts.length*PER_OPT:TARGET;}
+function deckTarget(d){return d&&(d.kind==="keyq"||d.kind==="minq")
+ ?d.opts.length*PER_OPT:TARGET;}
 
 /* ================================ STATE ================================= */
 let V={view:"path",deck:null,q:null,wrong:[],first:true,got:0,asked:0,clean:0,
  study:false,revealed:false,ring:false,openMod:null,showViz:false,
  openCat:null,learnCat:0,learnKey:null,learnRoot:0,learnHow:"up",
  stepId:null,abKey:null,abRoot:57,confirmReset:null,openStage:null,readStage:null,
- typed:"",msg:"",anchor:null,anchorTop:0};
+ typed:"",msg:"",anchor:null,anchorTop:0,
+ steepKey:null,steepHow:null,steepDeg:null,steepForm:null};
 let ringT=null;
 const el=()=>document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -2928,6 +3330,7 @@ function render(){
  el().innerHTML={home:homeHTML,drill:drillHTML,done:doneHTML,
   progress:progressHTML,log:logHTML,learn:learnHTML,learnItem:learnItemHTML,
   path:pathHTML,step:stepHTML,backup:backupHTML,glossary:glossaryHTML,
+  steep:steepHTML,
   read:readHTML}[V.view]();
  lastPage=key;
  if(V.anchor){
@@ -3138,6 +3541,18 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   V.confirmReset=t.dataset.reset;render();return;}
  if(t.dataset.step){V.stepId=t.dataset.step;V.abKey=null;V.confirmReset=null;
   V.abRoot=newAbRoot();V.view="step";render();return;}
+ if(t.dataset.steep){kill();clearViz();
+  const sd=steepDeck();
+  V.steepKey=steepFirst(sd);
+  V.steepForm=(sd&&sd.forms&&sd.forms.length)?sd.forms[0]:null;
+  V.steepHow=null;V.steepDeg=null;V.view="steep";render();return;}
+ if(t.dataset.stopt){kill();clearViz();V.steepKey=t.dataset.stopt;
+  V.steepHow=null;V.steepDeg=null;render();return;}
+ if(t.dataset.stform){kill();clearViz();V.steepForm=t.dataset.stform;
+  V.steepHow=null;V.steepDeg=null;render();return;}
+ if(t.dataset.stplay){clearViz();steepPlay(t.dataset.stplay);return;}
+ if(t.dataset.stdeg!==undefined&&t.dataset.stdeg!==""){clearViz();
+  steepPlay("deg",+t.dataset.stdeg);return;}
  if(t.dataset.ab){
   var sd=stepDeck(ALLSTEPS.filter(function(x){return x.id===V.stepId})[0]);
   V.abKey=t.dataset.ab;
