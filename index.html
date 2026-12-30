@@ -25,7 +25,7 @@
  --face:Face,SignsB;--keyface:Cond,SignsB;--fs:.875;--wt:450;--glow:#E3B35B90;--tint:#E3B35B2A;
  --sel:linear-gradient(#F0F1F3,#CFD2D7);--main:linear-gradient(#F0F1F3,#CFD2D7);--hit:#E3B35B;--hitline:#E3B35B;--hitsub:#4A370F;
  --knob:radial-gradient(circle at 50% 22%,#FFFFFF,#DCDEE2 55%,#B9BDC4);--knobink:#141518;--rim:#43464D;
- --off:#4A4D55;--track:#3A3D44;--track2:#2B2D33;--slide:#4A4D55;--thumb:#C9CCD2;--thumbon:#FFFFFF;--pop:#2E3037;--term:#EBC57E;
+ --off:#4A4D55;--track:#3A3D44;--track2:#2B2D33;--slide:#4A4D55;--thumb:#C9CCD2;--thumbon:#FFFFFF;--pop:#2E3037;--term:#EBC57E;--tline:#EBC57E99;
  --kbbg:#08090B;--felt:#08090B;--wk:linear-gradient(#DDE0E5,#F8F8FA 14%,#F2F3F5 88%,#D5D8DD);--wkedge:inset -1px 0 0 #868A93;
  --bk:linear-gradient(90deg,#0C0D0F,#2C2E34 20%,#1F2125 80%,#08090B);--bklip:#41444B;--klab:#6A6E77;--kdot:#9A9EA7;
  --wa:linear-gradient(#EAD2A0,#F7E4BC 14%,#F4DEAF 88%,#DBBE80);--wl:linear-gradient(#CD9A40,#EDBE66 14%,#E6B45A 88%,#C49138);
@@ -151,6 +151,7 @@ label input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .items button{min-height:50px;padding:8px 14px;background:var(--surface);border-radius:8px;line-height:1.2}
 .gloss{margin-top:20px}
 .gloss>div{padding:13px 0;border-top:1px solid var(--line)}
+.gl button{display:inline-flex;align-items:center;gap:3px;min-height:40px;margin-bottom:-9px;color:var(--muted);font-size:calc(16px*var(--fs))}
 .gloss dt{font-weight:600}.gloss dd{color:var(--muted);font-size:calc(17px*var(--fs));line-height:1.42;text-wrap:pretty}
 .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,14px);opacity:0;background:var(--pop);color:var(--ink);padding:13px 20px;border-radius:10px;z-index:99;width:max-content;max-width:88%;text-align:center;line-height:1.3;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 10px 30px #000a}
 .toast.go{opacity:1;transform:translate(-50%,0)}
@@ -165,7 +166,28 @@ label input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .lsn ul{margin:0 0 15px;padding-left:20px}
 .lsn li{margin:0 0 6px;padding-left:4px}
 .lsn li::marker{color:var(--amber)}
-.tm{font-weight:600;color:var(--term)}
+.tm{font-weight:600;color:var(--term);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ text-decoration:underline dotted;text-decoration-color:var(--tline);text-decoration-thickness:1px;text-underline-offset:.26em}
+.tm.in{font-weight:inherit;color:inherit}
+/* a taller target than the word, without moving the lines apart, on each line it runs over */
+.tm{padding:.42em .12em;margin:0 -.12em;background-clip:content-box;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(hover:hover){.tm:hover{text-decoration-style:solid}}
+.tm[aria-expanded]{background-color:var(--tint);text-decoration-style:solid;text-decoration-color:var(--term)}
+#pop{position:fixed;z-index:20;left:0;top:0;visibility:hidden;opacity:0;transform:translateY(4px)}
+#pop.on{visibility:visible;opacity:1;transform:none;transition:opacity .12s,transform .12s}
+.popc{display:block;width:max-content;max-width:min(330px,calc(100vw - 24px));background:var(--pop);border:1px solid #4A4D56;border-radius:11px;padding:12px 15px 0;box-shadow:0 12px 34px #000c;position:relative;z-index:1}
+.popc b{display:block;font-weight:600;color:var(--term);line-height:1.2;margin-bottom:4px}
+.popc span{display:block;font-size:calc(17px*var(--fs));line-height:1.4;text-wrap:pretty}
+.popc em{display:flex;align-items:center;justify-content:space-between;gap:10px;font-style:normal;color:var(--muted);font-size:calc(15.500px*var(--fs));line-height:1.25;margin:10px -15px 0;padding:0 9px 0 15px;min-height:42px;border-top:1px solid #42454E}
+.popc svg,.gl svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pop i{position:absolute;left:var(--ax);width:13px;height:13px;margin-left:-6.500px;background:var(--pop);border:1px solid #4A4D56;transform:rotate(45deg)}
+#pop[data-side=over] i{bottom:-6px;z-index:2;border-width:0 1px 1px 0}
+#pop[data-side=under] i{top:-6px;z-index:2;border-width:1px 0 0 1px}
+/* a phone held sideways */
+@media(max-height:480px){.popc{max-width:min(520px,calc(100vw - 24px));padding-top:9px}.popc em{margin-top:7px;min-height:36px}}
+/* the place a term led to */
+.spot{background:var(--tint);box-shadow:0 0 0 9px var(--tint);border-radius:2px}
+.spot.off{background:transparent;box-shadow:0 0 0 9px transparent;transition:background .9s,box-shadow .9s}
 .ex{border-left:3px solid var(--amber);padding:2px 0 2px 16px;margin:0 0 18px}
 .ex b{font-weight:600}.ex p{margin:3px 0 0}
 .qa{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 -1px}
@@ -3097,143 +3119,236 @@ const LESSONS={
 
 const LOGNOTES={"0.0": "Start at two notes and add one only when the shorter length is boringly easy. Length is the variable that makes dictation hard, far more than the notes themselves.", "0.1": "Stepwise motion first, then leaps, then chromatics. A line that only steps can be worked out by ear alone; a line that leaps needs you to recognise intervals.", "0.2": "The same melodic skill in different harmonic surroundings. A phrase in a modal context is harder because the tonic is less obvious.", "0.3": "The number of replays is the difficulty dial. Unlimited replays is study; a single hearing is the real test, and worth attempting long before you can do it.", "0.4": "Short-term pitch memory, tested by delay. If you can still sing a phrase back thirty seconds later you are holding it as music and not as a fading impression.", "1.0": "Real transcription, away from this app. Use software that slows audio without changing pitch. Bass lines first: fewer notes, lower register, easier to isolate.", "1.1": "Following single voices inside the chords. The shortcut is that 7ths tend to fall to 3rds, so if you can find the 7th you can often predict the next note.", "2.0": "Writing rhythm down. Tap the pulse with one hand and the rhythm with the other before attempting to notate anything.", "2.1": "Patterns specific to metal, where the kick drum carries most of the rhythmic information. Count the subdivision, not the pattern.", "2.2": "The hardest rhythmic material. Metric modulation in particular needs the pulse held externally, so use a metronome you can ignore.", "3.0": "Compression is easiest to hear on the way out: listen for the sound swelling back up between hits, not for the reduction itself.", "3.1": "Reverb and delay. Judge the tail after the sound stops, not the sound itself. Pre-delay is the gap before the tail begins.", "3.2": "All three modulation effects sweep a filter or a delay. Chorus is thickest, flanger has a jet-like sweep, phaser is subtler and more hollow.", "3.3": "Gain staging by ear. Overdrive keeps the note's attack, fuzz destroys it. The amount of gain is easier to judge on single notes than on chords.", "3.4": "Stereo width and placement. Check in mono occasionally: anything that disappears has a phase problem.", "3.5": "Identifying instruments and sources. Start with families, then specific instruments, then the settings used on them.", "3.6": "EQ applied to real material instead of noise. Much harder than the drills in An ear for sound, because the source already has a spectrum of its own.", "4.0": "Matching a pitch with your voice. This is the foundation of every other singing skill, and it needs a real instrument or tuner to check against.", "4.1": "Producing intervals as well as recognising them. Singing an interval proves you have internalised it; recognising one only proves you can compare.", "4.2": "Singing scale degrees on cue against a held tonic. The vocal counterpart of the chapter Hearing inside a key.", "4.3": "Arpeggios by voice. Guide tones - the 3rd and 7th - are the ones worth singing over a ii-V-I, because they are what actually moves.", "4.4": "Singing scales from a given tonic. Slowly, and check against an instrument, or you will drift and reinforce the drift.", "4.5": "Reading and singing at once. The hardest combination in this list, and the one music schools spend years on.", "4.6": "Holding your own line against something else. Start with a drone, end with harmonising against a recording.", "4.7": "Applying Complete Vocal Technique modes while keeping pitch accurate. Effort tends to pull pitch sharp, so check with a tuner.", "5.0": "Fine pitch discrimination. The Beats and tuning step drills the method; these are the finer distinctions it eventually makes audible."};
 
+/* The glossary. Each entry is a name, its text, and how the rest of the app finds it:
+   f   the words that count as this term in a text, as a pattern
+   b   the same for the bold words, where they differ from the name
+   s   a shorter text for the pop-up, where the entry is long
+   at  the chapter that explains it and a few words of the paragraph, for terms
+       that are not bold there
+   nb, na, rb   not after these words, not before these, only after these. */
 const GLOSSARY=[
-["Closely related keys","The five keys reachable without leaving home by much: from C major they are D minor, E minor, F major, G major and A minor. Each one is reached using the ii-V of the target key, and most modulations in tonal music move no further than one accidental."],
-["Pivot chord","A chord shared by two keys, used to swing from one to the other without an abrupt jump."],
-["Harmonic function","What a chord does in a key rather than what it is. A major key groups into three: dominant chords pull to the tonic, pre-dominant chords set up a dominant, and tonic-expansion chords colour the tonic without leaving it."],
-["Pre-dominant","A chord that typically comes before the dominant. IV and ii. Sometimes called subdominant function."],
-["Tonic expansion","vi and iii. They share two notes with the I chord, so moving to them does not feel like going anywhere - they colour the tonic instead."],
-["Chord scale","Playing every triad of a scale in order, all in the same inversion. A way of surveying which chords a key contains."],
-["Semitone","The smallest step in Western music: two adjacent keys on a piano, or one fret on a guitar. Also called a half step. Every interval is counted in these."],
-["Whole tone","Two semitones. Also called a whole step. The gap between the first two notes of a major scale."],
-["Interval","The distance between two notes. Named by two things at once: a number, from the letter names it spans, and a quality - major, minor, perfect, diminished or augmented."],
-["Melodic interval","Two notes played one after the other. You can measure the distance because you hear them separately."],
-["Harmonic interval","Two notes played at the same time. You cannot measure the gap, so you judge the quality of the blend instead."],
-["Compound interval","An interval wider than an octave. A 9th is a 2nd plus an octave, an 11th is a 4th, a 13th is a 6th. Chord extensions are named this way."],
-["Inversion (interval)","Turning an interval upside down by moving the lower note up an octave, so it becomes the higher note. The rule comes in two halves. The number: a 2nd becomes a 7th, a 3rd becomes a 6th, a 4th becomes a 5th, and vice versa - the two always add up to nine. The quality: major becomes minor, minor becomes major, perfect stays perfect, diminished becomes augmented. So a minor 3rd inverted is a major 6th. C up to E flat is a minor 3rd; move the C up an octave and E flat up to C is a major 6th. Same two notes, different distance."],
-["Inversion (chord)","Which note of a chord is in the bass. Root position has the root at the bottom, 1st inversion the 3rd, 2nd inversion the 5th, 3rd inversion the 7th. Only the lowest note decides this, however the notes above it are arranged."],
-["Perfect","The quality of the unison, 4th, 5th and octave. They have the simplest frequency ratios and blend without adding a colour of their own. Inverted, a perfect interval stays perfect."],
-["Major and minor (interval)","The two qualities available to 2nds, 3rds, 6ths and 7ths. Minor is always one semitone smaller than major."],
-["Diminished","One semitone smaller than perfect or minor. A diminished 5th is a semitone below a perfect 5th."],
-["Augmented","One semitone larger than perfect or major. Augmented intervals are avoided within a single voice because they are hard to sing in tune, while diminished ones are fine provided the line steps back inside the leap."],
-["Enharmonic","Two names for the same sound. F sharp and G flat are enharmonic. This is used to avoid double flats when spelling diminished 7 chords."],
-["Tritone","Three whole tones, six semitones, exactly half an octave. The only interval that inverts into itself."],
-["Consonance and dissonance","These mean stable and unstable inside the harmony, not pleasant and unpleasant. A dissonance is a note that wants to move somewhere."],
-["Chord","Three or more notes sounded together; if they are played one after another instead it is an arpeggio."],
-["Arpeggio","A chord with its notes sounded in turn."],
-["Triad","A three-note chord built in 3rds: root, 3rd and 5th."],
-["Root","The note a chord is named after and built from. Not necessarily the lowest note being played - see inversion."],
-["Third, fifth, seventh","The other members of a chord, named by their interval above the root. The 3rd decides major or minor, the 5th decides diminished or augmented, the 7th decides how badly the chord wants to move."],
-["Seventh chord","A four-note chord: a triad with a 7th added on top."],
-["Suspended","A chord with the 3rd replaced by the 2nd or the 4th, so it is neither major nor minor."],
-["Close and open position","Close position keeps all the chord members inside one octave. Open position spreads them over more than one. This is separate from inversion - spacing does not change which note is in the bass."],
-["Voicing","How a chord's notes are arranged and spaced, as opposed to which notes it contains."],
-["Slash chord","A chord with a specified bass note, written C/E. Usually just an inversion by another name."],
-["Scale degree","A note's position in a scale, counted from the tonic: 1 to 7. Hearing a note as a degree, and not as an interval from the note before, is a separate skill, and the more useful one."],
-["Tonic","The note a key is built on and returns to. Degree 1. The note that feels like home."],
-["Leading note","Degree 7 when it sits a semitone below the tonic, so named because it leans upward into it. Also called the leading tone. The raised 7th in harmonic minor exists precisely to create one."],
-["Dominant","Degree 5 of a scale, or the chord built on it. The strongest pull back to the tonic."],
-["Subdominant","Degree 4, or the chord built on it. IV to I is the plagal cadence."],
-["Diatonic","Belonging to the key, using only its seven notes. A chromatic note is one from outside it."],
-["Mode","A scale made by starting a parent scale from a different degree. The same seven notes with a different note treated as home."],
-["Parent scale","The scale a mode is drawn from. D Dorian's parent scale is C major - same notes, different tonic."],
-["Relative minor","The minor key sharing a key signature with a major key, starting on its 6th degree. A minor is the relative minor of C major."],
-["Parallel minor","The minor key with the same tonic. C minor is the parallel minor of C major."],
-["Pentatonic","A five-note scale. Two notes are omitted specifically to remove the semitone clashes, so nothing left can grate."],
-["Roman numerals","A way of naming chords by their scale degree rather than their letter, so a progression can be described in any key. Upper case is major, lower case minor."],
-["Cadence","How a phrase ends. Perfect is V to I and plagal is IV to I. A half cadence stops on V, and is also called imperfect. A deceptive one goes from V to vi, and is also called interrupted."],
-["Progression","A sequence of chords."],
-["Root motion","How far the bass moves between two chords, ignoring their quality. Down a 5th is the strongest."],
-["Voice leading","How each individual note moves from one chord to the next. The goal is for each voice to move as little as possible, and two rules cover most of it: the leading note rises to the tonic, and 7ths fall to 3rds."],
-["Common tone","A note shared by two consecutive chords. Keeping it in the same voice is the first principle of voice leading."],
-["Modal interchange","Borrowing a chord from the parallel minor without leaving the major key. Also called a borrowed chord."],
-["Secondary dominant","A dominant 7th aimed at a chord other than the tonic. The word for what it does is tonicize: it makes the target briefly feel like home."],
-["Tonicize","To make a chord temporarily sound like the tonic by approaching it with its own dominant, without properly changing key."],
-["Modulation","An actual change of key centre, as opposed to a passing tonicization."],
-["Tritone substitution","Replacing a dominant 7th with the one a tritone away. Both contain the same tritone, so only the bass really changes."],
-["Bar","A group of beats marked off by the time signature. Also called a measure."],
-["Downbeat","The first beat of a bar, and usually the accented one."],
-["Form","The shape of a whole piece: how long each section lasts, where they repeat, whether there is an intro or an ending. Working this out by ear is an exercise in its own right."],
-["Beats (tuning)","Slow waves in the volume you hear when two nearly identical pitches interfere. To tune by ear, adjust until the waves slow down and disappear."],
-["Cent","A hundredth of a semitone. Used to describe how far out of tune something is."],
+["Closely related keys","The five keys reachable without leaving home by much: from C major they are D minor, E minor, F major, G major and A minor. Each one is reached using the ii-V of the target key, and most modulations in tonal music move no further than one accidental.",{f:"closely related (?:keys|ones)|close neighbours|closest neighbours",s:"The five keys easiest to reach from a key, each with the same signature or one sign more or fewer. From C major they are A minor, D minor, E minor, F major and G major.",at:["Leaving the key", "five close neighbours"]}],
+["Pivot chord","A chord shared by two keys, used to swing from one to the other without an abrupt jump.",{f:"pivot chords?"}],
+["Harmonic function","What a chord does in a key rather than what it is. A major key groups into three: dominant chords pull to the tonic, pre-dominant chords set up a dominant, and tonic-expansion chords colour the tonic without leaving it.",{f:"harmonic function|(?:tonic |dominant |subdominant )?functions?",b:"function",s:"What a chord does in a key: feel like home, prepare the pull, or pull back home.",nb:"(?:their|that) $",na:"^s as the"}],
+["Pre-dominant","A chord that typically comes before the dominant. IV and ii. Sometimes called subdominant function.",{f:"pre-dominant(?: chords?| function)?",at:["Movement", "Setting up: IV and ii"]}],
+["Tonic expansion","vi and iii. They share two notes with the I chord, so moving to them does not feel like going anywhere - they colour the tonic instead.",{f:"tonic[- ]expansion(?: chords?)?",at:["Movement", "with it vi and iii"]}],
+["Chord scale","Playing every triad of a scale in order, all in the same inversion. A way of surveying which chords a key contains.",{f:"chord scales?"}],
+["Semitone","The smallest step in Western music: two adjacent keys on a piano, or one fret on a guitar. Also called a half step. Every interval is counted in these.",{f:"semitones?|half steps?",s:"The smallest step in Western music: from one key of a piano to the very next, or one fret on a guitar. Also called a half step."}],
+["Whole tone","Two semitones. Also called a whole step. The gap between the first two notes of a major scale.",{f:"whole tones?|whole steps?|tones?",b:"tone|whole step",nb:"(?:change of|to its|so the|Words for|for|pure|the) $",na:"^ (?:colour|and a half|is six)"}],
+["Interval","The distance between two notes. Named by two things at once: a number, from the letter names it spans, and a quality - major, minor, perfect, diminished or augmented.",{f:"intervals?",s:"The distance between two notes. Its number says how many letter names it spans, and a word such as major, minor or perfect says exactly how wide it is."}],
+["Melodic interval","Two notes played one after the other. You can measure the distance because you hear them separately.",{f:"melodic intervals?",at:["Major and minor", "Two notes in sequence lets you measure"]}],
+["Harmonic interval","Two notes played at the same time. You cannot measure the gap, so you judge the quality of the blend instead.",{f:"harmonic intervals?",at:["The stable intervals", "When both notes sound together"]}],
+["Compound interval","An interval wider than an octave. A 9th is a 2nd plus an octave, an 11th is a 4th, a 13th is a 6th. Chord extensions are named this way.",{f:"compound intervals?"}],
+["Inversion (interval)","Turning an interval upside down by moving the lower note up an octave, so it becomes the higher note. The rule comes in two halves. The number: a 2nd becomes a 7th, a 3rd becomes a 6th, a 4th becomes a 5th, and vice versa - the two always add up to nine. The quality: major becomes minor, minor becomes major, perfect stays perfect, diminished becomes augmented. So a minor 3rd inverted is a major 6th. C up to E flat is a minor 3rd; move the C up an octave and E flat up to C is a major 6th. Same two notes, different distance.",{f:"inverts?|inverted|inversion rule|inversion of the interval|inversion(?= is the shortcut)",b:"inversion",s:"An interval turned over: the lower note moves up an octave and becomes the higher one. A 2nd becomes a 7th, a 3rd a 6th and a 4th a 5th, and major and minor change places.",nb:"shape $"}],
+["Inversion (chord)","Which note of a chord is in the bass. Root position has the root at the bottom, 1st inversion the 3rd, 2nd inversion the 5th, 3rd inversion the 7th. Only the lowest note decides this, however the notes above it are arranged.",{f:"(?:1st|2nd|3rd|first|second|third) inversions?|root position|inversions?",b:"root position|1st inversion|2nd inversion|3rd inversion",s:"Which note of a chord is in the bass. Root position has the root there, 1st inversion the 3rd, 2nd inversion the 5th and 3rd inversion the 7th."}],
+["Perfect","The quality of the unison, 4th, 5th and octave. They have the simplest frequency ratios and blend without adding a colour of their own. Inverted, a perfect interval stays perfect.",{f:"perfect intervals?",b:"perfect",s:"The word for the unison, 4th, 5th and octave. They blend without adding a colour of their own, and turned over they stay perfect."}],
+["Major and minor (interval)","The two qualities available to 2nds, 3rds, 6ths and 7ths. Minor is always one semitone smaller than major.",{f:"major and minor forms",at:["Major and minor", "four semitones is a major 3rd, three semitones is a minor 3rd"]}],
+["Diminished","One semitone smaller than perfect or minor. A diminished 5th is a semitone below a perfect 5th.",{f:"diminished (?:5ths?|intervals?|ones)",at:["Naming the notes", "In a diminished chord the 5th is a semitone small"]}],
+["Augmented","One semitone larger than perfect or major. Augmented intervals are avoided within a single voice because they are hard to sing in tune, while diminished ones are fine provided the line steps back inside the leap.",{f:"augmented (?:5ths?|intervals?)",b:"augmented",s:"One semitone larger than perfect or major. An augmented 5th is a semitone above a perfect 5th."}],
+["Enharmonic","Two names for the same sound. F sharp and G flat are enharmonic. This is used to avoid double flats when spelling diminished 7 chords.",{f:"enharmonic(?:ally)?(?: equivalents?)?"}],
+["Tritone","Three whole tones, six semitones, exactly half an octave. The only interval that inverts into itself.",{f:"tritones?"}],
+["Consonance and dissonance","These mean stable and unstable inside the harmony, not pleasant and unpleasant. A dissonance is a note that wants to move somewhere.",{f:"consonances?|dissonances?|(?:consonant|dissonant)(?: intervals?)?",b:"consonance|dissonance"}],
+["Chord","Three or more notes sounded together; if they are played one after another instead it is an arpeggio.",{f:"chords?",at:["Groundwork", "is a three-note chord. Build one"]}],
+["Arpeggio","A chord with its notes sounded in turn.",{f:"arpeggios?|arpeggiated"}],
+["Triad","A three-note chord built in 3rds: root, 3rd and 5th.",{f:"triads?|triadic"}],
+["Root","The note a chord is named after and built from. Not necessarily the lowest note being played - see inversion.",{f:"roots?"}],
+["Third, fifth, seventh","The other members of a chord, named by their interval above the root. The 3rd decides major or minor, the 5th decides diminished or augmented, the 7th decides how badly the chord wants to move.",{s:"The other members of a chord, named by their interval above the root.",at:["Major and minor", "The three members of a triad"]}],
+["Seventh chord","A four-note chord: a triad with a 7th added on top.",{f:"seventh chords?|sevenths|four-note chords?"}],
+["Suspended","A chord with the 3rd replaced by the 2nd or the 4th, so it is neither major nor minor.",{f:"suspended(?: chords?)?|suspensions?|sus2|sus4",na:"^ pentatonic"}],
+["Close and open position","Close position keeps all the chord members inside one octave. Open position spreads them over more than one. This is separate from inversion - spacing does not change which note is in the bass.",{f:"(?:close|open)[- ]position|close(?:-position)? chords?|open voicings?",s:"Close position packs a chord inside one octave, open position spreads it wider. The bass note stays the same.",at:["Sevenths", "Close position packs them"]}],
+["Voicing","How a chord's notes are arranged and spaced, as opposed to which notes it contains.",{f:"voicings?"}],
+["Slash chord","A chord with a specified bass note, written C/E. Usually just an inversion by another name.",{f:"slash chords?|written with a slash"}],
+["Scale degree","A note's position in a scale, counted from the tonic: 1 to 7. Hearing a note as a degree, and not as an interval from the note before, is a separate skill, and the more useful one.",{f:"scale[- ]degrees?|degrees?|[1234567](?:st|nd|rd|th) degrees?",b:"degree",s:"A note\u2019s place in a scale, counted from the tonic: 1 to 7."}],
+["Tonic","The note a key is built on and returns to. Degree 1. The note that feels like home.",{f:"tonics?|home notes?|home chords?",na:"^ (?:function)"}],
+["Leading note","Degree 7 when it sits a semitone below the tonic, so named because it leans upward into it. Also called the leading tone. The raised 7th in harmonic minor exists precisely to create one.",{f:"leading (?:note|tone)s?",s:"Degree 7 when it sits a semitone below the tonic. It leans up into it, which is where the name comes from."}],
+["Dominant","Degree 5 of a scale, or the chord built on it. The strongest pull back to the tonic.",{f:"dominants?(?: chords?| scale)?",at:["Sevenths", "G7 is G B D F"],nb:"Aeolian $"}],
+["Subdominant","Degree 4, or the chord built on it. IV to I is the plagal cadence.",{f:"subdominants?",at:["Movement", "Setting up: IV and ii"]}],
+["Diatonic","Belonging to the key, using only its seven notes. A chromatic note is one from outside it.",{f:"diatonic(?: scales?| chords?| notes?)?",at:["Leaving the key", "A key gives you seven notes, and songs step outside"]}],
+["Mode","A scale made by starting a parent scale from a different degree. The same seven notes with a different note treated as home.",{f:"modes?|modal",nb:"(?:CVT|Technique) $"}],
+["Parent scale","The scale a mode is drawn from. D Dorian's parent scale is C major - same notes, different tonic.",{f:"parent scales?"}],
+["Relative minor","The minor key sharing a key signature with a major key, starting on its 6th degree. A minor is the relative minor of C major.",{f:"relative minors?"}],
+["Parallel minor","The minor key with the same tonic. C minor is the parallel minor of C major.",{f:"parallel minors?(?: key)?"}],
+["Pentatonic","A five-note scale. Two notes are omitted specifically to remove the semitone clashes, so nothing left can grate.",{f:"(?:major |minor )?pentatonics?(?: scales?)?"}],
+["Roman numerals","A way of naming chords by their scale degree rather than their letter, so a progression can be described in any key. Upper case is major, lower case minor.",{f:"Roman numerals?|numerals?|(?:flat )?(?:VII|VI|IV|V|III|II|I)(?: chords?)?",nb:"diminished $",na:"^\\d"}],
+["Cadence","How a phrase ends. Perfect is V to I and plagal is IV to I. A half cadence stops on V, and is also called imperfect. A deceptive one goes from V to vi, and is also called interrupted.",{f:"(?:(?:perfect|plagal|half|imperfect|deceptive|interrupted|amen) )?cadences?",s:"How a phrase ends. V to I is a perfect cadence and IV to I a plagal one. Stopping on V is a half cadence, and going from V to vi is a deceptive one."}],
+["Progression","A sequence of chords.",{f:"(?:chord )?progressions?"}],
+["Root motion","How far the bass moves between two chords, ignoring their quality. Down a 5th is the strongest.",{f:"root motions?"}],
+["Voice leading","How each individual note moves from one chord to the next. The goal is for each voice to move as little as possible, and two rules cover most of it: the leading note rises to the tonic, and 7ths fall to 3rds.",{f:"voice[- ]leading",s:"How each note of one chord moves to the next. As a rule, every voice moves as little as it can.",at:["Movement", "there is a thread running through them"]}],
+["Common tone","A note shared by two consecutive chords. Keeping it in the same voice is the first principle of voice leading.",{f:"common tones?"}],
+["Modal interchange","Borrowing a chord from the parallel minor without leaving the major key. Also called a borrowed chord.",{f:"modal interchange"}],
+["Secondary dominant","A dominant 7th aimed at a chord other than the tonic. The word for what it does is tonicize: it makes the target briefly feel like home.",{f:"secondary dominants?|secondaries"}],
+["Tonicize","To make a chord temporarily sound like the tonic by approaching it with its own dominant, without properly changing key.",{f:"tonici[sz](?:e|es|ed|ing|ation)",at:["Leaving the key", "V pulls to I. Any other chord"]}],
+["Modulation","An actual change of key centre, as opposed to a passing tonicization.",{f:"modulations?|change of key centre|changes? of key|key[- ]changes?|changing key",nb:"[Mm]etric $",na:"^ effects"}],
+["Tritone substitution","Replacing a dominant 7th with the one a tritone away. Both contain the same tritone, so only the bass really changes.",{f:"tritone (?:substitution|substitute|swap)s?"}],
+["Bar","A group of beats marked off by the time signature. Also called a measure.",{f:"bars?"}],
+["Downbeat","The first beat of a bar, and usually the accented one.",{f:"downbeats?"}],
+["Form","The shape of a whole piece: how long each section lasts, where they repeat, whether there is an intro or an ending. Working this out by ear is an exercise in its own right.",{f:"form(?= by ear| earlier|, denser)",s:"The shape of a whole piece: its sections, how long each one lasts and which of them come back.",at:["Form and time", "With a map of it in your head"]}],
+["Beats (tuning)","Slow waves in the volume you hear when two nearly identical pitches interfere. To tune by ear, adjust until the waves slow down and disappear.",{f:"beats(?=, slow waves)|beat against each other|beating",b:"beats"}],
+["Cent","A hundredth of a semitone. Used to describe how far out of tune something is.",{f:"cents"}],
 ["First-time accuracy","What the test scores: how many you got right on the first press. A second try still moves the session on, but it is recorded as a miss."],
 ["Passing a step","Every sound in the step has had five answers, and at least 85% of your last twenty answers were right first time. Answers from earlier steps count towards the five, but twenty have to come from the step itself."],
 ["Review","A passed step comes back after a day, then after three days, a week, two weeks and so on, for as long as you keep it. Miss too many and the gap gets shorter again."],
-["Accidental","The signs that raise or lower a letter: the sharp, the flat and the natural."],
-["Sharp","Written \u266f. Raises a letter by a semitone: one key to the right on a piano, counting the black ones."],
-["Flat","Written \u266d. Lowers a letter by a semitone: one key to the left on a piano, counting the black ones."],
-["Natural","Written \u266e. Cancels a sharp or a flat and returns a letter to its plain form."],
-["Double sharp","Raises a letter by two semitones. It appears when a degree that is already sharp is raised, as in the 7th of G sharp harmonic minor."],
-["Octave","The distance from a note to the next one with the same name: twelve semitones."],
-["Scale","An ordered set of notes spanning an octave."],
-["Major scale","Tone, tone, semitone, tone, tone, tone, semitone from any starting note. The scale everything else is measured against."],
-["Natural minor","The seven notes of the relative major, started from its 6th degree. Compared with the major scale on the same tonic, the 3rd, 6th and 7th are a semitone lower."],
-["Harmonic minor","Natural minor with the 7th raised a semitone, which gives it a leading note."],
-["Melodic minor","Natural minor with the 6th and the 7th both raised. Going down it is usually written as natural minor again."],
-["Relative major","The major key that shares its key signature with a minor key. It starts on the 3rd degree of the minor. C major is the relative major of A minor."],
-["Ionian and Aeolian","The older names for the major scale and the natural minor scale. They come back as two of the seven modes."],
-["Key signature","The set of sharps or flats written once at the front of the stave, which applies for the whole piece. A signature never mixes the two."],
-["Circle of fifths","The twelve keys arranged so that each is a 5th above the one before. Every step clockwise adds a sharp and every step anticlockwise adds a flat."],
-["Stave","The five lines and four spaces that notes are written on. Higher on the stave means higher in pitch."],
-["Clef","The sign at the front of a stave that fixes which letter goes where. The treble clef curls around the line for G."],
-["Number (of an interval)","How many letter names an interval spans, counting both ends. C up to E spans three, so it is a 3rd."],
-["Quality","The word for which flavour of interval or chord it is: major, minor, perfect, diminished or augmented. The number of semitones decides it."],
-["3rd","An interval spanning three letter names. A major 3rd is four semitones and a minor 3rd is three. In a chord it is the note that makes the chord major or minor."],
-["Perfect 4th and perfect 5th","Five semitones and seven semitones. Turn either one upside down and it becomes the other."],
-["Blocked chord","A chord with all its notes struck together."],
-["Subdivision","How many even parts each beat is cut into."],
-["Metre","How beats are grouped into bars. In simple time each beat divides in two, in compound time in three."],
-["Swing","Playing pairs of eighth notes long and short instead of evenly, close to the first and third notes of a triplet."],
-["Polyrhythm","Two different even divisions of the same stretch of time, played together. Three against two is the simplest."],
-["Drone","A note held underneath while something else plays, so that home stays in your ear."],
-["EQ","Short for equaliser: turning part of the frequency range up or down. Flat means nothing has been turned either way."],
-["Q","How wide a band an EQ affects. A high Q is narrow, a low Q is wide."],
-["Hertz","Vibrations per second, written Hz. A thousand of them is a kilohertz, kHz. Doubling the number is an octave."],
-["Reverb","The reflections of a sound off the surfaces around it, too close together to be counted, fading as those surfaces absorb them."],
-["Dry and wet","The dry signal is the sound that reaches you directly. The wet signal is its reflections."],
-["Decay time","How long the tail of a reverb takes to fall to nothing. It follows the size and the hardness of the space."],
-["Pan","The control that places a sound between the two speakers by setting how much of it each one gets."],
-["Stereo field","The span between fully left and fully right."],
-["Sequence","A short phrase repeated from a higher or lower note, keeping its shape."],
-["Pedal (bass note)","One bass note held or repeated while the chords above it change."],
-["Overtones","The fainter, higher notes that sound along with any note and give it its colour."],
-["Waveform","The shape of a sound as it swings back and forth. The shape decides which overtones are in it."],
-["Mono","One channel, the same in every speaker. Adding left and right together makes mono."],
-["Decibel (dB)","The unit of level. In everyday listening about 3 dB is the smallest change most people notice, and 10 dB sounds roughly twice as loud."],
-["Slapback","A single repeat about a tenth of a second behind the sound."],
-["Chord tone","A note that belongs to the chord being played: its root, 3rd, 5th or 7th."],
-["Step and leap","A step goes to the next note of the scale, up or down. A leap is anything wider."],
-["Contour","The outline of a tune: where it rises, where it falls and where its highest note is, before any note is named."],
-["Phrase","A stretch of tune that makes sense by itself, about as much as you would sing in one breath."],
-["Dominant 7","A major triad with a minor 7th, written with a plain 7, as in G7. Its 3rd and 7th are a tritone apart, and that is what gives it its pull."],
-["Half-diminished","A diminished triad with a minor 7th, written m7\u266d5 or \u00f8. In a major key it is the seventh chord on degree 7."],
-["Minor-major 7","A minor triad with a major 7th. It is the home chord of harmonic minor."],
-["Double flat","Lowers a letter by two semitones. It appears in the diminished 7, where the 7th has come down twice."],
-["Extension","A chord tone past the 7th: the 9th, the 11th or the 13th. Take seven away from the figure and you have the note of the scale it is."],
-["Altered","Said of a dominant chord with one or more of its upper notes shifted by a semitone, such as a \u266d9 or a \u266f11. It pulls harder than the plain one."],
-["Drop 2 and drop 3","Voicings made from a close chord by moving the second or the third note from the top down an octave."],
-["Shell","A voicing with only the root, the 3rd and the 7th."],
-["Phrygian dominant","Phrygian with a major 3rd. It is the fifth mode of harmonic minor."],
-["Blues scale","Minor pentatonic with a lowered 5 added."],
-["Symmetric scale","A scale that repeats one small pattern all the way up, such as the whole tone scale. No note in it stands out as home."],
-["Twelve-bar blues","A form of three rows of four bars, built on I, IV and V, with several well-known variations."],
-["Borrowed chord","A chord of the parallel minor used in the major key. The practice is called modal interchange."],
-["Neapolitan","A major chord on the lowered 2nd degree, a semitone above home. It usually leads to V."],
-["Chromatic mediant","A key or a chord a 3rd away that shares only one note with the home chord, as C major and E major do."],
-["Reharmonisation","Keeping a tune and changing the chords under it."],
-["Beat","The steady pulse you would tap your foot to."],
-["Section","A part of a song with a job of its own, such as a verse, a chorus or a bridge."],
-["Harmonic rhythm","How often the chords change, whatever the speed of the beat."],
-["Tempo","The speed of the beat, in beats per minute, bpm for short. At 60 there is one beat a second."],
-["Triplet","Three equal parts in the time of two."],
-["Offbeat","A place between two beats, most often the one halfway, counted \u201cand\u201d."],
-["Syncopation","Putting the weight of a rhythm between the beats."],
-["Time signature","Two numbers, one above the other. The upper one says how many, the lower one says of what: 4 for quarter notes, 8 for eighths."],
-["Simple and compound time","In simple time each beat splits in two, as in 2/4, 3/4 and 4/4. In compound time each beat splits in three, as in 6/8, 9/8 and 12/8."],
-["Frequency","How many times a sound vibrates in a second. The higher the number, the higher the pitch."],
-["Tone colour","What makes one note sound different on two instruments: the mixture of overtones in it. Also called timbre."],
-["Boost and cut","Turning part of the range up, and turning it down."],
-["Bell, shelf and pass filter","The shapes an EQ can take. A bell changes one region, a shelf everything above a point or below it. A high-pass removes the lows, and a low-pass the highs."]
+["Accidental","The signs that raise or lower a letter: the sharp, the flat and the natural.",{f:"accidentals?",nb:"sounds $"}],
+["Sharp","Written \u266f. Raises a letter by a semitone: one key to the right on a piano, counting the black ones.",{f:"sharps?(?: signs?)?",nb:"(?:[A-G]|little|pitch) $",na:"^(?: at the top|, cinematic|\\. The second)"}],
+["Flat","Written \u266d. Lowers a letter by a semitone: one key to the left on a piano, counting the black ones.",{f:"flats?",nb:"(?:[A-G]|little) $",na:"^(?: means|\\. The same)"}],
+["Natural","Written \u266e. Cancels a sharp or a flat and returns a letter to its plain form.",{f:"naturals?",nb:"[A-G] $"}],
+["Double sharp","Raises a letter by two semitones. It appears when a degree that is already sharp is raised, as in the 7th of G sharp harmonic minor.",{f:"double sharps?"}],
+["Octave","The distance from a note to the next one with the same name: twelve semitones.",{f:"octaves?"}],
+["Scale","An ordered set of notes spanning an octave.",{f:"scales?"}],
+["Major scale","Tone, tone, semitone, tone, tone, tone, semitone from any starting note. The scale everything else is measured against.",{f:"major scales?"}],
+["Natural minor","The seven notes of the relative major, started from its 6th degree. Compared with the major scale on the same tonic, the 3rd, 6th and 7th are a semitone lower.",{f:"natural minor(?: scales?)?"}],
+["Harmonic minor","Natural minor with the 7th raised a semitone, which gives it a leading note.",{f:"harmonic minor(?: scales?)?"}],
+["Melodic minor","Natural minor with the 6th and the 7th both raised. Going down it is usually written as natural minor again.",{f:"melodic minor(?: scales?)?"}],
+["Relative major","The major key that shares its key signature with a minor key. It starts on the 3rd degree of the minor. C major is the relative major of A minor.",{f:"relative majors?"}],
+["Ionian and Aeolian","The older names for the major scale and the natural minor scale. They come back as two of the seven modes.",{f:"Ionian|Aeolian",b:"ionian|aeolian"}],
+["Key signature","The set of sharps or flats written once at the front of the stave, which applies for the whole piece. A signature never mixes the two.",{f:"key signatures?|signatures?"}],
+["Circle of fifths","The twelve keys arranged so that each is a 5th above the one before. Every step clockwise adds a sharp and every step anticlockwise adds a flat.",{f:"(?:the )?circle of (?:fifths|5ths)|the circle"}],
+["Stave","The five lines and four spaces that notes are written on. Higher on the stave means higher in pitch.",{f:"staves?"}],
+["Clef","The sign at the front of a stave that fixes which letter goes where. The treble clef curls around the line for G.",{f:"(?:treble |bass |G )?clefs?"}],
+["Number (of an interval)","How many letter names an interval spans, counting both ends. C up to E spans three, so it is a 3rd.",{b:"number"}],
+["Quality","The word for which flavour of interval or chord it is: major, minor, perfect, diminished or augmented. The number of semitones decides it.",{f:"(?:chord )?qualit(?:y|ies)",na:"^ of the blend"}],
+["3rd","An interval spanning three letter names, or the third note of a scale. A major 3rd is four semitones and a minor 3rd is three. In a chord it is the note that makes it major or minor.",{f:"(?:major |minor |flat |sharp |natural )?3rds?",b:"3rd|major 3rd|minor 3rd"}],
+["Blocked chord","A chord with all its notes struck together.",{f:"blocked (?:seventh )?chords?"}],
+["Subdivision","How many even parts each beat is cut into.",{f:"subdivisions?"}],
+["Metre","How beats are grouped into bars. In simple time each beat divides in two, in compound time in three.",{f:"metres?",at:["Rhythm", "What your ear picks up is whether each beat splits"]}],
+["Swing","Playing pairs of eighth notes long and short instead of evenly, close to the first and third notes of a triplet.",{f:"swing|swung(?: eighths)?",b:"swing",nb:"(?:used to|in its|that) $"}],
+["Polyrhythm","Two different even divisions of the same stretch of time, played together. Three against two is the simplest.",{f:"polyrhythms?"}],
+["Drone","A note held underneath while something else plays, so that home stays in your ear.",{f:"drones?"}],
+["EQ","Short for equaliser: turning part of the frequency range up or down. Flat means nothing has been turned either way.",{f:"EQs?|equalisers?"}],
+["Q","How wide a band an EQ affects. A high Q is narrow, a low Q is wide.",{f:"Q"}],
+["Hertz","Vibrations per second, written Hz. A thousand of them is a kilohertz, kHz. Doubling the number is an octave.",{f:"hertz|kilohertz|k?Hz",b:"hertz"}],
+["Reverb","The reflections of a sound off the surfaces around it, too close together to be counted, fading as those surfaces absorb them.",{f:"reverbs?"}],
+["Dry and wet","The dry signal is the sound that reaches you directly. The wet signal is its reflections.",{f:"dry|wet(?: level)?",b:"dry|wet"}],
+["Decay time","How long the tail of a reverb takes to fall to nothing. It follows the size and the hardness of the space.",{f:"decay times?"}],
+["Pan","The control that places a sound between the two speakers by setting how much of it each one gets.",{f:"(?:hard-|half-)?panned|pans?"}],
+["Stereo field","The span between fully left and fully right.",{f:"stereo field"}],
+["Sequence","A short phrase repeated from a higher or lower note, keeping its shape.",{f:"sequences?",b:"sequence",na:"^ of",rb:"\\b[Aa] $"}],
+["Pedal (bass note)","One bass note held or repeated while the chords above it change.",{f:"pedals?",b:"pedal"}],
+["Overtones","The fainter, higher notes that sound along with any note and give it its colour.",{f:"overtones?|harmonics",na:"^ scale"}],
+["Waveform","The shape of a sound as it swings back and forth. The shape decides which overtones are in it.",{f:"waveforms?|wave shapes?|basic shapes",at:["An ear for sound", "start from one of four basic shapes"]}],
+["Mono","One channel, the same in every speaker. Adding left and right together makes mono.",{f:"mono",at:["An ear for width", "through a single speaker every answer"]}],
+["Decibel (dB)","The unit of level. In everyday listening about 3 dB is the smallest change most people notice, and 10 dB sounds roughly twice as loud.",{f:"decibels?|dB",b:"decibels"}],
+["Slapback","A single repeat about a tenth of a second behind the sound.",{f:"slapback"}],
+["Chord tone","A note that belongs to the chord being played: its root, 3rd, 5th or 7th.",{f:"chord tones?|chord members?"}],
+["Step and leap","A step goes to the next note of the scale, up or down. A leap is anything wider.",{f:"leaps?|stepwise|by step|steps and leaps|step at a time",b:"step|leap"}],
+["Contour","The outline of a tune: where it rises, where it falls and where its highest note is, before any note is named.",{f:"contours?"}],
+["Phrase","A stretch of tune that makes sense by itself, about as much as you would sing in one breath.",{f:"phrases?"}],
+["Dominant 7","A major triad with a minor 7th, written with a plain 7, as in G7. Its 3rd and 7th are a tritone apart, and that is what gives it its pull.",{f:"dominant 7(?:ths?|s)?(?: chords?)?"}],
+["Half-diminished","A diminished triad with a minor 7th, written m7\u266d5 or \u00f8. In a major key it is the seventh chord on degree 7.",{f:"half-diminished(?: chords?| scale)?|m7\u266d5|m7 flat 5"}],
+["Minor-major 7","A minor triad with a major 7th. It is the home chord of harmonic minor.",{f:"minor-major 7(?:ths?|s)?"}],
+["Double flat","Lowers a letter by two semitones. It appears in the diminished 7, where the 7th has come down twice.",{f:"double flats?"}],
+["Extension","A chord tone past the 7th: the 9th, the 11th or the 13th. Take seven away from the figure and you have the note of the scale it is.",{f:"(?:chord )?extensions?|(?:major |minor |perfect |augmented |flat |sharp |natural )?(?:9|11|13)ths?|ninths|elevenths|thirteenths",na:"^ of it"}],
+["Altered","Said of a dominant chord with one or more of its upper notes shifted by a semitone, such as a \u266d9 or a \u266f11. It pulls harder than the plain one.",{f:"altered(?: dominants?| chords?| scale)?"}],
+["Drop 2 and drop 3","Voicings made from a close chord by moving the second or the third note from the top down an octave.",{f:"drop [23]",b:"drop 2|drop 3"}],
+["Shell","A voicing with only the root, the 3rd and the 7th.",{f:"shells?(?: voicings?)?"}],
+["Phrygian dominant","Phrygian with a major 3rd. It is the fifth mode of harmonic minor.",{f:"Phrygian dominant"}],
+["Blues scale","Minor pentatonic with a lowered 5 added.",{f:"blues scales?"}],
+["Symmetric scale","A scale that repeats one small pattern all the way up, such as the whole tone scale. No note in it stands out as home.",{f:"symmetric scales?"}],
+["Twelve-bar blues","A form of three rows of four bars, built on I, IV and V, with several well-known variations.",{f:"twelve-bar (?:blues|form|variants)|(?:jazz|minor) blues"}],
+["Borrowed chord","A chord of the parallel minor used in the major key. The practice is called modal interchange.",{f:"borrowed(?: chords?)?"}],
+["Neapolitan","A major chord on the lowered 2nd degree, a semitone above home. It usually leads to V.",{f:"Neapolitan(?: sixth)?"}],
+["Chromatic mediant","A key or a chord a 3rd away that shares only one note with the home chord, as C major and E major do.",{f:"chromatic mediants?"}],
+["Reharmonisation","Keeping a tune and changing the chords under it.",{f:"reharmonisation"}],
+["Beat","The steady pulse you would tap your foot to.",{f:"beats?|steady pulse|the pulse itself|against the pulse|fit the pulse|tap the pulse|the pulse held",b:"beat"}],
+["Section","A part of a song with a job of its own, such as a verse, a chorus or a bridge.",{f:"sections?"}],
+["Harmonic rhythm","How often the chords change, whatever the speed of the beat.",{f:"harmonic rhythm"}],
+["Tempo","The speed of the beat, in beats per minute, bpm for short. At 60 there is one beat a second.",{f:"tempos?|up-tempo|beats per minute|bpm"}],
+["Triplet","Three equal parts in the time of two.",{f:"(?:eighth-note )?triplets?"}],
+["Offbeat","A place between two beats, most often the one halfway, counted \u201cand\u201d.",{f:"offbeats?"}],
+["Syncopation","Putting the weight of a rhythm between the beats.",{f:"syncopat(?:ion|ed)"}],
+["Time signature","Two numbers, one above the other. The upper one says how many, the lower one says of what: 4 for quarter notes, 8 for eighths.",{f:"time signatures?"}],
+["Simple and compound time","In simple time each beat splits in two, as in 2/4, 3/4 and 4/4. In compound time each beat splits in three, as in 6/8, 9/8 and 12/8.",{f:"simple time|compound (?:triple )?time",b:"simple time|compound time"}],
+["Frequency","How many times a sound vibrates in a second. The higher the number, the higher the pitch.",{f:"frequenc(?:y|ies)"}],
+["Tone colour","What makes one note sound different on two instruments: the mixture of overtones in it. Also called timbre.",{f:"tone colours?|timbre|change of tone"}],
+["Boost and cut","Turning part of the range up, and turning it down.",{f:"boost(?:s|ed)?|cuts?",b:"boost|cut",nb:"(?:each way of|breath, and|triplet|snare) $|^$",na:"^ (?:into|it|through|up|the beat)"}],
+["Bell, shelf and pass filter","The shapes an EQ can take. A bell changes one region, a shelf everything above a point or below it. A high-pass removes the lows, and a low-pass the highs.",{f:"bells?(?: boosts?| cuts?)?|shel(?:f|ves)|(?:high|low)-pass(?: filters?)?|pass filters?",b:"bell|shelf|high-pass|low-pass"}],
+["Key","The home note a piece is built around, together with the scale that belongs to it. In C major, home is C and the notes are those of the C major scale.",{f:"(?:major|minor|sharp|flat|new|old|home) keys?|(?:sharp|flat)-side keys|keys?",at:["Groundwork", "Start from C and run the formula"],nb:"(?:white|black|marked|adjacent|touch a|one|is|three|to the|connected|first|Before you touch a) $",na:"^(?: on a piano| to the (?:right|left)| in between| down|, counting| of a piano| step)"}],
+["Unison","Two notes at exactly the same pitch. Counted as an interval it is a 1st, with no semitones in it.",{f:"unisons?",at:["Groundwork", "the unison, the 4th, the 5th and the octave"]}],
+["Pitch","How high or low a note sounds.",{f:"pitch(?:es)?",at:["Groundwork", "moving to the right raises the pitch"]}],
+["Chromatic","Moving by semitones, or using notes from outside the key. The chromatic scale is all twelve notes in a row.",{f:"chromatic(?:ally|s)?(?: scales?| notes?)?"}],
+["Major and minor","The two basic colours of chords, scales and keys. Major has a wide 3rd, four semitones, and sounds bright. Minor has a narrow one, three semitones, and sounds dark.",{f:"major or minor|major against minor|minor or major",at:["Major and minor", "measured against one split: major or minor"]}],
+["Major triad","Root, major 3rd and perfect 5th, as in C E G.",{f:"major (?:triads?|chords?)",at:["Major and minor", "Both major and minor triads are two 3rds stacked"]}],
+["Minor triad","Root, minor 3rd and perfect 5th, as in C E\u266d G. It is a major triad with the 3rd a semitone lower.",{f:"minor (?:triads?|chords?)",at:["Major and minor", "Both major and minor triads are two 3rds stacked"]}],
+["Diminished triad","Two minor 3rds stacked, as in C E\u266d G\u266d. Its 5th is a semitone small, so the chord will not sit still.",{f:"diminished(?: triads?| chords?)?",b:"diminished",at:["Tension, and the bass note", "You know two triads already"],na:"^ alternates"}],
+["Augmented triad","Two major 3rds stacked, as in C E G\u266f. Its 5th is a semitone wide, and any of its three notes could be the root.",{f:"augmented(?: triads?| chords?)?",at:["Tension, and the bass note", "You know two triads already"]}],
+["Primary triads","The chords on degrees 1, 4 and 5 of a key. In a major key they are the three major ones.",{f:"primary triads?"}],
+["Major 7","A major triad with a major 7th, written maj7, as in C E G B. Soft and settled.",{f:"[Mm]aj7",at:["Sevenths", "maj7: a major triad with a major 7th"]}],
+["Minor 7","A minor triad with a minor 7th, written m7, as in C E\u266d G B\u266d. Mild, and neither happy nor sad.",{f:"m7|minor 7(?!th)",at:["Sevenths", "m7: the 3rd comes down too"]}],
+["Diminished 7","Four notes, each three semitones from the next, written dim7. It is a half-diminished chord with the 7th lowered once more.",{f:"dim7|diminished 7(?:ths?)?(?: chords?)?",at:["Sevenths", "dim7: the 7th comes down once more"]}],
+["Power chord","A root and its perfect 5th, often with the octave on top. It has no 3rd, so it is neither major nor minor.",{f:"power chords?"}],
+["Chord symbol","A chord in short form: the letter of its root, then its kind, as in Cm7.",{f:"chord symbols?|symbols?",at:["Naming the notes", "A chord symbol gives a root and a kind"]}],
+["2nd","An interval spanning two letter names, the next note along in a scale. A major 2nd is two semitones and a minor 2nd is one.",{f:"(?:major |minor |flat |sharp |natural )?2nds?",at:["The stable intervals", "A 2nd is a step, the next note along"]}],
+["4th","An interval spanning four letter names, or the fourth note of a scale. A perfect 4th is five semitones. Turn it upside down and it becomes a perfect 5th.",{f:"(?:perfect |flat |sharp |natural )?4ths?",b:"perfect 4th"}],
+["5th","An interval spanning five letter names, or the fifth note of a scale. A perfect 5th is seven semitones. In a chord it is the note that holds everything steady. A semitone smaller makes it diminished, a semitone larger augmented.",{f:"(?:perfect |flat |sharp |natural )?5ths?|fifths",b:"perfect 5th",s:"An interval spanning five letter names, or the fifth note of a scale. A perfect 5th is seven semitones. In a chord it is the note that holds everything steady."}],
+["6th","An interval spanning six letter names, or the sixth note of a scale. A major 6th is nine semitones and a minor 6th is eight.",{f:"(?:major |minor |flat |sharp |natural )?6ths?",at:["Naming the notes", "For a 6th, turn the interval over"]}],
+["7th","An interval spanning seven letter names, or the seventh note of a scale. A major 7th is eleven semitones and a minor 7th is ten. In a chord it decides how much the chord wants to move.",{f:"(?:major |minor |flat |sharp |natural )?7ths?",at:["Naming the notes", "A 7th is a long way up and a short way down"]}],
+["Dorian","The mode like natural minor with a raised 6. On the white keys it runs from D to D.",{f:"Dorian",at:["Modes", "\"Dorian\""]}],
+["Phrygian","The mode like natural minor with a lowered 2. On the white keys it runs from E to E.",{f:"Phrygian",at:["Modes", "\"Phrygian\""]}],
+["Lydian","The mode like major with a raised 4. On the white keys it runs from F to F.",{f:"Lydian",at:["Modes", "\"Lydian\""]}],
+["Mixolydian","The mode like major with a lowered 7. On the white keys it runs from G to G.",{f:"Mixolydian",at:["Modes", "\"Mixolydian\""]}],
+["Locrian","The darkest mode: natural minor with a lowered 2 and a lowered 5. On the white keys it runs from B to B.",{f:"Locrian",at:["Modes", "\"Locrian\""]}],
+["Lydian dominant","The fourth mode of melodic minor: a major scale with a raised 4 and a lowered 7. Also called the overtone scale.",{f:"Lydian dominant|overtone scale"}],
+["Lydian augmented","The third mode of melodic minor: a major scale with a raised 4 and a raised 5.",{f:"Lydian augmented"}],
+["Whole tone scale","Six notes, each a tone from the next. It has no leading note, so nothing in it sounds like home.",{f:"whole tone scale|whole-tone flavour|whole tone(?= is six)",at:["Modes", "The whole tone scale is nothing but tones"]}],
+["Diminished scale","Eight notes that take semitones and tones in turn. It can begin with either.",{f:"diminished scales?|diminished(?= alternates)",at:["Modes", "The diminished scales take semitones and tones in turn"]}],
+["Do re mi","Singing names for the degrees of a scale: do is the tonic, re is 2, and so on up to ti. The notes in between are ra, me, fi, le and te.",{f:"Do - Re - Mi - Fa - So - La - Ti - Do",at:["Groundwork", "These are not note names"]}],
+["Formula","A scale or a chord in short form. A scale is written as steps, like W W H W W H W for major, and a chord as degrees of the major scale, like 1 \u266d3 5 for a minor triad.",{f:"formulas?",at:["Groundwork", "its formula is usually written short"]}],
+["Frequency ratio","How fast one note vibrates compared with another. An octave is 2 to 1, a perfect 5th 3 to 2 and a perfect 4th 4 to 3.",{f:"(?:frequency )?ratios?",at:["The stable intervals", "When two speeds fit together simply"],nb:"Name the $",na:"^ you stop"}],
+["Supertonic","Degree 2 of a scale, or the chord built on it.",{f:"supertonic"}],
+["Mediant","Degree 3 of a scale, or the chord built on it.",{f:"mediant"}],
+["Tonal","Built around a home note, as most songs are.",{f:"tonal(?: music)?"}],
+["Harmony","Notes sounding together, and the way one chord follows another.",{f:"harmony|harmonies"}],
+["Bass","The lowest note sounding, and the line those lowest notes make.",{f:"bass (?:notes?|lines?)|bass(?:es)?",at:["Tension, and the bass note", "their lowest notes make a second melody"],nb:"(?:Hz\\.|some|deepest|and|or) $",na:"^(?: guitar| drum)"}],
+["Voice","One line of notes among several sounding together, whether it is sung or played.",{f:"voices?",nb:"(?:[Yy]our|by|sh in a) $"}],
+["Resolve","To move from tension to rest, as the leading note does when it rises to the tonic.",{f:"resol(?:ves?|ved|ving|ution)|unresolved|pre-resolution",at:["Tension, and the bass note", "A major scale holds one tritone"],nb:"quality will not $"}],
+["Passing note","A note between two others that is played on the way and not rested on.",{f:"passing notes?",at:["Melody", "the ones between them are on their way somewhere"]}],
+["ii V I","The chords on degrees 2, 5 and 1, the commonest progression in jazz. Set up, pull, home.",{f:"ii V I|ii-V-I|ii-Vs?|two-five|ii, V and I",at:["Movement", "Set up, pull, home: three chords"]}],
+["Cadential six-four","The I chord with its 5th in the bass, placed just before V at the end of a phrase.",{f:"cadential six-four"}],
+["Turnaround","The chords at the end of a section that lead back to its beginning.",{f:"turnarounds?"}],
+["Vamp","One or two chords repeated for as long as they are needed.",{f:"(?:modal )?vamps?"}],
+["Tetrachord","Four neighbouring notes of a scale. In flamenco the bass often falls through one, from the tonic to the dominant.",{f:"tetrachords?"}],
+["Substitution","One chord in place of another that does the same job.",{f:"substitutions?|substitutes?"}],
+["Guide tones","The 3rd and the 7th of a chord. They say what kind of chord it is, and they move least on the way to the next one.",{f:"guide tones?"}],
+["Quartal","Built from 4ths instead of 3rds.",{f:"quartal"}],
+["Register","How high or low in its range something is played or sung.",{f:"registers?"}],
+["Riff","A short phrase repeated again and again, often on a guitar.",{f:"riffs?"}],
+["Transcription","Working out what is played on a recording and writing it down.",{f:"transcriptions?"}],
+["Dictation","Hearing a melody or a rhythm and writing it down.",{f:"dictation"}],
+["Quarter, eighth and sixteenth notes","Note lengths. In 4/4 a quarter note lasts one beat, two eighths share a beat, and so do four sixteenths. Also called crotchets, quavers and semiquavers.",{f:"(?:quarter|eighth|sixteenth|thirty-second) notes?|eighths|sixteenths?|thirty-seconds",s:"Note lengths. In 4/4 a quarter note lasts one beat, two eighths share a beat, and so do four sixteenths.",at:["Rhythm", "That is **subdivision**"],na:"^ into"}],
+["Quintuplet, sextuplet and septuplet","Five, six or seven equal notes in the time of one beat.",{f:"quintuplets?|sextuplets?|septuplets?",at:["Rhythm", "Beats can be cut into five, six or seven"]}],
+["Gallop","One long and two short notes to the beat, an eighth and two sixteenths, counted 1 & a.",{f:"gallop(?:ing)?",at:["Rhythm", "a beat has four places"]}],
+["Shuffle","A rhythm in swung eighths from beginning to end, long and short, long and short.",{f:"shuffles?",at:["Rhythm", "Played with **swing**"]}],
+["Straight","With each beat split into equal halves, the opposite of swung.",{f:"straight(?: eighths| sixteenths)|straight(?=, the two| means)",at:["Rhythm", "Played straight, the two halves are equal"]}],
+["Half time","When the music feels half as fast although its tempo has not changed.",{f:"half time"}],
+["Accent","Extra weight on one note or one beat.",{f:"accents?|accented"}],
+["Hemiola","Three even accents where the metre has two, as when two bars of 3/4 are played like three bars of 2/4.",{f:"hemiolas?"}],
+["Metric modulation","Changing the tempo by taking a part of the old beat as the new beat.",{f:"metric modulation"}],
+["Metronome","A device or an app that clicks at a steady tempo.",{f:"metronomes?"}],
+["Kick, snare and hi-hat","The heart of a drum kit: the big drum played with the foot, the crisp drum in the middle, and the pair of small cymbals that keeps time.",{f:"kick(?: drums?)?|snares?|hi-hats?|the hat",nb:"verb $"}],
+["Verse, chorus and bridge","The main sections of a song. The verse has new words each time, the chorus comes back the same, and the bridge arrives once, late in the song.",{f:"verses?|chorus(?:es)?|bridge|intro",at:["Form and time", "The intro gets things going"],na:"^ is thickest"}],
+["Synthesiser","An instrument that makes its sound electronically, usually starting from a simple wave.",{f:"synthesisers?",at:["An ear for sound", "The plainest sounds come out of a synthesiser"]}],
+["Sine, triangle, square and sawtooth","Four basic wave shapes. The sine has no overtones, the triangle a few faint ones, the square every second one and the sawtooth all of them.",{f:"sines?|triangles?|squares?|sawtooths?",at:["An ear for sound", "The sine is the bare note"],nb:"perfectly $"}],
+["Fundamental","The lowest pitch in a note, the one you would name. The overtones lie above it.",{f:"fundamentals?",na:"^ element"}],
+["Spectrum","All the frequencies in a sound, and how strong each of them is.",{f:"spectrum"}],
+["Band","One stretch of the frequency range, such as the octave around 1 kHz.",{f:"bands?",at:["An ear for sound", "nine bands an octave apart"],nb:"nearest $"}],
+["Lows, mids and highs","Rough names for parts of the frequency range. The lows, or bass, reach up to about 250 Hz, the mids to about 4 kHz, and the highs, or treble, are everything above.",{f:"lows|highs|(?:low |upper )?mids|treble|sub-bass|the sub",at:["An ear for sound", "\"Gives a sound\""]}],
+["Filter","Anything that changes how strong the different parts of the frequency range are. An EQ is made of filters.",{f:"filters?",at:["An ear for sound", "high-pass** filter lets the highs through"]}],
+["Sibilance","The hiss of s and sh in a voice.",{f:"sibilance"}],
+["Attack","The very start of a sound, where a note is struck or picked.",{f:"attack"}],
+["Level","How strong a sound is, measured in decibels.",{f:"levels?",at:["An ear for sound", "bring two versions to the same level"]}],
+["Mix","All the parts of a recording, balanced against one another.",{f:"mix(?:es|ing)?",nb:"(?:never|side|step|and|that) $"}],
+["Gain","How much a signal is turned up. On a guitar amplifier, a lot of it gives distortion.",{f:"gain"}],
+["Gain staging","Setting the level at each stage a sound passes through, so that it is never too quiet and never distorts by accident.",{f:"gain staging"}],
+["Overdrive and fuzz","Two kinds of distortion, which is what a signal turns into when it is pushed past what the equipment can carry. Overdrive keeps the start of each note, fuzz flattens it into a buzz.",{f:"overdrive|fuzz|distortion"}],
+["Compression","Turning the loudest moments down automatically, so that the whole can be turned up.",{f:"compression"}],
+["Tail","What is left of a reverb after the sound itself has stopped.",{f:"tails?",at:["An ear for space", "is how long the tail takes to fall to nothing"]}],
+["Pre-delay","The gap between a sound and the start of its reverb.",{f:"pre-delay"}],
+["Delay","A copy of a sound played a moment later.",{f:"delays?",nb:"tested by $"}],
+["Echo","A copy of a sound that comes late enough to be heard as a second one.",{f:"echo(?:es)?"}],
+["Chorus, flanger and phaser","Effects that mix a sound with a slightly shifted copy of itself and keep the shift moving.",{f:"chorus(?= is thickest)|flanger|phaser"}],
+["Stereo","Sound on two channels, left and right.",{f:"stereo|two channels",at:["An ear for width", "position needs two channels to exist"]}],
+["Phase","How far a wave has got in its swing at a given moment. Two copies that swing opposite ways cancel each other.",{f:"phase(?: problems?)?"}],
+["Noise","A sound without a pitch, made of all frequencies at once, like rushing water.",{f:"noise"}]
 ];
 
 const PCLET={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -3294,8 +3409,6 @@ function notePc(n){if(!n)return -1;
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 /* A spaced hyphen in the lesson text is set as a proper dash. */
 function tx(s){return esc(s).replace(/ - /g," \u2013 ");}
-/* **term** marks a technical word at its first appearance in the course. */
-function tm(x){return tx(x).replace(/\*\*([^*]+)\*\*/g,'<b class="tm">$1</b>');}
 
 const ICON=(function(){const s=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';};return{
  back:s('<path d="M15 5l-7 7 7 7"/>'),
@@ -3306,7 +3419,7 @@ const ICON=(function(){const s=function(d){return '<svg viewBox="0 0 24 24" aria
  tick:s('<path d="M5 12.5l4.6 4.6L19 7.4"/>'),
  book:s('<path d="M12 6.500C10 5 7 4.600 4 5v13c3-.4 6 0 8 1.500 2-1.500 5-1.900 8-1.500V5c-3-.4-6 0-8 1.500zM12 6.500v13"/>'),
  turn:s('<path d="M19 12a7 7 0 1 1-2.1-5M17.500 3v4.200h-4.200"/>'),
- down:s('<path d="M6 9.500l6 6 6-6"/>')};})();
+ down:s('<path d="M6 9.500l6 6 6-6"/>'),next:s('<path d="M9.500 6l6 6-6 6"/>')};})();
 
 /* ------------------------------ the keyboard ---------------------------- */
 const WHITE_PC=[0,2,4,5,7,9,11],isWhite=pc=>WHITE_PC.indexOf(pc)>-1;
@@ -3593,6 +3706,90 @@ function circleSVG(near){const on=function(n){return near&&near.indexOf(n)>-1?" 
  return '<div class="fig"><svg class="cof" viewBox="4 4 312 312" role="img" aria-label="The circle of fifths">'+g+
   '<text class="cfc" x="'+cx+'" y="'+(cy-4)+'">clockwise</text><text class="cfc" x="'+cx+'" y="'+(cy+15)+'">adds a sharp</text></svg></div>';}
 
+/* ================================ TERMS ================================= */
+/* Technical words in the texts can be tapped. The first tap shows what the word
+   means, the second goes to the paragraph that explains it, or to the glossary
+   where no chapter does. Which words count is in the glossary, field f. */
+const WORDSOF=(function(){const by={},add=function(c,x){(by[c]=by[c]||[]).push(x);};
+ /* a pattern cut at its top-level bars */
+ const cut=function(p){const o=[];let d=0,s="";for(let i=0;i<p.length;i++){const c=p[i];if(c==="(")d++;if(c===")")d--;if(c==="|"&&!d){o.push(s);s="";}else s+=c;}return o.concat(s);};
+ /* the characters it can begin with, so that each word is tried against few of them */
+ const first=function(p){if(p.slice(0,3)==="(?:"){let d=0,i=0;for(;i<p.length;i++){if(p[i]==="(")d++;if(p[i]===")"&&!--d)break;}
+   const a=[].concat.apply([],cut(p.slice(3,i)).map(first));return p[i+1]==="?"?a.concat(first(p.slice(i+2))):a;}
+  const c=/^\[(\w+)\]/.exec(p);return c?c[1].split(""):p[1]==="?"?[p[0]].concat(first(p.slice(2))):[p[0]];};
+ GLOSSARY.forEach(function(e,k){const o=e[2]||{};if(o.f)cut(o.f).forEach(function(p){const x={k:k,r:new RegExp("(?:"+p+")(?![A-Za-z\u266d\u266f])","iy")};
+   first(p).map(function(c){return c.toLowerCase();}).filter(function(c,i,a){return a.indexOf(c)===i;}).forEach(function(c){add(c,x);});});
+  ["nb","na","rb"].forEach(function(n){if(typeof o[n]==="string")o[n]=new RegExp(o[n]);});});
+ return by;})();
+/* The longest term that starts at this place. A word that looks like one but stands
+   where it means something else is passed over whole. */
+function termAt(t,i){let best=null,n=0;const a=t.slice(0,i);(WORDSOF[t[i].toLowerCase()]||[]).forEach(function(x){x.r.lastIndex=i;const m=x.r.exec(t);if(!m)return;
+  if(/^(flat|sharp|natural) /i.test(m[0])&&/(^|[^A-Za-z])[A-G] $/.test(a))return;   /* the flat of B flat belongs to the B */
+  const l=m[0].length,o=GLOSSARY[x.k][2],z=t.slice(i+l);n=Math.max(n,l);
+  if((best&&l<=best.n)||(l===1&&t[i]!==t[i].toUpperCase())||(o.nb&&o.nb.test(a))||(o.na&&o.na.test(z))||(o.rb&&!o.rb.test(a)))return;best={k:x.k,n:l};});
+ return best||(n?{n:n}:null);}
+const BOLD={};GLOSSARY.forEach(function(e,k){const o=e[2]||{};(o.b?o.b.split("|"):[]).forEach(function(w){BOLD[w]=k;});});
+function boldTerm(w){const l=w.toLowerCase();if(BOLD[l]!==undefined)return BOLD[l];const m=termAt(w,0);return m&&m.k!==undefined&&m.n===w.length?m.k:null;}
+function termTag(k,h,tag,cls){return '<'+tag+' class="tm'+cls+'" role="button" tabindex="0" data-act="term" data-k="'+k+'">'+h+'</'+tag+'>';}
+/* A text with its terms marked. seen holds the ones that already are, so that
+   each is marked once in a passage. The bold words are where a term is explained. */
+function tw(raw,seen){let h="",plain="",cut=0;seen=seen||{};const t=String(raw).replace(/\*\*/g,""),B=[];
+ String(raw).split("**").forEach(function(s,i){if(i%2)B.push([cut,cut+s.length]);cut+=s.length;});
+ const flush=function(){h+=tx(plain);plain="";};
+ for(let i=0,b=0;i<t.length;){
+  if(B[b]&&B[b][0]===i){const w=t.slice(i,B[b][1]),k=boldTerm(w);flush();h+=k===null?'<b class="tm">'+tx(w)+'</b>':termTag(k,tx(w),"b","");if(k!==null)seen[k]=1;i=B[b][1];b++;
+   const m=/^ (chords?|scales?|filters?|intervals?|notes?)(?![A-Za-z])/.exec(t.slice(i));if(m){plain+=m[0];i+=m[0].length;}continue;}
+  if((i&&/[A-Za-z0-9\u266d\u266f-]/.test(t[i-1]))||!/[A-Za-z0-9]/.test(t[i])){plain+=t[i++];continue;}
+  const m=termAt(t,i);if(!m||(B[b]&&i+m.n>B[b][0])){plain+=t[i++];continue;}
+  const w=t.slice(i,i+m.n);i+=m.n;
+  if(m.k===undefined||seen[m.k]){plain+=w;continue;}
+  seen[m.k]=1;flush();h+=termTag(m.k,tx(w),"span"," in");}
+ flush();return h;}
+
+/* Where each term is explained: chapter, block and line. Found by its bold word,
+   or by the few words the glossary gives for it. */
+const HOME=(function(){const H=[],lines=function(b){return Array.isArray(b[1])&&b[0]==="ul"?b[1]:b[0]==="p"?[b[1]]:b[0]==="ex"||b[0]==="how"?[b[1]+" "+b[2]]:[];};
+ STAGES.forEach(function(st,s){(st.lesson||[]).forEach(function(b,j){lines(b).forEach(function(x,i){x.split("**").forEach(function(w,n){
+   if(n%2){const k=boldTerm(w);if(k!==null&&!H[k])H[k]={s:s,b:j,i:b[0]==="ul"?i:-1};}});});});});
+ GLOSSARY.forEach(function(e,k){const at=(e[2]||{}).at;if(!at)return;STAGES.forEach(function(st,s){if(st.n!==at[0]||!st.lesson)return;
+   for(let j=0;j<st.lesson.length;j++){const b=st.lesson[j],l=lines(b);let i=l.findIndex(function(x){return x.indexOf(at[1])>-1;});
+    if(i<0&&!l.length&&JSON.stringify(b).indexOf(at[1])>-1)i=0;if(i>-1){H[k]={s:s,b:j,i:b[0]==="ul"?i:-1};return;}}});});
+ return H;})();
+function homeId(h){return "b"+h.b+(h.i>-1?"-"+h.i:"");}
+
+/* ------------------------------ the pop-up ------------------------------ */
+let POP=null,PT=null;
+function popBox(){let p=document.getElementById("pop");if(!p){p=document.createElement("div");p.id="pop";p.setAttribute("role","status");document.body.appendChild(p);}return p;}
+function closePop(){if(!POP)return;POP.el.removeAttribute("aria-expanded");POP=null;const p=popBox();p.className="";p.innerHTML="";}
+/* On the paragraph that explains a term there is nowhere further to go but the
+   glossary. */
+function termGoal(k,el){const h=HOME[k];return h&&!(V.view==="read"&&V.readStage===h.s&&el&&el.closest("#"+homeId(h)))?h:null;}
+function openPop(t){closePop();const k=+t.dataset.k,e=GLOSSARY[k],h=termGoal(k,t),p=popBox();
+ /* a term that runs over two lines: the part that was touched */
+ const R=[].slice.call(t.getClientRects());let n=R.findIndex(function(r){return PT&&PT.x>=r.left-6&&PT.x<=r.right+6&&PT.y>=r.top-8&&PT.y<=r.bottom+8;});
+ POP={el:t,k:k,n:Math.max(0,n),at:Date.now()};t.setAttribute("aria-expanded","true");
+ p.innerHTML='<button class="popc" data-act="termgo"><b>'+tx(e[0])+'</b><span>'+tx((e[2]&&e[2].s)||e[1])+'</span><em>'+(h?"Tap again to read more in "+(V.view==="read"&&V.readStage===h.s?"this chapter":tx(STAGES[h.s].n)):V.view==="glossary"?"Tap again to go to its entry":"Tap again to open the glossary")+ICON.next+'</em></button><i></i>';
+ placePop();p.className="on";}
+/* Above the word where there is room, so the finger does not cover it. */
+function placePop(){if(!POP)return;const p=popBox(),r=POP.el.getClientRects()[POP.n]||POP.el.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight,
+  bar=document.querySelector(".stage .bar"),top=bar?bar.getBoundingClientRect().bottom:0,nav=document.querySelector(".nav,.tp"),nr=nav&&nav.getBoundingClientRect(),low=nr&&nr.top>H/2?nr.top:H;
+ if(!r.width||r.bottom<top||r.top>low){closePop();return;}
+ const c=p.firstChild,w=c.offsetWidth,h=c.offsetHeight,x=Math.min(W-w-12,Math.max(12,r.left+r.width/2-w/2)),over=r.top-h-11>=top+4||r.top-top>low-r.bottom;
+ p.style.left=x+"px";p.style.top=Math.max(4,Math.min(H-h-4,over?r.top-h-11:r.bottom+11))+"px";p.dataset.side=over?"over":"under";
+ p.style.setProperty("--ax",Math.min(w-20,Math.max(20,r.left+r.width/2-x))+"px");}
+function termTo(k,el){const h=termGoal(k,el);closePop();
+ if(h){go("read",{readStage:h.s});showSpot(homeId(h));return;}
+ go("glossary");showSpot("g"+k);}
+/* Bring a paragraph into view and light it for a moment. */
+function showSpot(id){const n=document.getElementById(id);if(!n)return;
+ window.scrollTo(0,Math.max(0,n.getBoundingClientRect().top+(window.scrollY||0)-Math.min(150,window.innerHeight*.2)));
+ n.classList.add("spot");setTimeout(function(){n.classList.add("off");},1500);setTimeout(function(){n.classList.remove("spot","off");},2500);}
+/* A touch anywhere else puts it away. Safari sends no click for a tap on plain
+   text, so this cannot wait for one. */
+document.addEventListener("pointerdown",function(e){PT={x:e.clientX,y:e.clientY};if(POP&&!(e.target.closest&&e.target.closest("#pop,.tm")))closePop();},true);
+document.addEventListener("scroll",function(){if(POP)requestAnimationFrame(placePop);},true);
+window.addEventListener("resize",closePop);
+
 /* ============================ CHAPTER PICTURES =========================== */
 /* Each chapter has a small picture in the manner of a clip in an editor: notes
    as blocks, time from left to right, pitch from bottom to top. The bright
@@ -3783,7 +3980,7 @@ function tableFig(o){return '<div class="tb" style="--w:'+o.w+'"><div class="tbh
    Newer fields sit beside them: h is the last eight results as 1s and 0s, t a
    running average of the seconds taken to answer. */
 const KEY="bed-ear-trainer-v2";
-const BUILD="p64";               /* shown in Settings; bump when the file changes */
+const BUILD="p65";               /* shown in Settings; bump when the file changes */
 let S={stats:{},manual:{},started:{},pick:{},own:{},passed:{},runs:{},set:{},
  totalCorrect:0,sessions:0,vizPractice:1};
 let saveFailed=false;
@@ -4022,7 +4219,7 @@ function heroHTML(act,extra,title,sub,si,icon,p){const st=STAGES[si];
  return '<button class="hero" data-act="'+act+'"'+extra+'><span class="item1"><span>'+(si+1)+'\u2002'+tx(st.n)+'</span>'+(st.steps.length?chapterMeter(st):"")+'</span>'+
   clipSVG(st.n,320,wide()?64:66)+'<span class="hr"><span class="knob" style="--p:'+Math.round((p||0)*100)+'">'+icon+'</span><span class="gt"><b>'+tx(title)+'</b><span>'+tx(sub)+'</span></span></span></button>';}
 function chapterBody(si){const st=STAGES[si],cur=nextIn(st.tr);
- let h='<p class="why">'+tx(st.why)+'</p>';
+ let h='<p class="why">'+tw(st.why)+'</p>';
  if(st.lesson)h+='<button class="st read" data-act="read" data-id="'+si+'"><span class="ring bk">'+ICON.book+'</span><span>Read the chapter</span></button>';
  st.steps.forEach(function(s){h+=stepRow(s,cur&&cur.id===s.id);});
  return h;}
@@ -4037,7 +4234,7 @@ function courseHTML(){
   list+='<button class="trk'+(is?" open":"")+'" data-act="stage" data-id="'+si+'" aria-expanded="'+is+'"><span class="cn">'+(si+1)+'</span>'+clipSVG(st.n,68,44,"th")+
    '<span class="ct">'+tx(st.n)+(n?chapterMeter(st):'<small>To read</small>')+'</span>'+ICON.down+'</button>';
   if(is&&!W)list+='<div class="chbody">'+chapterBody(si)+'</div>';});
- list+='</div><p class="about">'+tx(TRACKWHY[tr])+'</p>';
+ list+='</div><p class="about">'+tw(TRACKWHY[tr])+'</p>';
  const o=open>-1?open:mine[0];
  return '<div class="page course">'+topBar("Ear Trainer",{home:1,mark:1})+navBar()+'<div class="studio-top">'+seg(TRACKS.map(function(t){return [t,t];}),tr,"track")+'</div>'+
   nextHTML(tr)+'<div class="cols"><div class="c1">'+list+'</div>'+
@@ -4064,16 +4261,20 @@ function figHome(kind){for(let i=0;i<STAGES.length;i++){const ls=STAGES[i].lesso
  return null;}
 /* A picture and its caption. on is filled with what lights when the whole of it
    is played; without a plan it is played by tapping its parts. */
-function lessonBlocks(ls,ch){let h="",fig=0,hn=0;FIGS=[];LITN=0;
+function lessonBlocks(ls,ch){let h="",fig=0,hn=0,seen={};FIGS=[];LITN=0;
  const cap=function(name,plan,on){fig++;return '<p class="figcap">'+(plan?bead(plays(plan,on),name):"")+
    '<span>Figure '+ch+'.'+fig+(name?', '+tx(name):"")+'</span></p>';};
- const one=function(f,name,on){return '<div class="fig">'+f.h+'</div>'+cap(name,f.plan,on);},all=function(html,name){return '<div class="fig">'+html+'</div>'+cap(name);};
- ls.forEach(function(b){const k=b[0];
-  if(k==="h")h+='<h2 id="h'+(hn++)+'">'+tm(b[1])+'</h2>';
-  else if(k==="p")h+='<p>'+tm(b[1])+'</p>';
-  else if(k==="ul")h+='<ul>'+b[1].map(function(x){return '<li>'+tm(x)+'</li>';}).join("")+'</ul>';
-  else if(k==="ex"||k==="how")h+='<div class="ex"><b>'+tm(b[1])+'</b><p>'+tm(b[2])+'</p></div>';
-  else if(k==="q")h+='<details class="qa"><summary>'+tm(b[1])+'<span></span></summary><p>'+tm(b[2])+'</p></details>';
+ const one=function(f,name,on){return '<div class="fig">'+f.h+'</div>'+cap(name,f.plan,on);},all=function(html,name){return '<div class="fig"'+id+'>'+html+'</div>'+cap(name);};
+ /* Each block has a number, so that a term can lead to the paragraph that
+    explains it. A term is marked once under every heading, and never in a
+    question, where its meaning may be the answer. */
+ let id="";
+ ls.forEach(function(b,j){const k=b[0];id=' id="b'+j+'"';
+  if(k==="h"){seen={};h+='<h2 id="h'+(hn++)+'">'+tx(b[1])+'</h2>';}
+  else if(k==="p")h+='<p'+id+'>'+tw(b[1],seen)+'</p>';
+  else if(k==="ul")h+='<ul>'+b[1].map(function(x,i){return '<li id="b'+j+'-'+i+'">'+tw(x,seen)+'</li>';}).join("")+'</ul>';
+  else if(k==="ex"||k==="how")h+='<div class="ex"'+id+'><b>'+tx(b[1])+'</b><p>'+tw(b[2],seen)+'</p></div>';
+  else if(k==="q")h+='<details class="qa"><summary>'+tx(b[1])+'<span></span></summary><p>'+tw(b[2],Object.assign({},seen))+'</p></details>';
   else if(k==="kbd"){if(!b[1])h+=kbdFig(b[1],b[2],b[3])+cap(b[3]);
    else{const F=figMarks(b[1]),n=F.order.length,on=[];let g=kbdFig(b[1],b[2],b[3]);
     F.order.forEach(function(m,i){on.push([++LITN,i*.42,i===n-1?1.4:.4]);g=g.replace(' data-m="'+m+'"',' data-l="'+LITN+'" data-m="'+m+'"');});
@@ -4099,7 +4300,7 @@ function lessonBlocks(ls,ch){let h="",fig=0,hn=0;FIGS=[];LITN=0;
 function readHTML(){const si=V.readStage,st=STAGES[si];
  const heads=st.lesson.filter(function(b){return b[0]==="h";}).map(function(b,i){return '<button data-act="jump" data-id="h'+i+'">'+tx(b[1])+'</button>';});
  let h='<div class="page reading">'+topBar("Chapter "+(si+1))+'<div class="cols"><aside class="toc2">'+heads.join("")+'</aside><article class="lsn"><h1>'+tx(st.n)+'</h1>'+
-  '<p class="lead">'+tx(st.why)+'</p>'+lessonBlocks(st.lesson,si+1);
+  '<p class="lead">'+tw(st.why)+'</p>'+lessonBlocks(st.lesson,si+1);
  if(st.steps.length)h+='<h2>The exercises for this chapter</h2><div class="steps">'+st.steps.map(function(s){return stepRow(s);}).join("")+'</div>';
  return h+btn("plain","glossary","Look up a word in the glossary")+'</article></div></div>';}
 
@@ -4215,7 +4416,7 @@ function optGrid(d,act,on,o){o=o||{};
   return '<button data-act="'+act+'" data-k="'+esc(x.k)+'"'+(on!==undefined?' aria-pressed="'+(on===x.k)+'"':"")+(out?' class="out"':"")+'>'+keyLabel(x,d)+'</button>';}).join("")+'</div>';}
 
 function capHTML(now,hint){return '<div class="cap" id="cap">'+(now?'<b>'+esc(now.t)+'</b><span>'+esc(now.s||"")+'</span>':'<span>'+tx(hint||"")+'</span>')+'</div>';}
-function listenHTML(s){const d=s.deck,L=V.L,sc=scaleOf(d,L),now=listenNow(s),kind=picKind(d);
+function listenHTML(s){const d=s.deck,L=V.L,sc=scaleOf(d,L),now=listenNow(s),kind=picKind(d),seen={};
  const isKey=d.kind==="keyq"||d.kind==="minq",naming=d.kind==="spell"||d.kind==="spellch";
  let h='<div class="body listen"><div class="look"><div class="pic" id="pic">'+picHTML(d,now?now.q:null,!!now,{names:1,tap:1})+'</div>'+halvesHTML(d)+
   capHTML(L.what||d.kind==="scale"?now:null,naming?"Choose a note, then tap a line to hear it.":isKey?"Tap a degree or a chord to hear it.":"Tap a sound to hear it.")+'</div><div class="side"><div class="sa">';
@@ -4225,8 +4426,8 @@ function listenHTML(s){const d=s.deck,L=V.L,sc=scaleOf(d,L),now=listenNow(s),kin
  if(isKey){h+='<div class="deg2">';
   for(let i=0;i<7;i++){h+='<button data-act="ldeg" data-id="'+i+'" aria-pressed="'+(L.what==="deg"&&L.i===i)+'"><i>'+sc.labs[i]+'</i><b>'+sc.names[i]+'</b></button>';
    if(d.kind==="keyq")h+='<button data-act="ltri" data-id="'+i+'" aria-pressed="'+(L.what==="tri"&&L.i===i)+'"><i>'+KROMAN[i]+'</i>'+sc.names[i]+' '+TRIQ[i]+'</button>';}
-  h+='</div><dl class="facts"><dt>Key signature</dt><dd>'+esc(sc.K.sig)+(d.kind==="keyq"&&sigNotes(sc.K)?": "+sigNotes(sc.K):"")+'</dd>'+
-   (d.kind==="keyq"?'<dt>Relative minor</dt><dd>'+sc.K.rel+' minor</dd>':'<dt>Relative major</dt><dd>'+sc.K.rel+' major</dd>')+'</dl>';}
+  h+='</div><dl class="facts"><dt>'+tw("Key signature",seen)+'</dt><dd>'+esc(sc.K.sig)+(d.kind==="keyq"&&sigNotes(sc.K)?": "+sigNotes(sc.K):"")+'</dd>'+
+   (d.kind==="keyq"?'<dt>'+tw("Relative minor",seen)+'</dt><dd>'+sc.K.rel+' minor</dd>':'<dt>'+tw("Relative major",seen)+'</dt><dd>'+sc.K.rel+' major</dd>')+'</dl>';}
  else if(naming){h+=rootPick(L.rt,"lrt")+'<div class="rows">'+(d.kind==="spellch"?CHDEG:d.set||IV).map(function(x,i){const r=rowSound(d,i,L.rt);
    return '<button data-act="lrow" data-id="'+i+'" aria-pressed="'+(L.what==="row"&&L.i===i)+'"><span>'+(d.kind==="spellch"?esc(r.t):esc(x.full))+'</span><em>'+
     (d.kind==="spellch"?x.v.slice(1).join(", ")+" semitones":IVNUM[x.k]+(x.k==="TT"?" or 5":"")+" letters, "+x.s+(x.s===1?" semitone":" semitones"))+'</em><b>'+esc(r.s)+'</b></button>';}).join("")+'</div>';}
@@ -4241,8 +4442,8 @@ function listenHTML(s){const d=s.deck,L=V.L,sc=scaleOf(d,L),now=listenNow(s),kin
   if(d.kind==="scale"&&!d.drone)h+=led("ldrone","Hold the root underneath",L.drone);
   if(d.kind==="degree")h+=led("lcad","Set the key first, as the test does",L.cad);}
  h+='</div><div class="sb">';
- if(now&&now.d)h+='<p class="about">'+tx(now.d)+'</p>';
- if(s.w)h+='<p class="about step"><b>'+tx(s.l)+'</b> '+tx(s.w)+'</p>';
+ if(now&&now.d)h+='<p class="about">'+tw(now.d,seen)+'</p>';
+ if(s.w)h+='<p class="about step"><b>'+tw(s.l,seen)+'</b> '+tw(s.w,seen)+'</p>';
  if(!naming&&["keys","chords","roll","echo"].indexOf(kind)>-1)h+='<p class="about">Sing or hum along if you can. Producing a note settles it faster than hearing it does.</p>';
  h+='<div class="endrow">'+btn("plain","tab","Next: study it",' data-k="study"')+(s.step&&STAGES[s.step.stage].lesson?btn("plain dim","read","Read the chapter",' data-id="'+s.step.stage+'"'):"")+btn("plain dim","glossary","Glossary")+'</div></div></div></div>';
  const left=sc?led("ldir","Up",L.dir==="up"&&L.what==="scale",' data-k="up"')+led("ldir","Down",L.dir==="down"&&L.what==="scale",' data-k="down"')
@@ -4375,19 +4576,19 @@ function refHTML(){const W=wide();if(V.cat===null&&W)V.cat=0;
  return h+'</div></div>';}
 function refItem(){const c=LEARN[V.refCat];return{c:c,o:optByKey(c.items,V.refKey)};}
 function factRow(l,v){return '<dt>'+l+'</dt><dd>'+v+'</dd>';}
-function itemHTML(){const x=refItem(),cat=x.c,item=x.o,how=V.refHow||REFHOW[cat.t][0][0],plan=refPlan(cat,item,V.refRoot,how),R=plan.R,d=DESC[cat.p+":"+item.k]||"";
+function itemHTML(){const seen={},x=refItem(),cat=x.c,item=x.o,how=V.refHow||REFHOW[cat.t][0][0],plan=refPlan(cat,item,V.refRoot,how),R=plan.R,d=DESC[cat.p+":"+item.k]||"";
  const title=cat.t==="scale"||cat.t==="chord"?R.n+(cat.t==="chord"&&!/^[A-Z]/.test(item.n)?"":" ")+(cat.t==="chord"&&/^[A-Z]/.test(item.n)?item.n.toLowerCase():item.n):optName(item);
  let h='<div class="stage t-ref"><div class="bar">'+topBar(title)+'</div><div class="body listen"><div class="look"><div class="pic" id="pic">'+
   keysHTML(cat.t==="prog"?31:48,cat.t==="prog"?83:plan.tones.reduce(function(a,t){return Math.max(a,t.m);},72),litFrom(plan,false,cat.t==="prog"),{live:1,names:1})+
   (cat.t==="prog"?chipsHTML({lab:plan.lab,at:plan.at},true):"")+'</div></div><div class="side"><div class="sa">'+(cat.t==="prog"?"":seg(REFHOW[cat.t],how,"refhow"))+rootPick(V.refRoot,"refroot");
- if(d)h+='<p class="about">'+tx(d)+'</p>';
+ if(d)h+='<p class="about">'+tw(d,seen)+'</p>';
  h+='<dl class="facts">';
  if(cat.t==="interval"){const w=ivNames(item,"interval",V.refRoot),inv=12-item.s;
-  h+=factRow("Notes",w.lo+" up to "+w.hi)+factRow("Semitones",item.s)+factRow("Upside down",item.s===12?"stays an octave":IVNAME[inv]);}
+  h+=factRow("Notes",w.lo+" up to "+w.hi)+factRow(tw("Semitones",seen),item.s)+factRow("Upside down",item.s===12?"stays an octave":IVNAME[inv]);}
  else if(cat.t==="chord"){const g=[];for(let i=1;i<item.v.length;i++)g.push(IVNAME[item.v[i]-item.v[i-1]]);
-  h+=factRow("Notes",plan.tones.slice(0,item.v.length).map(function(t){return t.n;}).join("  "))+factRow("Formula",degrees(item.v,item.ls).join("  "))+factRow("Semitones above the root",item.v.join(", "))+factRow("Stacked as",g.join(", then "));}
+  h+=factRow("Notes",plan.tones.slice(0,item.v.length).map(function(t){return t.n;}).join("  "))+factRow(tw("Formula",seen),degrees(item.v,item.ls).join("  "))+factRow(tw("Semitones above the root",seen),item.v.join(", "))+factRow("Stacked as",g.join(", then "));}
  else if(cat.t==="scale"){const nm=spellSet(R,item.v,item.ls);
-  h+=factRow("Notes",nm.join("  "))+factRow("Formula",degrees(item.v,item.ls).join("  "))+factRow("Steps",item.v.concat([12]).slice(1).map(function(o,i){const g=o-item.v[i];return g===1?"semitone":g===2?"tone":g===3?"tone and a half":g+" semitones";}).join(", "));}
+  h+=factRow("Notes",nm.join("  "))+factRow(tw("Formula",seen),degrees(item.v,item.ls).join("  "))+factRow("Steps",item.v.concat([12]).slice(1).map(function(o,i){const g=o-item.v[i];return g===1?"semitone":g===2?"tone":g===3?"tone and a half":g+" semitones";}).join(", "));}
  else{const nm=item.p.map(function(c){const n=ROOTS[pc12(V.refRoot+c[0])].n,q=QNAME[Q[c[1]].join(",")];return n+(q===undefined?"":q);});
   h+=factRow("In "+ROOTS[V.refRoot].n,nm.join("  "))+factRow("Length",item.p.length+" chords");}
  h+='</dl></div><div class="sb">';
@@ -4402,10 +4603,11 @@ function glossaryHTML(){
  /* Alphabetical, ignoring a bracketed qualifier, so the two inversions sit
     together under I. */
  const key=function(e){return e[0].replace(/\s*\(.*/,"").toLowerCase();};
- const list=GLOSSARY.slice().sort(function(a,b){const x=key(a),y=key(b);return x<y?-1:x>y?1:a[0]<b[0]?-1:1;});
- return '<div class="page narrow">'+topBar("Glossary")+'<p class="lead">Every term the course uses.</p>'+
+ const list=GLOSSARY.map(function(e,k){return k;}).sort(function(i,j){const a=GLOSSARY[i],b=GLOSSARY[j],x=key(a),y=key(b);return x<y?-1:x>y?1:a[0]<b[0]?-1:1;});
+ return '<div class="page narrow">'+topBar("Glossary")+'<p class="lead">Every term the app uses, with the chapter that explains it where there is one.</p>'+
   '<input id="gfilter" class="field" placeholder="Search a term" autocomplete="off" aria-label="Search a term"><dl class="gloss">'+
-  list.map(function(e){return '<div data-w="'+esc((e[0]+" "+e[1]).toLowerCase())+'"><dt>'+tx(e[0])+'</dt><dd>'+tx(e[1])+'</dd></div>';}).join("")+
+  list.map(function(k){const e=GLOSSARY[k],s={};s[k]=1;
+   return '<div id="g'+k+'" data-w="'+esc((e[0]+" "+e[1]).toLowerCase())+'"><dt>'+tx(e[0])+'</dt><dd>'+tw(e[1],s)+'</dd>'+(HOME[k]?'<dd class="gl"><button data-act="termat" data-k="'+k+'">'+tx(STAGES[HOME[k].s].n)+ICON.next+'</button></dd>':"")+'</div>';}).join("")+
   '</dl><p class="soft" id="gnone" hidden>Nothing here matches that.</p></div>';}
 
 /* =============================== PROGRESS =============================== */
@@ -4434,7 +4636,7 @@ function logHTML(){
    mod[1].reduce(function(n,g,gi){return n+g[1].split("|").filter(function(x,ii){return S.manual["m"+mi+"."+gi+"."+ii]>0;}).length;},0)+' of '+mod[1].reduce(function(n,g){return n+g[1].split("|").length;},0)+'</span></button>';
   if(!is)return;h+='<div class="chbody">';
   mod[1].forEach(function(grp,gi){const gn=LOGNOTES[mi+"."+gi];
-   h+='<h3>'+esc(grp[0])+'</h3>'+(gn?'<p class="soft">'+tx(gn)+'</p>':"")+grp[1].split("|").map(function(item,ii){const id="m"+mi+"."+gi+"."+ii,r=S.manual[id]||0;
+   h+='<h3>'+esc(grp[0])+'</h3>'+(gn?'<p class="soft">'+tw(gn)+'</p>':"")+grp[1].split("|").map(function(item,ii){const id="m"+mi+"."+gi+"."+ii,r=S.manual[id]||0;
     return '<button class="sr" data-act="rate" data-id="'+id+'"><span>'+esc(item)+'</span><em class="r'+r+'">'+WORDS[r]+'</em></button>';}).join("");});
   h+='</div>';});
  return h+'</div></div>';}
@@ -4500,8 +4702,9 @@ let DEPTH=0;
 let TRAIL=["course"],wantTab=null;      /* the screens behind this one, oldest first */
 function snap(run){const o={};KEEP.forEach(function(k){o[k]=V[k];});TRAIL.length=DEPTH+1;TRAIL[DEPTH]=V.view;
  return{et:1,d:DEPTH,v:o,y:window.scrollY||0,tr:TRAIL.slice(),r:run?1:0};}
-function markScroll(){try{const s=history.state;if(s&&s.et)history.replaceState(Object.assign({},s,{y:window.scrollY||0}),"");}catch(e){}}
-function leave(){kill();figStop();clearViz();clearTm();setPlaying(false);if(V.run&&V.run.on)keepRun();V.run=null;V.q=null;V.confirmReset=null;}
+function markScroll(){const f=document.getElementById("gfilter");
+ try{const s=history.state;if(s&&s.et)history.replaceState(Object.assign({},s,{y:window.scrollY||0,q:f?f.value:""}),"");}catch(e){}}
+function leave(){closePop();kill();figStop();clearViz();clearTm();setPlaying(false);if(V.run&&V.run.on)keepRun();V.run=null;V.q=null;V.confirmReset=null;}
 function go(view,par,how){
  if(how!=="swap")markScroll();
  leave();if(par&&(par.stepId!==V.stepId||par.deckId!==V.deckId))V.one=false;Object.assign(V,par||{});V.view=view;
@@ -4521,14 +4724,16 @@ window.addEventListener("popstate",function(e){const s=e.state;if(!s||!s.et)retu
  leave();DEPTH=s.d;TRAIL=(s.tr||["course"]).slice();Object.assign(V,s.v);sane();
  const moved=!!wantTab;
  if(wantTab){V.tab=wantTab;wantTab=null;try{history.replaceState(snap(),"");}catch(e2){}}
- if(V.view==="step"&&V.tab==="listen")initListen();render();window.scrollTo(0,s.y||0);
+ if(V.view==="step"&&V.tab==="listen")initListen();render();
+ if(s.q&&document.getElementById("gfilter")){document.getElementById("gfilter").value=s.q;filterTerms(s.q);}
+ window.scrollTo(0,s.y||0);
  if(V.view==="step"&&V.tab==="study"&&moved)startRun({study:1});});
 /* To a screen that is somewhere behind this one, if it is, so the way back does
    not grow longer each time round. */
 function goHome(view){for(let i=DEPTH-1;i>=0;i--)if(TRAIL[i]===view){leave();history.go(i-DEPTH);return;}go(view);}
 function back(){if(DEPTH>0){history.back();return;}
  go(V.view==="item"||V.view==="glossary"?"ref":V.view==="step"&&V.deckId&&!V.stepId?"all":V.view==="log"||V.view==="backup"?"progress":"course",null,"swap");}
-function render(){const y=window.scrollY||0;el().innerHTML=VIEWS[V.view]();document.body.className="v-"+V.view;
+function render(){closePop();const y=window.scrollY||0;el().innerHTML=VIEWS[V.view]();document.body.className="v-"+V.view;
  if(V.run&&V.run.on)paintQ();window.scrollTo(0,y);}
 /* Opening a chapter closes another one above it, which would drag the header
    you tapped off the screen. Hold it where it is. */
@@ -4824,6 +5029,8 @@ const ACT={
  toggle:function(t){const k=t.dataset.k;if(k==="viz")S.vizPractice=S.vizPractice?0:1;else if(k==="compare")S.set.compare=S.set.compare===0?1:0;else S.set[k]=S.set[k]?0:1;save();render();},
  midi:function(){connectMidi(false);},
  bkshare:shareBackup,bkdown:downloadBackup,bkcopy:copyBackup,bkpaste:function(){const t=document.getElementById("bkpaste");restoreFromText(t?t.value:"");},
+ term:function(t){if(!POP||POP.el!==t){openPop(t);return;}if(Date.now()-POP.at>300)termTo(POP.k,t);},   /* not on a double tap */
+ termgo:function(){if(POP)termTo(POP.k,POP.el);},termat:function(t){termTo(+t.dataset.k);},
  fs:function(t){const f=FIGS[+t.dataset.i];if(f)playFig(t,f.plan,f.on);},
  fifth:function(t){const m=+t.dataset.m;figStop();dark();playPlan({tones:Q[t.dataset.q].map(function(o){return{m:m+o,t:0,d:1.9,v:.14};}).concat([{m:m-12,t:0,d:1.9,v:.14}])},1);}
 };
@@ -4844,6 +5051,7 @@ function setSpeed(v){S.set.speed=Math.min(150,Math.max(50,Math.round(v/5)*5));sa
 
 document.addEventListener("click",function(e){
  const k=e.target.closest&&e.target.closest("[data-m]"),t=e.target.closest&&e.target.closest("[data-act]");
+ if(POP&&!(t&&/^term/.test(t.dataset.act)))closePop();
  if(t){const f=ACT[t.dataset.act];if(f&&!t.disabled)f(t);return;}
  /* keys on a page that scrolls sound on a tap */
  if(k&&!k.closest(".live"))pressKey(+k.dataset.m);});
@@ -4853,11 +5061,14 @@ document.addEventListener("mousedown",function(e){if(e.target.closest&&e.target.
 document.addEventListener("submit",function(e){if(e.target.id==="tform"){e.preventDefault();submitTyped();}});
 document.addEventListener("input",function(e){const t=e.target;
  if(t.id==="spd"){setSpeed(+t.value);return;}
- if(t.id==="gfilter"){const q=t.value.trim().toLowerCase();let n=0;
-  document.querySelectorAll(".gloss>div").forEach(function(d){const ok=!q||d.dataset.w.indexOf(q)>-1;d.hidden=!ok;if(ok)n++;});
-  document.getElementById("gnone").hidden=n>0;}});
+ if(t.id==="gfilter")filterTerms(t.value);});
+function filterTerms(v){const q=v.trim().toLowerCase();let n=0;closePop();
+ document.querySelectorAll(".gloss>div").forEach(function(d){const ok=!q||d.dataset.w.indexOf(q)>-1;d.hidden=!ok;if(ok)n++;});
+ document.getElementById("gnone").hidden=n>0;}
 document.addEventListener("change",function(e){if(e.target.id==="imp")importProgress(e.target.files[0]);});
 document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==="Escape"&&POP){closePop();return;}
+ if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("tm")){e.preventDefault();if(!e.repeat){PT=null;ACT.term(e.target);}return;}
  if(e.key==="Enter"&&V.run&&V.run.on&&V.lock&&V.wait){e.preventDefault();skipQ();return;}
  if(e.key===" "&&V.view==="step"&&!(e.target.tagName==="BUTTON"&&e.target.id!=="play")){e.preventDefault();const p=document.getElementById("play");if(p&&!e.repeat)p.click();}
  else if(V.run&&V.run.on&&!isTyped(V.run.deck)&&!isEcho(V.run.deck)&&/^[1-9]$/.test(e.key)){const o=V.run.deck.opts[+e.key-1];if(o)answer(o.k);}});
