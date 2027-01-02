@@ -577,7 +577,7 @@ h2.ok svg{width:32px;height:32px;stroke-width:2.2}
 /* a clip, as in an editor */
 .clip{display:block;background:#0B0C0E}
 .clip .cg{stroke:#1E2025;fill:none}
-.clip .k0{fill:#5C616B}.clip .k1{fill:var(--amber)}.clip .k2{fill:#C9CCD2}
+.clip .k0{fill:#5C616B}.clip .k1{fill:var(--amber)}.clip .k2{fill:#C9CCD2}.clip .k3{fill:none;stroke:#8C919B;stroke-width:1.3}
 .clip .cl{fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .clip .cf{fill:var(--tint)}.clip .cx{stroke:#5C616B;fill:none}
 .clip text{font-family:Cond;font-weight:600;fill:#101114}
@@ -818,6 +818,68 @@ i.h2{background:var(--amber);border-color:var(--amber)}
 @media (max-width:560px){.cpr .chips.wrap{display:grid;grid-template-columns:repeat(4,1fr)}}
 .nearw{padding:10px 0 2px}.nearw .whl{width:min(62vw,31vh,300px)}
 @media (min-width:900px){.nearw .whl{width:min(40vw,44vh,360px)}}
+
+/* ============================= IN YOUR HEAD ============================= */
+/* A solid block sounds and a hollow one does not. Lit, the first turns to brass
+   and the second only gets a white edge, unless the silent part is sounding. */
+:root .scn i{display:flex;align-items:center;justify-content:center;min-height:17px;border-radius:3px;box-sizing:border-box}
+:root .scn i.s,:root .scn i.w{background:#4E525C}
+:root .scn i.c{background:#33363D;min-height:0}
+:root .scn i.h{background:none;border:1.5px solid #7C818B}
+:root .scn i.q{background:#1B1D21;border:2px solid var(--ink)}
+:root .scn s{color:var(--ink)}
+:root .scn i.w{outline:2px solid var(--ink);outline-offset:-2px}
+:root .scn i.live{filter:none}
+:root .scn i.s.live,:root .scn i.w.live,:root .scn i.c.live,:root .scn i.q.live,:root .scn.loud i.h.live{background:var(--amber);border-color:var(--amber);outline:2px solid #FFF;outline-offset:-1px}
+:root .scn i.s.live s,:root .scn i.w.live s,:root .scn i.q.live s,:root .scn.loud i.h.live s{color:var(--dark)}
+:root .scn i.h.live{border:2.5px solid #FFF}
+:root .scn i.big{flex-direction:column;border-radius:6px}
+:root .scn i.big s{font-size:19px;line-height:1.1;text-align:center}
+:root .scn i.big small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.listen .soft.gap{margin:0 0 12px}
+.run .look .roll.scn{height:clamp(160px,31vh,300px)}
+@media (min-width:900px){:root .scn s{font-size:16px}:root .scn i.big s{font-size:24px}:root .scn i.big small{font-size:17px}.look .roll.scn,.run .look .roll.scn{height:clamp(190px,36vh,360px)}}
+@media (max-height:480px){.look .roll.scn,.run .look .roll.scn{height:clamp(110px,38vh,170px)}}
+
+.fig .roll.scn{height:150px}
+.figfull{display:flex;align-items:center;gap:9px;min-height:44px;margin:-16px 0 14px;color:var(--muted);font-size:calc(16.5px*var(--fs))}
+.figfull svg{width:20px;height:20px;color:var(--amber);flex:none}.figfull.on{color:var(--ink)}
+
+.hbtn.two{margin-top:0}
+
+/* ================================ ONE KEY =============================== */
+.kpg{display:flex;flex-direction:column;overflow:hidden!important}
+.kpg .look{border-bottom:1px solid var(--line);padding-bottom:10px}
+.kpg .side{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-top:12px}
+.kpg .look .kb{height:clamp(76px,14vh,120px);border-radius:0}
+.kk b{font-size:calc(13.5px*var(--fs))!important}
+.kc{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 14px 7px}
+.kc b{font-weight:600;font-size:calc(19px*var(--fs));line-height:1.15}.kc button{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:-10px -6px -10px 0;padding:0 6px;color:var(--muted);font-size:calc(16.5px*var(--fs));white-space:nowrap}.kc svg{width:17px;height:17px;fill:none;stroke:var(--faint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kcells{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:4px;padding:0 10px}
+.kcells button{min-height:39px;padding:2px 3px;border-radius:5px;background:#26282D;text-align:center;line-height:1.1;overflow:hidden}
+.kcells small{display:block;font-size:11.5px;color:var(--muted);line-height:1.1}
+.kcells b{font:600 15.5px/1.12 var(--keyface),sans-serif;white-space:nowrap}
+.kcells .on{background:var(--amber);color:var(--dark)}.kcells .on small{color:var(--hitsub)}
+.kpg h3{font-size:calc(17px*var(--fs));font-weight:500;color:var(--muted);margin:16px 0 8px}
+.kpg .pills{margin:0 0 4px;gap:7px}.kpg .pills button{min-height:42px;padding:7px 12px}
+.kds button{display:inline-flex;align-items:center;gap:6px}
+.kds svg,.kd svg{width:17px;height:17px;fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kd{display:flex;align-items:center;justify-content:center;gap:9px}.kd+.soft{text-align:center;margin:7px 0 4px}
+.bpm{display:inline-flex;align-items:center}.bpm button{width:40px;height:44px;text-align:center;font-size:calc(23px*var(--fs));color:var(--muted)}
+.bpm span{min-width:34px;text-align:center;line-height:1.05}.bpm output{display:block;font-variant-numeric:tabular-nums lining-nums;font-size:calc(18.5px*var(--fs))}.bpm small{display:block;font-size:11.5px;color:var(--muted)}
+.kmap{margin:0 0 18px}
+.kmap>*{display:grid;grid-template-columns:minmax(0,1fr) repeat(12,minmax(11px,15px));gap:0 3px;align-items:center;width:100%;min-height:25px;text-align:left}
+.kmap span{font-size:13.5px;line-height:1.1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmap div:not(.kh) i{height:15px;border-radius:2px;border:1.5px solid var(--off)}.kmap div:not(.kh) i.y{background:var(--amber);border-color:var(--amber)}
+.kmap .kh i{font:600 12px/1 var(--keyface),sans-serif;text-align:center;color:var(--faint)}.kmap .kh .on,.kmap .on span{color:var(--ink)}
+@media (max-height:600px){.kpg{display:block!important;overflow:auto!important}.kpg .side{overflow:visible}}
+@media (min-width:900px){
+ .kpg .look{max-width:1180px;width:100%;margin:0 auto;padding:0 28px 16px}
+ .kpg .look .kb{height:clamp(110px,22vh,190px)}.kk b{font-size:16px!important}
+ .kpg .side{width:100%}.kcells{padding:0;gap:6px;grid-template-columns:repeat(max(var(--c),8),minmax(0,1fr))}.kcells button{min-height:48px}.kcells b{font-size:19px}.kcells small{font-size:13.5px}
+ .kcells[style*="--c:5"]{grid-template-columns:repeat(9,minmax(0,1fr))}.kcells[style*="--c:2"]{grid-template-columns:repeat(4,minmax(0,1fr))}.kcells[style*="--c:3"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .kc{padding:12px 2px 10px}.kmap span{font-size:15px}.kmap>*{grid-template-columns:minmax(0,1fr) repeat(12,20px);min-height:28px}
+}
 </style>
 </head>
 <body>
@@ -2747,7 +2809,7 @@ function chordName(R,c,mn){const nm=function(o){return spell(R,o,STEPOF(o,mn));}
 
 Object.assign(ASK,{
  /* a tune to be played back; the answer is its length, the work is the notes */
- echo:function(a){const o=a.pick(),kind=a.deck.tune,mn=kind==="chord"?a.par("mn",function(){return rint(0,1);},0):a.par("mn",function(){return Math.random()<.35?1:0;},0);
+ echo:function(a){if(a.deck.carry)return carryQ(a);const o=a.pick(),kind=a.deck.tune,mn=kind==="chord"?a.par("mn",function(){return rint(0,1);},0):a.par("mn",function(){return Math.random()<.35?1:0;},0);
   const top=kind==="mix"?65:67,r=a.root(60,top),ph=a.par("ph",function(){return rint(1,99999);},1),K=tuneKey(r,mn);
   const line=makeTune(kind,o.c,ph,0,kind==="step"?4:kind==="mix"?5:r+12<=74?7:4).map(K.at),rh=BEATS[o.c][ph%BEATS[o.c].length],t=keyChord(r,mn);
   let at=1.2;line.forEach(function(x,i){const len=(rh[i]||3)*.27;t.push({m:x.m,n:x.n,t:at,d:i===o.c-1?1.2:len*1.05,v:.2});at+=len;});
@@ -2898,6 +2960,262 @@ Object.assign(DESC,{
 "wave:sawtooth":"Sawtooth. Every overtone at once. The brightest and buzziest of the four, and the start of most string and brass sounds on a synthesiser.",
 "phase:mono":"Centre. Both sides the same, so the sound sits in one spot in the middle.","phase:wide":"Wide. Each side has its own noise, so there is no single spot and the sound fills the space between your ears.",
 "phase:flip":"Flipped. One side is the mirror image of the other. It seems to sit outside your head or press on your ears, and it vanishes in mono."});
+
+/* ============================= IN YOUR HEAD ============================== */
+/* Exercises for the sound that goes on after the sound has stopped. Part of each
+   one is silent, and what comes after the silence can only be judged by somebody
+   who kept it going. A question has two plans: plan, with the silence in it, and
+   full, in which the silent part sounds as well. scene is its picture, a list of
+   blocks in time and height. k says what a block is: s sounds, h is for the head,
+   q is the one that is asked about. ka is what it turns into once the answer is
+   known, and a block with only is not drawn before that. n is a name, shown with
+   the answer, and lab a label that may be seen all along. */
+const MIND=["hold","left","gone","behind","inner","add","parts","home","numer","stay"];
+function isMind(d){return MIND.indexOf(d.kind)>-1;}
+const PROBE=[{k:"ok",n:"That is it"},{k:"hi",n:"Too high"},{k:"lo",n:"Too low"}];
+const HOLDS=[{k:"same",n:"The same"},{k:"up",n:"Higher"},{k:"down",n:"Lower"}];
+const GONES=[{k:"top",n:"Top",full:"The top one"},{k:"mid",n:"Middle",full:"The middle one"},{k:"bot",n:"Bottom",full:"The bottom one"}];
+const MOVED=[{k:"same",n:"Nothing"},{k:"third",n:"The 3rd"},{k:"fifth",n:"The 5th"}];
+const OFF2=[{k:"ok",n:"Both right",full:"Both are right"},{k:"top",n:"Top is off",full:"The top is off"},{k:"bot",n:"Bottom is off",full:"The bottom is off"}];
+const OFF3=[{k:"ok",n:"All three right",full:"All three are right"},{k:"top",n:"Top is off",full:"The top is off"},{k:"mid",n:"Middle is off",full:"The middle is off"},{k:"bot",n:"Bottom is off",full:"The bottom is off"}];
+const ISIT=[{k:"ok",n:"That is the one"},{k:"no",n:"Another chord"}];
+const HOMES=[{k:"ok",n:"Home",full:"That is home"},{k:"hi",n:"Too high"},{k:"lo",n:"Too low"}];
+const HOWMANY=[{k:"m1",n:"One",m:1},{k:"m2",n:"Two",m:2},{k:"m3",n:"All three",m:3}];
+/* The chords of a major key by degree, as triads and with their 7ths. */
+const TQ=["maj","min","min","maj","maj","min","dim"],SQ=["maj7","min7","min7","maj7","dom7","min7","m7b5"];
+
+/* The shortest way from one chord of a key into another. Voices are places in
+   the scale, from the bottom up. What both chords have stays where it is, and
+   whatever has to move goes one step. */
+function nearWay(A,root,n){const B=[];for(let i=0;i<n;i++)B.push(pc7(root+2*i));const all=B.slice().sort().join();let best=null,cost=99;
+ const go=function(i,out,c){if(c>=cost)return;
+  if(i===A.length){if(out.map(pc7).sort().join()===all&&out.every(function(x,j){return !j||x>out[j-1];})){best=out.slice();cost=c;}return;}
+  [0,-1,1].forEach(function(d){if(B.indexOf(pc7(A[i]+d))>-1){out.push(A[i]+d);go(i+1,out,c+Math.abs(d));out.pop();}});};
+ go(0,[],0);return best;}
+/* A chord of the key standing on one of its notes: 0 the root, 1 the 3rd. */
+function posOf(i,v,n){const a=[];for(let j=0;j<n;j++)a.push(i+2*j);for(let j=0;j<v;j++)a.push(a.shift()+7);return a;}
+
+/* Bass lines that songs really use, as steps from the tonic. */
+const BASSLINES=[[0,-1,-2],[0,-1,-2,-3],[0,1,2],[0,1,2,3],[0,-3,0],[0,-2,-3,0],[0,2,3,4],[0,-3,-2,-1],[0,3,4],[0,-2,-4,-3]];
+const ROWSOF4=[[0,5,3,4],[0,3,4,0],[0,4,5,3],[0,2,3,0],[0,1,4,0],[0,5,1,4],[0,3,0,4],[0,2,5,3]];
+const NUMER=["I","ii","iii","IV","V","vi"];
+
+Object.assign(ASK,{
+ /* one note, something in between, one note */
+ hold:function(a){const o=a.pick(),how=a.deck.hold,by=a.par("by",function(){return rint(0,999);},0),s=o.k==="same"?0:o.k==="up"?1:-1,T=[],B=[];let F;
+  if(how==="tune"){const mn=a.par("mn",function(){return Math.random()<.35?1:0;},0),r=a.root(48,57),K=tuneKey(r,mn),dg=by%2?4:0,x=K.at(dg),y=K.at(dg+s);let line,ph=a.par("ph",function(){return rint(1,99999);},1);
+   /* the tune may not end on the note that is asked about or beside it, and that
+      holds for every answer, or the tune itself would be a hint */
+   for(let i=0;i<60;i++){line=makeTune("mix",9,ph+i*7919,0,6);const z=line[8];if([dg,pc7(dg+1),pc7(dg-1)].indexOf(z)<0&&line[7]!==dg)break;}
+   const at=.8,u=.4,pr=at+9*u+1;
+   T.push({m:x.m,n:x.n,t:0,d:2.4,v:.22});B.push({k:"s",t:0,d:2.4,y:-4,n:x.n},{k:"h",t:2.5,d:pr-2.65,y:-4,n:x.n});
+   line.forEach(function(i,j){const z=K.at(i+7);T.push({m:z.m,n:z.n,t:at+j*u,d:u*1.05,v:.13});B.push({k:"c",t:at+j*u,d:u*.92,y:i+1});});
+   F=T.concat([{m:x.m,t:2.5,d:pr-2.6,v:.11}]);const p={m:y.m,n:y.n,t:pr,d:1.6,v:.22};
+   B.push({k:"q",t:pr,d:1.5,y:-4,ka:s?"h":"w",n:x.n});if(s)B.push({k:"w",only:1,t:pr,d:1.5,y:-4+s*1.5,n:y.n});
+   return{answer:o.k,label:o.n,say:s?x.n+" at first, "+y.n+" at the end":x.n+" both times",scene:B,pad:1.5,keyname:K.n,plan:{tones:T.concat([p])},full:{tones:F.concat([p])}};}
+  const r=a.root(57,68),off=s*(by%2?2:1),n1=ROOTS[pc12(r)].n,n2=ROOTS[pc12(r+off)].n,gap=how==="notes"?4.3:5,pr=1.25+gap,p={m:r+off,n:n2,t:pr,d:1.6,v:.21};
+  T.push({m:r,n:n1,t:0,d:1.1,v:.21});B.push({k:"s",t:0,d:1.1,y:0,n:n1});F=T.slice();
+  for(let i=0;i<5;i++)B.push({k:"h",t:1.25+i*gap/5,d:gap/5-.1,y:0});
+  F.push({m:r,t:1.25,d:gap-.05,v:.1});
+  if(how==="notes"){const d=dice(by+a.par("ph",function(){return rint(1,99999);},1)),pool=[-9,-8,-7,-6,-5,-4,-3,3,4,5,6,7,8,9];let last=0;
+   for(let i=0;i<4;i++){let x;do{x=pool[d(pool.length)];}while(x===last||Math.abs(x-last)===12);last=x;T.push({m:r+x,t:1.7+i*.85,d:.62,v:.15});F.push({m:r+x,t:1.7+i*.85,d:.62,v:.1});B.push({k:"c",t:1.7+i*.85,d:.6,y:x});}}
+  B.push({k:"q",t:pr,d:1.5,y:0,ka:s?"h":"w",n:n1});if(s)B.push({k:"w",only:1,t:pr,d:1.5,y:s*2.2,n:n2});
+  return{answer:o.k,label:o.n,say:s?n1+" at first, "+n2+" at the end":n1+" both times",scene:B,pad:2.2,plan:{tones:T.concat([p])},full:{tones:F.concat([p])}};},
+ /* two notes, and then one of them alone; the other is the one to keep */
+ left:function(a){const o=a.pick(),by=a.par("by",function(){return rint(0,999);},1),iv=[4,7,9,5,3,8][by%6],top=a.par("vo",function(){return rint(0,1);},1)%2,r=a.root(54,63),W=ivNames(IV.filter(function(x){return x.s===iv;})[0],"interval",pc12(r)),
+   go=top?r+iv:r,on=top?r:r+iv,ng=top?W.hi:W.lo,no=top?W.lo:W.hi,s=o.k==="ok"?0:o.k==="hi"?1:-1;let z=s*(by%4>1?2:1);if(go+z===on)z=s;const nz=ROOTS[pc12(go+z)].n,yg=top?iv:0,yo=top?0:iv;
+  const A=[{m:on,n:no,t:0,d:1.6,v:.17},{m:go,n:ng,t:0,d:1.6,v:.17},{m:on,n:no,t:2,d:2.1,v:.17}],p={m:go+z,n:nz,t:4.7,d:1.7,v:.21};
+  const B=[{k:"s",t:0,d:1.6,y:yo,n:no},{k:"s",t:0,d:1.6,y:yg,n:ng},{k:"s",t:2,d:2.1,y:yo,n:no},{k:"h",t:2,d:2.1,y:yg,n:ng},{k:"q",t:4.7,d:1.5,y:yg,ka:s?"h":"w",n:ng}];if(s)B.push({k:"w",only:1,t:4.7,d:1.5,y:yg+s*1.7,n:nz});
+  return{answer:o.k,label:o.n,say:no+" stayed and "+ng+" left"+(s?". This was "+nz:""),scene:B,pad:1.7,plan:{tones:A.concat([p])},full:{tones:A.concat([{m:go,n:ng,t:2,d:2.3,v:.12},p])}};},
+ /* a chord, then two of its three notes */
+ gone:function(a){const o=a.pick(),by=a.par("by",function(){return rint(0,999);},0),c=optByKey(TRIADS,by%2?"min":"maj"),r=a.root(55,62),R=rootFor(pc12(r),[[c.v,c.ls]]),v=a.par("vo",function(){return rint(0,2);},0)%3;
+  let X=c.v.map(function(x,j){return{m:r+x,n:spell(R,x,c.ls[j]),j:j};});for(let i=0;i<v;i++){const z=X.shift();X.push({m:z.m+12,n:z.n,j:z.j});}if(X[0].m>63)X.forEach(function(x){x.m-=12;});
+  const i={bot:0,mid:1,top:2}[o.k],lo=X[0].m,T=[],B=[];
+  X.forEach(function(x,j){T.push({m:x.m,n:x.n,t:0,d:1.7,v:.15});B.push({k:"s",t:0,d:1.7,y:x.m-lo,n:x.n});});
+  X.forEach(function(x,j){if(j!==i)T.push({m:x.m,n:x.n,t:2.4,d:2,v:.16});B.push({k:"q",t:2.4,d:2,y:x.m-lo,ka:j===i?"h":"s",n:x.n,lt:j===i?[[4.9,1.5]]:null});});
+  return{answer:o.k,label:o.full,say:X[i].n+", the "+["root","3rd","5th"][X[i].j]+" of "+R.n+(c.k==="min"?" minor":" major"),scene:B,pad:.8,plan:{tones:T},full:{tones:T.concat([{m:X[i].m,n:X[i].n,t:4.9,d:1.5,v:.23}])}};},
+ /* a chord, its root alone, and a chord that may have changed */
+ behind:function(a){const o=a.pick(),by=a.par("by",function(){return rint(0,999);},0),mn=by%2,r=a.root(53,62),c=optByKey(TRIADS,mn?"min":"maj"),e=o.k==="same"?c:optByKey(TRIADS,o.k==="third"?(mn?"maj":"min"):(mn?"dim":"aug")),
+   nm=function(x){const R=rootFor(pc12(r),[[x.v,x.ls]]);return x.v.map(function(z,j){return plainName(spell(R,z,x.ls[j]));});},A=nm(c),Z=nm(e),T=[],B=[],H=[],at=5.4;
+  c.v.forEach(function(x,j){T.push({m:r+x,n:A[j],t:0,d:1.7,v:.15});B.push({k:"s",t:0,d:1.7,y:x,n:A[j]});});
+  [2,3.65].forEach(function(t){T.push({m:r,n:A[0],t:t,d:1.5,v:.18});B.push({k:"s",t:t,d:1.5,y:0,n:A[0]});[1,2].forEach(function(j){H.push({m:r+c.v[j],n:A[j],t:t,d:1.5,v:.1});B.push({k:"h",t:t,d:1.5,y:c.v[j],n:A[j]});});});
+  const E=e.v.map(function(x,j){return{m:r+x,n:Z[j],t:at,d:2,v:.15};});
+  c.v.forEach(function(x,j){const same=e.v[j]===x;B.push({k:"q",t:at,d:2,y:x,ka:same?"w":"h",n:A[j]});if(!same)B.push({k:"w",only:1,t:at,d:2,y:e.v[j]+(e.v[j]>x?1:-1)*.9,n:Z[j]});});
+  return{answer:o.k,label:o.k==="same"?"Nothing moved":o.n+" moved",say:o.k==="same"?A.join("  ")+" both times":A.join("  ")+", then "+Z.join("  "),scene:B,pad:1.9,plan:{tones:T.concat(E)},full:{tones:T.concat(H,E)}};},
+ /* a note, and another one to be heard above it before it comes */
+ add:function(a){const o=a.pick(),ks=a.deck.ivs,iv=optByKey(IV,ks[a.par("by",function(){return rint(0,999);},0)%ks.length]),r=a.root(52,62),w=ivNames(iv,"interval",pc12(r)),s=o.k==="ok"?0:o.k==="hi"?1:-1,m=r+iv.s+s,nz=ROOTS[pc12(m)].n,
+   T=[{m:r,n:w.lo,t:0,d:2.5,v:.19}],p={m:m,n:s?nz:w.hi,t:3.6,d:1.8,v:.21},B=[{k:"s",t:0,d:2.5,y:0,n:w.lo},{k:"h",t:.95,d:2.4,y:iv.s,lab:iv.num,n:w.hi},{k:"q",t:3.6,d:1.6,y:iv.s,ka:s?"h":"w",n:w.hi}];
+  if(s)B.push({k:"w",only:1,t:3.6,d:1.6,y:iv.s+s*1.8,n:nz});
+  const nm=(/^o/i.test(iv.full)?"An ":"A ")+iv.full.toLowerCase();return{answer:o.k,label:o.n,say:nm+" above "+w.lo+" is "+w.hi+(s?". This was "+nz:""),prompt:nm+" above",scene:B,pad:1.8,plan:{tones:T.concat([p])},full:{tones:T.concat([{m:r+iv.s,n:w.hi,t:.95,d:2.4,v:.13},p])}};},
+ /* a line whose first notes sound; the rest goes on in the head */
+ inner:function(a){const o=a.pick(),z=a.deck.line,s=o.k==="ok"?0:o.k==="hi"?1:-1,ph=a.par("ph",function(){return rint(1,99999);},1),d=dice(ph),T=[],H=[],B=[],u=z.u||.7;let r,K,L,at=1.25;
+  if(z.bass){r=a.root(43,50);K=tuneKey(r,0);L=BASSLINES[ph%BASSLINES.length];const top=[r+12,r+16,r+19],end=at+(L.length-1)*u;
+   /* the chord stays above it all the way, struck again with every second note */
+   for(let t=0;t<end+.1;t+=2*u){top.forEach(function(m){T.push({m:m,t:t,d:2*u-.06,v:.085,q:1});});}
+   at=0;}
+  else{r=a.root(57,64);K=tuneKey(r,0);keyChord(r,0,.95).forEach(function(e){T.push(e);});const n=z.n[0]+d(z.n[1]-z.n[0]+1);
+   /* no two notes the same in a row, and never a line that ends where it began to sound */
+   for(let i=0;i<60;i++){L=makeTune(z.leap?"mix":"step",n,ph+i*6151,z.leap?0:-1,z.leap?7:5);if(L[n-1]!==L[z.heard-1]&&(!z.leap||L.some(function(x,j){return j&&Math.abs(x-L[j-1])>1;})))break;}
+   if(z.leap&&L[0]>4)L=L.map(function(x){return x-2;});}
+  const n=L.length,num=function(i){return String(pc7(L[i])+1);};
+  L.forEach(function(x,i){const y=K.at(x),t=at+i*u,last=i===n-1,h=i<z.heard;
+   if(last){const w=K.at(x+s);T.push({m:w.m,n:w.n,t:t,d:1.7,v:.22});B.push({k:"q",t:t,d:u*1.5,y:x,ka:s?"h":"w",n:y.n,lab:z.num?num(i):"",num:z.num});if(s)B.push({k:"w",only:1,t:t,d:u*1.5,y:x+s,n:w.n,lab:z.num?String(pc7(x+s)+1):"",num:z.num});}
+   else{(h?T:H).push({m:y.m,n:y.n,t:t,d:u*1.02,v:h?.2:.13});B.push({k:h?"s":"h",t:t,d:u*.92,y:x,n:y.n,lab:z.num?num(i):"",num:z.num});}});
+  const names=L.map(function(x){return K.at(x).n;});
+  return{answer:o.k,label:o.n,say:names.join("  ")+(s?", and this was "+K.at(L[n-1]+s).n:""),scene:B,pad:1,keyname:K.n,plan:{tones:T},full:{tones:T.concat(H)}};},
+ /* two or three voices that move, each its own way */
+ parts:function(a){const o=a.pick(),n=a.deck.voices,by=a.par("by",function(){return rint(0,999);},0),d=dice(by+5),r=a.root(57,62),K=tuneKey(r,0),T=[],H=[],B=[];let P,Z,at=0,nm="";
+  if(n===2){const lo=d(4),W=[2,2,4,5,3][d(5)],M=[[-1,1],[1,-1],[-1,1],[1,-1],[0,1],[-1,0],[0,-1],[1,0]];let m;do{m=M[d(8)];}while(W+m[1]-m[0]<2);
+   keyChord(r,0,.95).forEach(function(e){T.push(e);});at=1.25;P=[lo,lo+W];Z=[lo+m[0],lo+W+m[1]];}
+  else{const v=a.par("vo",function(){return rint(0,2);},0)%3,to=[3,4,5,2,3,4][d(6)];P=posOf(0,v,3);if(K.at(P[0]).m>64)P=P.map(function(x){return x-7;});Z=nearWay(P,to,3);nm=K.at(0).n+" to "+K.at(to).n+QSUF[TQ[to]];}
+  const i=o.k==="ok"?-1:{bot:0,mid:1,top:n-1}[o.k],got=Z.map(function(x,j){if(j!==i)return x;
+   /* the voice that is off has not moved, or has gone a step too far */
+   const c=[];[1,-1].forEach(function(s){const y=x+s;if((j===0||y>Z[j-1])&&(j===n-1||y<Z[j+1]))c.push(y);});return c.length?c[d(c.length)]:x+(j===0?-1:1);}),t2=at+1.75,t3=at+3.9,V=n===2?.18:.15;
+  P.forEach(function(x,j){const y=K.at(x),z=K.at(Z[j]),g=K.at(got[j]);
+   T.push({m:y.m,n:y.n,t:at,d:1.55,v:V});B.push({k:"s",t:at,d:1.5,y:x,n:y.n});
+   H.push({m:z.m,n:z.n,t:t2,d:1.9,v:V*.7});B.push({k:"h",t:t2,d:1.95,y:Z[j],n:z.n});
+   T.push({m:g.m,n:g.n,t:t3,d:2,v:V});B.push({k:"q",t:t3,d:1.7,y:Z[j],ka:j===i?"h":"w",n:z.n});if(j===i)B.push({k:"w",only:1,t:t3,d:1.7,y:got[j],n:g.n});});
+  const say=function(l){return l.map(function(x){return K.at(x).n;}).join("  ");};
+  return{answer:o.k,label:o.full,say:(nm?nm+": ":"")+say(P)+" to "+say(Z)+(i>-1?", and here "+say(got):""),scene:B,pad:1,keyname:n===2?K.n:"",plan:{tones:T},full:{tones:T.concat(H)}};},
+ /* the chord that wants to go home, and the note it wants to go to */
+ home:function(a){const o=a.pick(),by=a.par("by",function(){return rint(0,999);},0),mn=by%3===2?1:0,r=a.root(58,65),K=tuneKey(r,mn),s=o.k==="ok"?0:o.k==="hi"?1:-1,two=by%2,x=s<0&&mn?{m:r-1,n:spell(K.R,-1,-1)}:K.at(s),
+   led=lead(r-5,(two?[[7,mn?"m7b5":"min7"]]:[]).concat([[0,"dom7"],[5,mn?"min":"maj"]]),0),ch=led.slice(0,-1),T=chordTones(ch,two?[0,1.05]:[0],two?[1.05,1.5]:1.9,.125),e=two?2.6:2,pr=e+2.1,B=[];
+  const five=spell(K.R,7,4),names=(two?[spell(K.R,2,1)+(mn?"m7\u266d5":"m7")]:[]).concat([five+"7"]);
+  names.forEach(function(n,i){const t=two?i*1.05:0;B.push({k:"s",t:t,d:two?(i?1.45:1):1.9,y:0,lab:n,big:1});});
+  B.push({k:"h",t:e+.1,d:1.85,y:0,lab:"home",big:1},{k:"q",t:pr,d:1.7,y:0,ka:s?"h":"w",n:K.at(0).n,big:1});if(s)B.push({k:"w",only:1,t:pr,d:1.7,y:s*.8,n:x.n,big:1});
+  return{answer:o.k,label:o.full||o.n,say:five+"7 goes home to "+K.at(0).n+(mn?" minor":"")+(s?". This was "+x.n:""),scene:B,pad:.8,plan:{tones:T.concat([{m:x.m,n:x.n,t:pr,d:1.8,v:.22}])},full:{tones:T.concat(chordTones([led[led.length-1]],[e+.1],1.85,.085),[{m:x.m,n:x.n,t:pr,d:1.8,v:.22}])}};},
+ /* a row of four chords, of which only the first and the last are heard */
+ numer:function(a){const o=a.pick(),by=a.par("by",function(){return rint(0,999);},0),L=ROWSOF4[by%ROWSOF4.length],heard=a.deck.heard,r=a.root(52,60),R=keyRoot(pc12(r),0),bar=1.35,d=dice(by+3),ch=function(i){return [MAJOFF[i],TQ[i]];},name=function(i){return R.n===undefined?"":spell(R,MAJOFF[i],i)+QSUF[TQ[i]];};
+  let end=L[3];if(o.k==="no"){const c=[0,1,3,4,5].filter(function(i){return i!==end&&i!==L[2];});end=c[d(c.length)];}
+  const good=lead(r,L.map(ch),0),bad=o.k==="no"?lead(r,L.slice(0,3).concat([end]).map(ch),0):good,T=[],H=[],B=[];
+  L.forEach(function(i,j){const last=j===3,x=last?bad[3]:good[j],e=chordTones([x],[j*bar],last?2:bar*.97,.125);(j<heard||last?T:H).push.apply(j<heard||last?T:H,j<heard||last?e:e.map(function(y){return Object.assign({},y,{v:y.v*.65});}));
+   B.push({k:last?"q":j<heard?"s":"h",ka:last?(o.k==="no"?"h":"w"):undefined,t:j*bar,d:bar*.93,y:0,lab:NUMER[i],n:name(i),big:1});});
+  if(o.k==="no")B.push({k:"w",only:1,t:3*bar,d:bar*.93,y:-.8,lab:NUMER[end],n:name(end),big:1});
+  return{answer:o.k,label:o.n,say:L.map(name).join("  ")+(o.k==="no"?", and this was "+name(end):""),scene:B,pad:.8,keyname:R.n+" major",plan:{tones:T},full:{tones:T.concat(H)}};},
+ /* two chords joined the shortest way: how many of the three notes moved */
+ stay:function(a){const o=a.pick(),by=a.par("by",function(){return rint(0,999);},0),v=a.par("vo",function(){return rint(0,2);},0)%3,r=a.root(53,60),K=tuneKey(r,0),W={1:[[0,5],[5,3],[3,1],[0,2],[3,5],[5,0]],2:[[0,3],[0,4],[1,4],[4,0],[5,1],[3,0]],3:[[3,4],[4,5],[0,1],[1,2],[4,3],[5,4]]}[o.m],w=W[by%6];
+  let P=posOf(w[0],v,3);while(K.at(P[0]).m>62)P=P.map(function(x){return x-7;});while(K.at(P[0]).m<50)P=P.map(function(x){return x+7;});
+  const Z=nearWay(P,w[1],3),T=[],B=[],nm=function(i){return K.at(i).n+QSUF[TQ[i]];},X=[];
+  P.forEach(function(x,j){const y=K.at(x),z=K.at(Z[j]),st=Z[j]===x;T.push({m:y.m,n:y.n,t:0,d:1.55,v:.16},{m:z.m,n:z.n,t:1.65,d:2,v:.16});if(!st)X.push([y,z]);
+   const at=4.1+(X.length-1)*1.15;
+   B.push({k:"s",t:0,d:1.55,y:x,n:y.n,lt:st?null:[[0,1.55],[at,.5]]},{k:"q",t:1.65,d:1.9,y:x,ka:st?"s":"x",n:z.n});if(!st)B.push({k:"w",only:1,t:1.65,d:1.9,y:Z[j],n:z.n,lt:[[1.65,1.9],[at+.5,.55]]});});
+  const F=T.slice();X.forEach(function(p,i){F.push({m:p[0].m,t:4.1+i*1.15,d:.55,v:.2},{m:p[1].m,t:4.6+i*1.15,d:.6,v:.2});});
+  return{answer:o.k,label:o.m===1?"One note moved":o.n+(o.m===2?" notes moved":" moved"),say:nm(w[0])+" to "+nm(w[1])+": "+P.map(function(x){return K.at(x).n;}).join("  ")+", then "+Z.map(function(x){return K.at(x).n;}).join("  "),scene:B,pad:1,plan:{tones:T},full:{tones:F}};}
+});
+/* A pattern on one degree of the scale, the same on the next, and the third is
+   to be played. Offsets are in steps of the scale from the note it stands on. */
+const FIGUR={3:[[0,1,2],[0,2,1],[2,1,0],[0,2,4],[1,2,0],[0,1,0]],4:[[0,1,2,0],[0,2,1,0],[0,2,1,2],[2,0,1,2],[0,1,2,1],[0,2,4,2]],5:[[0,1,2,3,0],[0,2,1,2,0],[2,1,0,1,2],[0,1,2,1,0],[0,2,4,2,0],[3,2,1,2,0]]};
+function carryQ(a){const o=a.pick(),L=FIGUR[o.c],by=a.par("by",function(){return rint(0,999);},0),f=L[by%L.length],mn=a.par("mn",function(){return Math.random()<.35?1:0;},0),up=a.par("dn",function(){return rint(0,1);},0)?-1:1,r=a.root(57,61),K=tuneKey(r,mn),
+  from=up>0?by%3:2+by%2,u=.27,len=(o.c+(o.c===4?1:2))*u,row=function(i){return f.map(function(x){return K.at(from+up*i+x);});},T=keyChord(r,mn),all=T.slice(),third=keyChord(r,mn);
+ const lay=function(t,i,at,last){row(i).forEach(function(x,j){t.push({m:x.m,n:x.n,t:at+j*u,d:last&&j===o.c-1?1.3:u*1.05,v:.2});});};
+ [0,1].forEach(function(i){lay(T,i,1.2+i*len,i);lay(all,i,1.2+i*len,0);});lay(all,2,1.2+2*len,1);lay(third,2,1.2,1);
+ const R=row(2),names=R.map(function(x){return x.n;});
+ return{answer:o.k,label:names.join("  "),say:"in "+K.n+", one step "+(up>0?"up":"down")+" each time",seq:R.map(function(x){return x.m;}),names:names,carry:up,plan:{tones:T},third:{tones:third},full:{tones:all}};}
+/* What a button says that lets the silent part be heard, and the question that
+   stands under the picture. */
+const SHOWS={gone:"Solid blocks sound. The hollow one has been left out.",stay:"The first chord stands on the left and the second on the right. A white edge marks a note that has moved."};
+function showsW(d){return SHOWS[d.kind]||"Solid blocks sound. Hollow ones are left for you to hear in your head.";}
+const LOUDW={gone:"Hear the missing note",stay:"Hear what moved"};
+function loudW(d){return LOUDW[d.kind]||"Sound the silent part";}
+
+/* The picture. Blocks from left to right in time and from bottom to top in
+   pitch. With told the names stand in them and the last ones show what came.
+   The room above and below is the same whatever the answer is, or the place of
+   the first block would already say it. loud is for when the silent part is
+   sounding: some blocks then light at other times, given in lt. */
+function sceneHTML(q,told,o){o=o||{};let h='<div class="roll scn'+(o.loud?" loud":"")+'">';if(!q||!q.scene)return h+'</div>';
+ const base=q.scene.filter(function(b){return !b.only;}),end=Math.max.apply(null,base.map(function(b){return b.t+b.d;})),ys=base.map(function(b){return b.y;}),pad=q.pad,big=base[0].big,
+  lo=Math.min.apply(null,ys)-pad,hi=Math.max.apply(null,ys)+pad,f=function(v){return v.toFixed(2);},top=q.keyname?15:4,room=100-top-4,
+  bh=big?Math.min(36,room/(hi-lo+1)):Math.max(8,Math.min(13,room/(hi-lo+1)*.94)),Y=function(y){return 4+(y-lo)/(hi-lo)*(room-bh);},X=function(t){return 1.5+t/end*97;};
+ if(q.keyname)h+='<b class="rl" style="left:1.5%"'+(q.plan.tones[0].q?' data-t="0" data-d=".95"':"")+'>'+esc(q.keyname)+'</b>';
+ q.scene.forEach(function(b){if(b.only&&!told)return;const k=told&&b.ka?b.ka:b.k;if(k==="x")return;
+  const t=told?(b.big&&b.lab?b.lab:b.num?b.lab+" "+b.n:b.n||b.lab||""):b.lab||"",w=o.loud&&b.lt?b.lt:[[b.t,b.d]],two=told&&b.big&&b.n&&b.n!==t;
+  h+='<i class="'+k+(b.big?" big":"")+'" style="left:'+f(X(b.t))+'%;width:'+f(Math.max(1.2,b.d/end*97-.7))+'%;bottom:'+f(Y(b.y))+'%;height:'+f(bh)+'%" data-t="'+w.map(function(x){return f(x[0]);}).join(" ")+'" data-d="'+w.map(function(x){return f(x[1]);}).join(" ")+'">'+
+   (k==="q"?'<s>'+(t?esc(t)+" ":"")+'?</s>':t?'<s>'+esc(t)+(two?'<small>'+esc(b.n)+'</small>':"")+'</s>':"")+'</i>';});
+ return h+'</div>';}
+
+/* ------------------------------ the exercises --------------------------- */
+(function(){const add=function(id,g,name,tier,kind,opts,x){DECKS.push(Object.assign({id:id,g:g,name:name,tier:tier,kind:kind,opts:opts,cols:3},x));},G="In your head";
+add("hd-gap",G,"A note, then silence",1,"hold",HOLDS,{hold:"gap",span:[57,68],l:"One note, five seconds of nothing, then one note more.",
+ w:"Keep the first note sounding in your head while nothing plays. If it is still there, the second one either falls in with it or rubs against it, and there is nothing to work out. Silence does a note less harm than you might expect."});
+add("hd-note",G,"A note, then other notes",2,"hold",HOLDS,{hold:"notes",span:[57,68],l:"The same, with four other notes in between.",
+ w:"This is where holding is really tested. What drives a pitch out of the mind is other pitches, far more than time. Let them go by without following them, and stay with the one you were given."});
+add("hd-tune",G,"A note under a tune",3,"hold",HOLDS,{hold:"tune",span:[48,57],l:"A low note stops while the tune above it goes on.",
+ w:"Nearly every piece of music has a note that stays in force after it has stopped sounding. Here it stops early, and the tune runs on without it. Listen to the tune from that note, and it will still be there at the end."});
+add("hd-left",G,"The note that left",2,"left",PROBE,{span:[54,63],l:"Two notes together. Then one of them stops, and after a while a single note comes back.",
+ w:"The ear follows what it can still hear and lets the other one go. So the one to hold on to is the one that is no longer there, high or low. When it stays, the remaining note goes on sounding like half of something."});
+add("hd-gone",G,"One note missing",2,"gone",GONES,{span:[55,62],l:"A chord, then the same chord with one of its notes left out.",
+ w:"A chord that is still whole in your head shows you its own hole. Take away the top and the tune has changed, take away the bottom and it floats, take away the middle and it turns hollow."});
+add("hd-root",G,"The chord above its root",3,"behind",MOVED,{cols:3,span:[53,62],l:"A chord, then only its root, then a chord again. What moved?",
+ w:"While the root sounds alone, put the other two notes back on top of it. Then compare. Either it is the chord you were holding, or one of its notes has shifted by a semitone."});
+add("in-step",G,"Steps without sound",1,"inner",PROBE,{line:{n:[5,5],heard:2},span:[57,64],l:"The first two notes sound. The next two are yours, and then the last one sounds.",
+ w:"The hollow blocks are notes that nobody plays. Each is one step up or down the scale, so there is always a right one, and you take them in your head at the speed of the picture. If you have arrived, the last note is no surprise."});
+add("in-step2",G,"More steps without sound",2,"inner",PROBE,{line:{n:[6,8],heard:1},span:[57,64],l:"Only the first note sounds, and the way to the last one is longer.",
+ w:"One note to start from, and up to six steps in silence. The key goes on underneath them even though nothing sounds, and every note you pass rests in it or leans on its neighbour, just as it would if you heard it."});
+add("in-num",G,"Numbers to notes",2,"inner",PROBE,{line:{n:[5,6],heard:1,num:1,leap:1},span:[57,64],l:"Numbers for the degrees of the scale, and only the first of them sounds.",
+ w:"This is reading, with numbers in place of dots. A leap needs its target before you jump, so hear the 5 as a 5 and not as so many steps from the 2. It is the same skill that lets you look at a written tune and know how it goes."});
+add("in-add1",G,"A 4th, 5th or octave above",2,"add",PROBE,{ivs:["P5","P8","P4"],span:[52,62],l:"One note sounds. Hear another one above it before it comes.",
+ w:"Up to now the second note of an interval was given to you. Here it has to be there first. The three wide and steady ones are the easiest to place, because they lock in with the note below."});
+add("in-add2",G,"A 3rd or a 6th above",3,"add",PROBE,{ivs:["M3","m3","M6","m6"],span:[52,62],l:"The same with the four intervals that make chords major or minor.",
+ w:"A semitone too high or too low is the difference between major and minor here, so it is worth being exact. Build the chord around the note if it helps: the 3rd above C is the middle of a C chord."});
+add("in-two",G,"Two lines at once",3,"parts",OFF2,{voices:2,span:[57,62],l:"Two notes. Each of them moves a step, often in opposite directions, and only then does it sound.",
+ w:"Keep both, then send them off. When one climbs while the other falls it is called contrary motion, and two lines that move that way are easier to tell apart than two that walk side by side."});
+add("in-three",G,"A chord that moves",4,"parts",OFF3,{voices:3,cols:2,span:[57,62],l:"Three notes that turn into the next chord, each staying or moving by a step.",
+ w:"This is how chords join up under a good hand: what they share stays, and the rest goes to the nearest note. Hear the new chord arrive out of the old one, and then check it against the real thing."});
+add("in-bass",G,"A bass line under a chord",3,"inner",PROBE,{line:{bass:1,heard:1,num:1,u:.95},span:[43,50],l:"A chord goes on sounding. Under it the bass walks off, and only its first and last notes are heard.",
+ w:"The low end is the hardest part to imagine, and the one that gives a song its direction. The chord above keeps you in the key, and the numbers say where the bass is going."});
+add("in-home",G,"Home, before it comes",2,"home",HOMES,{span:[58,65],l:"A chord that wants to go home, a pause, and then one note.",
+ w:"The home chord itself is never played. Everything you need is in the dominant: its 3rd wants to climb a semitone, its 7th wants to fall. Let it happen in your head, and the note that comes is either the one you are standing on or not."});
+add("in-chord",G,"Chords in your head",4,"numer",ISIT,{cols:2,heard:1,span:[52,60],l:"Four chords written down. The first one sounds, the next two are yours, and then the last one comes.",
+ w:"A row of numerals that you can hear before you play it is the point where theory turns into music. Follow the bass if the whole chord is too much at first. It carries most of the information."});
+add("mv-stay","Harmony","How many notes move",2,"stay",HOWMANY,{span:[53,60],l:"Two chords, joined the shortest way. Count the notes that changed place.",
+ w:"Chords a 3rd apart share two notes, chords a 4th or a 5th apart share one, and neighbours share none. You can hear that as smoothness: the more that stays, the less it feels like a step."});
+const CHAINS=[{k:"cf5",n:"Falls in 5ths",p:[[0,"maj"],[5,"maj"],[11,"dim"],[4,"min"],[9,"min"],[2,"min"]],lab:["I","IV","vii\u00b0","iii","vi","ii"]},
+ {k:"cf3",n:"Falls in 3rds",p:[[0,"maj"],[9,"min"],[5,"maj"],[2,"min"],[11,"dim"],[7,"maj"]],lab:["I","vi","IV","ii","vii\u00b0","V"]},
+ {k:"cp4",n:"Down a 4th, up a step",p:[[0,"maj"],[7,"maj"],[9,"min"],[4,"min"],[5,"maj"],[0,"maj"]],lab:["I","V","vi","iii","IV","I"]},
+ {k:"cst",n:"Climbs by step",p:[[0,"maj"],[2,"min"],[4,"min"],[5,"maj"],[7,"maj"],[9,"min"]],lab:["I","ii","iii","IV","V","vi"]}];
+add("ch-chain","Harmony","Chains of chords",3,"prog",CHAINS,{cols:2,l:"Six chords that follow one rule from start to finish.",
+ w:"A chain is one move made again and again. Once you have recognised the move you have heard the whole row, and there is no need to name six chords one by one. Listen to the bass: it says the same thing every time."});
+add("echo-carry","Melody","Carry it on",4,"echo",COUNTS([3,4,5]),{carry:1,span:[57,61],cols:3,l:"A short pattern, the same again one step along, and the next one is yours.",
+ w:"The shape stays and the notes change, because the scale has its tones and semitones in different places. Players practise whole scales this way, and composers use it all the time: a pattern that moves along by step is called a sequence."});
+GROUPS.splice(GROUPS.indexOf("Melody")+1,0,G);})();
+
+Object.assign(DESC,{
+"hold:same":"The same. The second note disappears into the one you were holding, as if it had never stopped.",
+"hold:up":"Higher. The held note seems to sag underneath it, and the two rub.","hold:down":"Lower. It comes in under the one you were holding.",
+"left:ok":"That is it. The pair is complete again, and nothing in the sound has shifted.","left:hi":"Too high. Close, but it sits above the note you were keeping.","left:lo":"Too low. Close, but it sits below the note you were keeping.",
+"gone:top":"The top one. The note you hear as the tune has dropped to the one below it.","gone:mid":"The middle one. The outside stays as it was and the filling has gone, so the chord sounds hollow.",
+"gone:bot":"The bottom one. The floor has gone. What is left stands on another note and sounds lighter.",
+"behind:same":"Nothing moved. The chord comes back as you kept it.","behind:third":"The 3rd moved. Major has turned into minor, or minor into major: the same frame in another light.",
+"behind:fifth":"The 5th moved. The frame itself has given way, and the chord is pinched or stretched and no longer at rest.",
+"inner:ok":"That is it. The last note arrives where you already were.","inner:hi":"Too high. It overshoots by a step.","inner:lo":"Too low. It falls a step short.",
+"add:ok":"That is it. The two notes make the interval you were asked for.","add:hi":"Too high, by a semitone.","add:lo":"Too low, by a semitone.",
+"parts:ok":"Every voice is where it should be.","parts:top":"The top is off. The note you hear first has stayed behind or gone too far.",
+"parts:mid":"The middle is off. The hardest one to catch, because the voices on either side cover it.","parts:bot":"The bottom is off. The chord stands on another note than it should.",
+"home:ok":"That is home. The pull has gone.","home:hi":"Too high. It is the 2nd degree, and it would still like to fall.","home:lo":"Too low. It is the leading note, a semitone short of home.",
+"numer:ok":"That is the one. The row ends the way it was written.","numer:no":"Another chord. The bass has gone somewhere else.",
+"stay:m1":"One note moves. The chords are a 3rd apart and share the other two, so the change is hardly a change at all.",
+"stay:m2":"Two notes move. The chords are a 4th or a 5th apart, and the one note they share holds them together.",
+"stay:m3":"All three move. The chords are neighbours and have nothing in common, so the whole hand has to go.",
+"pr:cf5":"Falls in 5ths. Each root is a 5th below the last, or a 4th above, which is the same move. It is V to I again and again, on every degree of the key.",
+"pr:cf3":"Falls in 3rds. Two notes of each chord stay for the next one, so it slides down without any effort.",
+"pr:cp4":"Down a 4th, up a step. The bass drops and takes back part of it, over and over. One of the best known rows in music, from a baroque canon to any number of pop songs.",
+"pr:cst":"Climbs by step. Neighbours have no notes in common, so every chord is a fresh start. It builds."});
+
+/* Where each one belongs. */
+(function(){const stage=function(n){return STAGES.filter(function(x){return x.n===n;})[0];};
+const step=function(id,deck){const d=DECKS.filter(function(x){return x.id===deck;})[0];return{id:id,t:d.name,l:d.l,w:d.w,d:deck};};
+const put=function(n,after,list){const s=stage(n).steps;Array.prototype.splice.apply(s,[s.map(function(x){return x.id;}).indexOf(after)+1,0].concat(list));};
+const follow=function(n,c){STAGES.splice(STAGES.indexOf(stage(n))+1,0,c);};
+follow("Melody",{n:"Holding a sound",tr:"Listening",
+ why:"A note stops, and you go on hearing it. Everything that is done by ear, from writing down a tune to finding a harmony, begins with being able to keep what you have just heard.",
+ steps:[step("hoGap","hd-gap"),step("hoNote","hd-note"),step("hoLeft","hd-left"),step("hoTune","hd-tune"),step("hoGone","hd-gone"),step("hoRoot","hd-root")]});
+follow("Movement",{n:"Hearing ahead",tr:"Listening",
+ why:"The music goes on in your head while nothing sounds, and the next note shows whether you kept up. This is what people mean when they say somebody can hear what is on the page.",
+ steps:[step("inStep","in-step"),step("inStep2","in-step2"),step("inAdd1","in-add1"),step("inNum","in-num"),step("inAdd2","in-add2"),step("inHome","in-home"),step("inTwo","in-two"),step("inBass","in-bass"),step("inThree","in-three"),step("inChord","in-chord")]});
+put("Melody","mlMix",[step("mlCarry","echo-carry")]);
+put("Movement","s7b",[step("mvStay","mv-stay")]);
+put("Movement","s7c2",[step("mvChain","ch-chain")]);})();
 
 /* ========================== THE CIRCLE, BY HEART ======================== */
 /* One question with one answer: the 5th above E flat, the signature of A major,
@@ -3140,7 +3458,7 @@ const mix=function(id,name,from,l,w,o){const opts=[];from.forEach(function(f){co
 mix("c5-keys","Every signature",["c5-sig","c5-read","c5-ord","c5-rel"],"Counted, read and named, major and minor.","Everything about signatures in one mixture.",{own:40});
 mix("c5-mxiv","Any interval, any way round",["c5-up","c5-dn","c5-name"],"Above a note, below it, or between two.","All three questions in one mixture.",{own:72});
 mix("c5-mxch","Any chord",["c5-build","c5-root","c5-dom","c5-251"],"Built, recognised, and sent where it wants to go.","All the chord exercises in one mixture.",{own:72});
-mix("c5-mxall","Everything on the circle",FACTDECKS.filter(function(d){return !d.mix;}).map(function(d){return d.id;}),"Every fact in this track, in no order.","Keys, intervals and chords in one mixture.",{own:120});
+mix("c5-mxall","Everything on the circle",FACTDECKS.filter(function(d){return !d.mix;}).map(function(d){return d.id;}),"Every fact about the circle, in no order.","Keys, intervals and chords in one mixture.",{own:120});
 GROUPS.unshift("The circle");
 /* Two major chords, so many steps apart. */
 DECKS.push({id:"c5-ear",g:"The circle",name:"Near or far, by ear",tier:99,kind:"near",cols:3,opts:[1,2,3,4,5,6].map(function(n){return{k:"n"+n,n:n+(n===1?" step":" steps"),st:n};}),
@@ -3151,9 +3469,121 @@ ASK.near=function(a){const o=a.pick(),r=a.root(55,62),top=a.par("top",function()
   off=pc12(o.st*7*dir),led=lead(r,[[0,"maj"],[off,"maj"]],top),A=ROOTS[pc12(r)].n,B=ROOTS[pc12(r+off)].n;
  return{answer:o.k,label:o.n,say:A+" to "+B+", with "+NUMW[SHARED[o.st]]+" of seven notes shared",ring:[placeOf(pc12(r)),o.st*dir],plan:{tones:chordTones(led,[0,1.15],[1.15,1.9])}};};
 
+/* ========================= CHORDS THAT MOVE ============================== */
+/* Two chapters after the circle has been learned. The first stays in one key:
+   the three positions of a chord, the sevenths of a key, and how to get from
+   one chord to the next with the least movement. The second goes outside it: a
+   dominant for every chord, the ii in front of it, and chords borrowed from
+   further back. Most of these are rules that hold in every key, so the key is a
+   different one each time and the rule is what gets learned. */
+(function(){
+const PCS=CIRC,UPTO=["I","ii","iii","IV","V","vi","vii\u00b0"],add=function(id,name,rels,args,lim,l,w,o){const opts=[];rels.forEach(function(r){if(args)args.forEach(function(a){opts.push({k:r+":"+a});});else opts.push({k:r});});
+ const d=Object.assign({id:id,g:"Chords that move",name:name,tier:FACTDECKS.length+1,kind:"fact",rels:rels,args:args,lim:lim,opts:opts,l:l,w:w},o||{});DECKS.push(d);FACTDECKS.push(d);};
+/* chord on the degree i of the major key on pc: its notes and their names */
+function onDeg(pc,i,n){const sc=scaleNames(pc),pcs=[],ns=[];for(let j=0;j<n;j++){pcs.push(pc12(pc+MAJOFF[(i+2*j)%7]));ns.push(sc[(i+2*j)%7]);}return{pcs:pcs,ns:ns,nm:ns[0]+QSUF[(n===4?SQ:TQ)[i]]};}
+function turnL(a,k){return a.slice(k).concat(a.slice(0,k));}
+/* these pitch classes as a close chord from the bottom up, starting near lo */
+function closeUp(pcs,lo){let m=inOct(pcs[0],lo);return pcs.map(function(p,i){if(i){const z=pc12(p-pc12(m));m+=z||12;}return m;});}
+/* the same voices in the next chord, each at the nearest place it can have */
+function goTo(ms,pcs){return ms.map(function(m,i){const z=pc12(pcs[i]-pc12(m));return m+(z>6?z-12:z);});}
+function strum(ms,at,v,d){return ms.map(function(m){return{m:m,t:at,d:d,v:v,pc:pc12(m)};});}
+/* a root by any name, also those that no key is called by */
+function rootBy(n){return rootNamed(n)||{pc:notePc(n),l:LETTERS.indexOf(n[0]),a:n[1]==="\u266f"?1:-1,n:n};}
+/* every note of the key by its own name */
+function keyNames(pc){return namesOf(MAJOFF.map(function(o){return pc12(pc+o);}),scaleNames(pc));}
+function and(l){return l.length<2?l.join(""):l.slice(0,-1).join(", ")+" and "+l[l.length-1];}
+
+/* ---------- one chord, three positions ---------- */
+const POSD={1:"The root has moved up an octave, and the 3rd is left at the bottom. The sound is lighter than in root position and leans forward a little.",
+ 2:"Root and 3rd have both moved up, and the 5th is at the bottom. It is the least settled of the three positions, and a favourite on the way to another chord."};
+["maj","min"].forEach(function(q){const c=optByKey(CHK,q);[1,2].forEach(function(i){
+ rel("p"+i+q,(q==="maj"?"Major":"Minor")+(i===1?", 1st inversion":", 2nd inversion"),POSD[i],function(pc){pc=+pc;const Q0=chordQ(c,pc),want=turnL(Q0.on,i),ns=turnL(Q0.ns,i),ms=closeUp(want,55);
+  return named(Object.assign(Q0,{surf:"keys",want:want,seq:1,from:[pc],label:ns.join("  "),ask:oneNote(pc),
+   plan:{tones:ms.map(function(m,j){return{m:m,t:j*.24,d:.6,v:.17,pc:pc12(m)};}).concat(strum(ms,.85,.15,1.7))},arp:null}),"From the bottom up, with the "+(i===1?"3rd":"5th")+" lowest:",(i===1?"1st":"2nd")+" inversion");});REL["p"+i+q].s=(i===1?"1st":"2nd")+" inversion";});});
+
+/* ---------- the sevenths of a key ---------- */
+const SEVP=[{k:"maj7",n:"maj7"},{k:"min7",n:"m7"},{k:"dom7",n:"7"},{k:"m7b5",n:"m7\u266d5"}];
+const SEVD=["Home with a 7th on top. The 7th is the leading note of the key, a semitone under the root, so the chord rests without being quite finished.","Minor, and the usual way into the V.","Minor again, the quietest of the seven.","The second maj7 of the key. It sounds like the first, moved one step outwards.",
+ "The only dominant in the key, because only here does the tritone lie between the 3rd and the 7th. That makes a plain 7 a strong hint at where home is.","Minor, and the home chord of the relative minor.","The only chord of the seven with a flattened 5th. It holds the same tritone as the V7 and can stand in for it."];
+UPTO.forEach(function(u,i){
+ rel("q"+(i+1),u.replace("\u00b0",""),SEVD[i],function(pc){const C=onDeg(pc,i,4),sc=scaleNames(pc);
+  return Object.assign(named({surf:"pads",pads:SEVP,pad:SQ[i],cols:4,want:[],from:[],root:C.pcs[0],on:C.pcs,names:keyNames(pc),poly:1,big:u.replace("\u00b0",""),label:SEVP.filter(function(p){return p.k===SQ[i];})[0].n,
+   plan:{tones:triadPlan(pc,0).map(function(x){return Object.assign({},x,{d:.8});}).concat(strum(closeUp(C.pcs,55),.85,.15,1.8))},ask:null},"In a major key, which 7th chord stands on",C.nm+" in "+sc[0]+" major"),{t:"The 7th chord on "+u.replace("\u00b0",""),sh:u.replace("\u00b0","")});});
+ rel("g"+(i+1),u.replace("\u00b0",""),SEVD[i],function(pc){const C=onDeg(pc,i,4),sc=scaleNames(pc);
+  return named({surf:"keys",want:C.pcs,hid:1,from:[],root:C.pcs[0],on:C.pcs,names:keyNames(pc),poly:1,sh:u.replace("\u00b0","")+" in "+sc[0],big:sc[0]+" major",label:C.ns.join("  "),
+   plan:{tones:triadPlan(pc,0).map(function(x){return Object.assign({},x,{d:.8});}).concat(strum(closeUp(C.pcs,55),.85,.15,1.8))},ask:{tones:triadPlan(pc,0)}},"The 7th chord on "+u.replace("\u00b0","")+" in",C.nm);});});
+
+/* ---------- the shortest way ---------- */
+/* mv is the move of the root in steps of the scale, k which note is lowest. */
+const WAYS={e4:{mv:3,n:"Up a 4th",l:[[0,3],[1,4],[2,5],[4,0],[5,1]]},e5:{mv:4,n:"Up a 5th",l:[[0,4],[3,0],[1,5],[5,2],[4,1]]},l6:{mv:5,n:"Down a 3rd",l:[[0,5],[5,3],[3,1],[4,2]]},l3:{mv:2,n:"Up a 3rd",l:[[0,2],[5,0],[3,5],[1,3],[2,4]]}};
+const WAYD={e4:"The root stays and turns into the 5th of the new chord. The other two notes go up one step. Moves like V to I and ii to V are all of this kind.",e5:"The 5th stays and turns into the root. The other two notes go down one step. This is I to V, and IV to I.",
+ l6:"Root and 3rd stay, and only the 5th goes up a step. Two chords can hardly be closer to each other.",l3:"The 3rd and the 5th stay, and only the root goes down a step. From a major chord that is no more than a semitone."};
+const LOWW=["root at the bottom","3rd at the bottom","5th at the bottom"],STAYW=function(st,mv,dir){return and(st)+(st.length>1?" stay, ":" stays, ")+and(mv)+(mv.length>1?" go ":" goes ")+dir+" a step";};
+Object.keys(WAYS).forEach(function(w){const W=WAYS[w];[0,1,2].forEach(function(k){
+ rel(w+"abc"[k],W.n+", "+["root","3rd","5th"][k]+" lowest",WAYD[w],function(pc,r){const z=r?W.l[0]:rnd(W.l),A=onDeg(pc,z[0],3),B=onDeg(pc,z[1],3),a=turnL(A.pcs,k),an=turnL(A.ns,k);
+  /* each note stays if the new chord has it, and otherwise goes to the note next to it */
+  const ms=closeUp(a,55),step=w==="e4"||w==="l6"?1:-1,ix=an.map(function(n){return B.ns.indexOf(n)>-1?n:scaleNames(pc)[pc7(scaleNames(pc).indexOf(n)+step)];}),to=ix.map(function(n){return B.pcs[B.ns.indexOf(n)];}),ns=ix.slice(),mz=goTo(ms,to);
+  return named({surf:"keys",want:to,seq:1,from:a,root:B.pcs[0],on:B.pcs,names:keyNames(pc),poly:1,big:B.nm,label:ns.join("  "),plan:{tones:strum(ms,0,.15,.95).concat(strum(mz,1,.16,1.8))},ask:{tones:strum(ms,0,.15,1.5)},lis:an.join("  ")+" to "+ns.join("  "),sh:an.join("\u00a0")+" to "+B.nm,t:A.nm+" to "+B.nm+", "+LOWW[k]},
+   an.join("  ")+", then the nearest",STAYW(an.filter(function(n){return ns.indexOf(n)>-1;}),an.filter(function(n){return ns.indexOf(n)<0;}),step>0?"up":"down"),"chord, from the bottom up");});REL[w+"abc"[k]].s=["Root lowest","3rd lowest","5th lowest"][k];});});
+/* sevenths a 5th apart: the root and the 3rd stay, the other two fall */
+const FALL5=[[1,4],[4,0],[0,3],[5,1],[2,5],[3,6],[6,2]];
+[0,1,2,3].forEach(function(k){rel("y"+(k+1),["Root","3rd","5th","7th"][k]+" lowest","The root and the 3rd stay, and turn into the 5th and the 7th of the next chord. The 5th and the 7th fall one step. Next time it is the other two that fall, and so the chain can run on for as long as you like.",
+ function(pc,r){const z=r?FALL5[0]:rnd(FALL5),A=onDeg(pc,z[0],4),B=onDeg(pc,z[1],4),a=turnL(A.pcs,k),an=turnL(A.ns,k),sc=scaleNames(pc),ms=closeUp(a,52),ns=an.map(function(n){return B.ns.indexOf(n)>-1?n:sc[pc7(sc.indexOf(n)-1)];}),to=ns.map(function(n){return B.pcs[B.ns.indexOf(n)];}),mz=goTo(ms,to);
+  return named({surf:"keys",want:to,seq:1,from:a,root:B.pcs[0],on:B.pcs,names:keyNames(pc),poly:1,big:B.nm,label:ns.join("  "),plan:{tones:strum(ms,0,.14,.95).concat(strum(mz,1,.15,1.8))},ask:{tones:strum(ms,0,.14,1.5)},lis:an.join("  ")+" to "+ns.join("  "),sh:an.join("\u00a0")+" to "+B.nm,t:A.nm+" to "+B.nm+", "+["root","3rd","5th","7th"][k]+" at the bottom"},
+   an.join("  ")+", then the nearest",STAYW(an.filter(function(n){return ns.indexOf(n)>-1;}),an.filter(function(n){return ns.indexOf(n)<0;}),"down"),"chord, from the bottom up");});});
+
+/* ---------- chains inside a key ---------- */
+function chainQ(pc,ds,pre,say){const sc=scaleNames(pc),pcs=ds.map(function(i){return pc12(pc+MAJOFF[i]);}),b=inOct(pc,53),at=ds.map(function(x,i){return i*.56;});
+ return named({surf:"keys",want:pcs.slice(1),seq:1,from:[pc],root:pc,on:pcs,names:keyNames(pc),path:1,big:sc[0]+" major",label:ds.slice(1).map(function(i){return sc[i];}).join("  "),
+  plan:{tones:chordTones(lead(b+12>65?b:b+12,ds.map(function(i){return [MAJOFF[i],TQ[i]];}),0),at,at.map(function(x,i){return i===ds.length-1?1.6:.56;}),.115)},ask:{tones:triadPlan(pc,0)}},pre,say);}
+rel("z5","Falls in 5ths","The roots go one step back on the circle each time: IV, and after it a jump straight across to vii\u00b0, because the next note back is not in the key. From there it is iii, vi, ii, V and home. Every pair sounds like a small V to I.",
+ function(pc){return chainQ(+pc,[0,3,6,2,5,1,4,0],"Falling in 5ths, the seven roots after the I of","IV  vii\u00b0  iii  vi  ii  V  I");});
+rel("z4","Down a 4th, up a step","Each pair goes down a 4th, and the next pair begins a step higher than it ended: I and V, vi and iii, IV and I. After that it is usually IV and V, and round again.",
+ function(pc){return chainQ(+pc,[0,4,5,2,3,0],"Down a 4th and up a step, the five roots after the I of","V  vi  iii  IV  I");});
+
+/* ---------- a dominant for every chord ---------- */
+const PULL={1:"The V7 of ii. It is the chord on the vi made major, with a 7th: one sharp, or one natural, from outside the key.",2:"The V7 of iii. It stands on the vii and needs two notes from outside.",3:"The V7 of IV is the I itself with a minor 7th. One flat, or one natural, and home starts to lean.",
+ 4:"The V7 of V is the ii made major. Its 3rd is the note that the next key clockwise would bring in.",5:"The V7 of vi is the iii made major. Its 3rd climbs a semitone into the root of the vi, which is why the relative minor sounds so near."};
+[1,2,3,4,5].forEach(function(i){REL["w"+(i+1)]={k:"w"+(i+1),n:"V7 of "+UPTO[i],s:"To "+UPTO[i],d:PULL[i],f:function(pc){pc=+pc;const sc=scaleNames(pc),T=onDeg(pc,i,3),dom=pc12(T.pcs[0]+7),D=rootBy(spell(rootBy(T.ns[0]),7,4)),ds=[0,4,7,10].map(function(o,j){return plainName(spell(D,o,2*j));}),
+  out=ds.filter(function(n){return MAJOFF.map(function(o){return pc12(pc+o);}).indexOf(notePc(n))<0;}),b=inOct(pc,53),tt=b+12>65?b:b+12;
+  return named({surf:"keys",want:[dom],from:[pc],root:dom,on:[dom,T.pcs[0]],names:Object.assign(keyNames(pc),namesOf([dom,T.pcs[0]],[D.n,T.ns[0]])),arc:[dom,-1],big:sc[0]+" major",label:D.n+"7"+(/^[EB]\u266f/.test(D.n)?", or "+ROOTS[dom].n+"7":""),out:out,dom:ds,
+   plan:{tones:chordTones(lead(tt,[[0,"maj"],[pc12(MAJOFF[i]+7),"dom7"],[MAJOFF[i],TQ[i]]],0),[0,.75,1.5],[.75,.75,1.6],.12)},ask:{tones:triadPlan(pc,0)}},"The dominant of "+UPTO[i]+" in","goes to "+T.nm+", with "+and(out)+" from outside the key");}};});
+
+/* ---------- the ii in front of it ---------- */
+["maj","min"].forEach(function(q){const mn=q==="min",c=optByKey(CHK,mn?"m7b5":"min7");
+ rel("b"+q,mn?"ii before a minor chord":"ii before a major chord",mn?"On the way to a minor chord the ii is a m7\u266d5. The flattened 5th belongs to the minor key, where it is the 6th degree.":"On the way to a major chord the ii is a plain m7.",
+  function(pc){pc=+pc;const K=keyRoot(pc,mn),ii=pc12(pc+2),R=rootBy(spell(K,2,1)),ns=c.v.map(function(o,i){return plainName(spell(R,o,c.ls[i]));}),pcs=c.v.map(function(o){return pc12(ii+o);}),b=inOct(pc,53),tt=b+12>65?b:b+12,v=plainName(spell(K,7,4));
+   return named({surf:"keys",want:pcs,hid:1,from:[pc],root:ii,on:pcs,names:namesOf(pcs,ns),poly:1,big:K.n+(mn?" minor":" major"),label:ns[0]+(mn?"m7\u266d5":"m7"),
+    plan:{tones:chordTones(lead(tt,mn?[[2,"m7b5"],[7,"dom7"],[0,"min"]]:[[2,"min7"],[7,"dom7"],[0,"maj"]],0),[0,.75,1.5],[.75,.75,1.6],.12)},ask:{tones:triadPlan(pc,mn)}},"The ii that leads to",ns.join("  ")+", then "+v+"7");});REL["b"+q].s=mn?"To a minor chord":"To a major chord";});
+
+/* ---------- further back round the circle ---------- */
+[["k7","\u266dVII",10,6,2,"Two steps back, a whole tone under home. The IV of the IV. Rock music treats it as if it belonged to the key."],["k3","\u266dIII",3,2,3,"Three steps back, a minor 3rd above home. It is the relative major of the minor key on the same note."],
+ ["k6","\u266dVI",8,5,4,"Four steps back, a major 3rd below home. The note at home is its 3rd, so the floor goes and the tune can stay where it is."],["k2","\u266dII",1,1,5,"Five steps back, a semitone above home. As far back as borrowing usually goes, and it falls straight into the I."]].forEach(function(x){
+ rel(x[0],x[1],x[5],function(pc){pc=+pc;const K=pc===6?rootNamed("F\u266f"):keyRoot(pc,false),to=pc12(pc+x[2]),strict=spell(K,x[2],x[3]),n=strict.length>2||/^([CF]\u266d|[BE]\u266f)$/.test(strict)?ROOTS[to].n:strict,b=inOct(pc,53),tt=b+12>65?b:b+12;
+  return named({surf:"keys",want:[to],from:[pc],root:pc,on:[pc,to],names:namesOf([pc,to],[K.n,n]),arc:[pc,-x[4]],big:K.n+" major",label:n+" major",strict:strict,
+   plan:{tones:chordTones(lead(tt,[[0,"maj"],[x[2],"maj"],[0,"maj"]],0),[0,.8,1.9],[.8,1.1,1.6],.12)},ask:{tones:triadPlan(pc,0)}},"The "+x[1]+" of",stepsW(-x[4])+(n===strict?"":", and strictly speaking it is "+strict));});});
+
+add("mo-pos","Any note at the bottom",["p1maj","p1min","p2maj","p2min"],PCS,0,"Major and minor chords with the 3rd or the 5th lowest.","The same three notes in another order, on every root.");
+add("mo-sev","Which 7th stands where",UPTO.map(function(u,i){return "q"+(i+1);}),null,4,"The seven degrees of a major key, and the kind of 7th chord each of them carries.","One row of names that is the same in every key.",{own:16});
+add("mo-sevn","The sevenths of any key",UPTO.map(function(u,i){return "g"+(i+1);}),null,10,"A degree and a key, and the four notes of the chord.","The key is a different one every time.",{own:28});
+add("mo-two","Two notes stay",["l6a","l6b","l6c","l3a","l3b","l3c"],null,7,"From one chord to another a 3rd away, by the shortest way.","Only one of the three notes has to move.",{own:18});
+add("mo-one","One note stays",["e4a","e4b","e4c","e5a","e5b","e5c"],null,7,"From one chord to another a 4th or a 5th away, by the shortest way.","One note is shared, and the other two go a step in the same direction.",{own:24});
+add("mo-fall","Two stay, two fall",["y1","y2","y3","y4"],null,9,"Sevenths that fall in 5ths, by the shortest way.","Half of the chord is already in place.",{own:16});
+add("mo-five","Falling in 5ths",["z5"],PCS,0,"All seven roots of a key in one chain.","I IV vii\u00b0 iii vi ii V I, in every key.");
+add("mo-four","Down a 4th, up a step",["z4"],PCS,0,"The roots of a chain that nearly everybody has heard.","I V vi iii IV I, in every key.");
+add("ou-dom","A dominant for every chord",["w4","w5","w2","w3","w6"],PCS,6,"The V7 that leads to another chord of the key.","Every chord can be treated as home for a moment.");
+add("ou-two","The ii that leads there",["bmaj","bmin"],PCS,10,"The chord in front of the dominant, for a major or a minor goal.","m7 on the way to major, m7\u266d5 on the way to minor.");
+add("ou-back","Further back",["k7","k3","k6","k2"],PCS,5,"Four chords that are borrowed from the other side of home.","Two, three, four and five steps back on the circle.");
+const mix=function(id,name,from,l,w,o){const opts=[];from.forEach(function(f){DECKS.filter(function(x){return x.id===f;})[0].opts.forEach(function(x){opts.push({k:f+":"+x.k,f:f,x:x.k});});});
+ const d=Object.assign({id:id,g:"Chords that move",name:name,tier:FACTDECKS.length+1,kind:"fact",mix:from,opts:opts,l:l,w:w},o||{});DECKS.push(d);FACTDECKS.push(d);};
+mix("mo-mix","Everything that moves",["mo-pos","mo-sev","mo-sevn","mo-two","mo-one","mo-fall","mo-five","mo-four","ou-dom","ou-two","ou-back"],"Positions, sevenths, short ways, chains and visitors, in no order.","Both chapters in one mixture.",{own:60});
+GROUPS.splice(GROUPS.indexOf("The circle")+1,0,"Chords that move");
+})();
+
 /* ======================== THE THEORY TRACK, BY WEEKS ==================== */
 /* The circle chapters and their place among the older ones. At about fifteen
-   minutes a day the whole track takes eight weeks. */
+   minutes a day they take eight weeks, and ahead.js adds two chapters that take
+   two more. */
 (function(){
 const DK=function(id){return DECKS.filter(function(d){return d.id===id;})[0];};
 /* only names the kinds of question, where a step takes part of an exercise */
@@ -3186,7 +3616,7 @@ lesson:[
 ["p","Everybody begins by counting round. Listen and Study are made for that: the circle stays in view and there is all the time in the world. The test takes it away and gives you a few seconds. At first you will still be counting, and a late answer counts as right. It comes back soon, though, and one day it is there before you have started to count. From then on you know it **by heart**."],
 ["p","A fact is marked that way once you have had it right, and in time, twice running. What you know keeps coming back all the same, after a day and then after longer and longer, so that it stays."],
 ["h","Eight weeks"],
-["how","A little every day","The chapters of this track are laid out over eight weeks, at about fifteen minutes a day. Begin with the daily round, which brings back whatever is due. Then go on with the next step until it is passed or the time is up. With half an hour a day it is nearer to one month, and if a week takes ten days, it takes ten days. Short and daily does far more than long and seldom."],
+["how","A little every day","The chapters from here to By heart are laid out over eight weeks, at about fifteen minutes a day. Begin with the daily round, which brings back whatever is due. Then go on with the next step until it is passed or the time is up. With half an hour a day it is nearer to one month, and if a week takes ten days, it takes ten days. Short and daily does far more than long and seldom."],
 ["q","What is a 5th above B?","F sharp. It is the join between two strings of letters, and the only plain letter whose 5th needs a sign."],
 ["q","Which note lies opposite E flat?","A. E flat is three steps back from C and A is three steps on, so they face each other."],
 ["q","Starting on D, which four notes come next, clockwise?","A, E, B and F sharp. With the D they make the D major pentatonic scale."],
@@ -3249,6 +3679,7 @@ lesson:[
 ["cp",[["From C to F sharp, one step at a time","C G D A E B F#",{gap:.8}]],"The long way round, without a surprise"],
 ["h","Round the keys with your instrument"],
 ["p","A chord, a scale or a riff is only learned when it is learned from every note. Players take it through all twelve keys in the order of the circle, clockwise one day and back the next. The way back, down in 5ths, deserves the most practice, because chords make that move more than any other."],
+["p","Going up in semitones is a third way round, and it is the one that tests whether you really know a chord, because the next key has nothing in common with the last. On a piano it shows something else as well. Chords a semitone apart often look like each other\u2019s opposite: B flat is one black key and two white ones, and B is one white and two black."],
 ["tool","round"],
 ["q","Which key has D as its IV and E as its V?","A major. The key always stands between its IV and its V."],
 ["q","Which six chords belong to the key of F?","F, B flat and C, with D minor, G minor and A minor."],
@@ -3341,7 +3772,7 @@ const HEARTCH={n:"By heart",tr:"Theory",wk:8,tool:"heart",why:"Everything from t
 steps:[
 st("c5x1","c5-mxiv","Any interval, any way round","Above a note, below it, or between two.","Close to four hundred questions, and behind them only eleven distances. Reading the direction first is half the answer."),
 st("c5x2","c5-mxch","Any chord","Built, recognised, and sent where it wants to go.","Every chord exercise at once. A chord is known when you can take it apart, put it together and say where it is heading, whichever of the three comes first."),
-st("c5x3","c5-mxall","Everything on the circle","Every question of this track, in no order.","The last step. Names, places, signatures, neighbours, intervals and chords come one after another, and what answers them is no longer a method but your memory.")],
+st("c5x3","c5-mxall","Everything on the circle","Every question about the circle, in no order.","Names, places, signatures, neighbours, intervals and chords come one after another, and what answers them is no longer a method but your memory.")],
 lesson:[
 ["h","What it adds up to"],
 ["p","Twelve notes, with eleven intervals above each of them and eleven below. Between any two notes there is nothing more to know than that. Around them stand twelve kinds of chord on every root, and two keys for every signature. Each of these has been a step of its own by now. In this chapter they arrive in no order at all, the way music brings them."],
@@ -3375,6 +3806,152 @@ DK("c5-mxch").hear=[["",CHK.map(function(c){return "c"+c.k;})]];
 DK("c5-mxall").hear=[["Keys",["rM"]],["Intervals",UPWARD.map(function(k){return "u"+k;})],["Chords",CHK.map(function(c){return "c"+c.k;})]];
 [1,2,3,4,5,6].forEach(function(n){DESC["nr:n"+n]=FARD[n];});
 TRACKWHY.Theory="What the notes are called, and everything that connects them. Groundwork builds a scale from nothing. Then come the circle of 5ths and the signatures, every key on its own, the keys and chords that belong together, the minor scales, the intervals, and the chords as shapes. The last chapter brings it all together. At about fifteen minutes a day it takes eight weeks, and the weeks are marked beside the chapters.";
+})();
+
+/* ==================== TWO CHAPTERS AFTER THE CIRCLE ===================== */
+/* Chords that move: first inside one key, then with visitors from outside. And
+   the lessons of the two listening chapters about hearing what does not sound. */
+(function(){
+const DK=function(id){return DECKS.filter(function(d){return d.id===id;})[0];};
+const st=function(id,deck,t,l,w,only){const s={id:id,t:t,l:l,w:w,d:deck};if(only)s.o=DK(deck).opts.map(function(o){return o.k;}).filter(function(k){return only.indexOf(k.split(":")[0])>-1;});return s;};
+const at=function(n){return STAGES.filter(function(s){return s.n===n;})[0];};
+
+const INCH={n:"Inside one key",tr:"Theory",wk:9,tool:"onekey",why:"Seven chords, and the shortest ways from one to the next. Learn the moves in one key, and they are the same in the other eleven.",
+steps:[
+st("moP1","mo-pos","The 3rd at the bottom","Major and minor chords in 1st inversion, on every root.","Tap them from the lowest note up: 3rd, 5th, root. The notes are old friends and only their order is new. What you practise is seeing a chord without having to start from its root.",["p1maj","p1min"]),
+st("moP2","mo-pos","The 5th at the bottom","The same chords in 2nd inversion.","5th, root, 3rd. After this you have every major and minor chord in three places, and wherever you are, the next chord is close by.",["p2maj","p2min"]),
+st("moQ","mo-sev","Which 7th stands where","The seven degrees of a major key, and the kind of 7th chord on each.","Seven answers that hold in all twelve keys: two maj7s, three m7s, one m7\u266d5, and a single plain 7 on the V."),
+st("moG","mo-sevn","The sevenths of any key","A degree, a key, and the four notes of the chord.","Find the root, then stack 3rds using only the notes of the key. The key is another one with every question, so what you learn is the way there and not a list."),
+st("moN2","mo-two","Two notes stay","To a chord a 3rd away, by the shortest way.","I to vi, vi to IV, IV to ii. One note moves and there is a new chord. Which position you start from makes no difference to the rule."),
+st("moN1","mo-one","One note stays","To a chord a 4th or a 5th away, by the shortest way.","The commonest change of chord there is. When the root goes up a 4th, the other two notes go up a step. When it goes up a 5th, they go down a step."),
+st("moY","mo-fall","Two stay, two fall","Sevenths on their way down in 5ths.","The root and the 3rd stay where they are and become the 5th and the 7th. The other two fall a step. From Dm7 to G7 to Cmaj7, that is all there is to do."),
+st("moZ5","mo-five","Falling in 5ths","All seven roots of a key, on the way home.","IV, vii\u00b0, iii, vi, ii, V, I. Each move is one step back on the circle, apart from the leap across it from the IV to the vii\u00b0."),
+st("moZ4","mo-four","Down a 4th, up a step","I V vi iii IV I, in every key.","Three pairs, each of which starts a step above the place where the last one ended. The numbers stay the same and only the key changes.")],
+lesson:[
+["h","One key at a time"],
+["p","Up to here nearly everything has gone round all twelve keys. Now do the opposite as well. Take one key and stay in it until nothing there has to be looked up: the scale, the chords, the ways from one chord to the next. Then take another. What you learn in the first key is a set of moves, and the moves are the same everywhere, so each key after it takes less time."],
+["h","Any note at the bottom"],
+["p","A triad has three notes, and any of them can be the lowest. With the root at the bottom the chord is in root position. Move the root up an octave, and the 3rd is the lowest: that is the 1st inversion. Move the 3rd up as well, and it is the 5th: the 2nd inversion. The chord keeps its name all the while."],
+["st",[["Root position","C4 E4 G4"],["1st inversion","E4 G4 C5"],["2nd inversion","G4 C5 E5"]],"C major, three ways"],
+["p","What this is good for is distance. If you can only find a chord from its root, every change of chord is a jump. With three positions to choose from, the next one is always within reach."],
+["h","The nearest chord"],
+["p","Two triads a 3rd apart have two notes in common. C is C E G and A minor is A C E, so only the G has to move, and it moves one step. A 4th or a 5th apart they have one in common: C and F share the C, and the other two go up a step. Neighbours such as F and G have nothing in common, and all three notes have to go."],
+["st",[["C","C4 E4 G4"],["Am","C4 E4 A4*"],["F","C4 F4* A4"],["Dm","D4* F4 A4"],["G","D4 G4* B4*"],["C","E4* G4 C5*"]],"I vi IV ii V I. The bright notes are the ones that have moved"],
+["how","Keep, then move","Find the note that both chords own and leave it where it is. Take the others to the nearest note that belongs to the new chord. When the root goes up a 4th they go up, when it goes up a 5th they go down, and it is never more than a step."],
+["h","Seven sevenths"],
+["p","Put one more 3rd on top of every chord in a major key, and you get no more than four kinds. The I and the IV become maj7. The ii, the iii and the vi become m7. The vii becomes m7\u266d5. And the V, alone among the seven, becomes a plain 7."],
+["tb",{w:"minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr)",h:["Degree","In C major","Kind"],r:[["I","Cmaj7","maj7","C4 E4 G4 B4"],["ii","Dm7","m7","D4 F4 A4 C5"],["iii","Em7","m7","E4 G4 B4 D5"],["IV","Fmaj7","maj7","F4 A4 C5 E5"],["V","G7","7","G3 B3 D4 F4"],["vi","Am7","m7","A3 C4 E4 G4"],["vii","Bm7\u266d5","m7\u266d5","B3 D4 F4 A4"]]},"The sevenths of C major. Tap a line to hear it"],
+["p","The last column is the same in every major key. It also works the other way round: hear or see a plain 7, and there is a good chance that it is the V, which tells you where home is."],
+["h","Two stay, two fall"],
+["p","Let sevenths fall in 5ths and something neat happens. Two notes stay, the other two go down one step, and there is the next chord. After that the two that stayed go down, and the two that moved stay. The hand hardly travels at all."],
+["st",[["Dm7","D4 F4 A4 C5"],["G7","D4 F4 G4* B4*"],["Cmaj7","C4* E4* G4 B4"]],"Two notes move at every change, and never the same two twice running"],
+["h","Falling all the way round"],
+["p","Keep on falling, and you come through all seven chords of the key and home again: I, IV, vii\u00b0, iii, vi, ii, V, I. On the circle that is one step back each time, with a single leap. After the IV the next place back belongs to another key, so the chain goes straight across to the vii\u00b0 and carries on from there."],
+["wh",[{pth:[0,5,11,4,9,2,7,0],t:"I IV vii\u00b0 iii vi ii V I in C"}],"Once round the key of C. Tap it to hear the chords"],
+["p","Listen to it in pairs, and every pair is a small V to I. Another chain goes down a 4th and then up a step, over and over. Its pairs are more like a IV going home, so it sounds gentler."],
+["cp",[["Falling in 5ths","I:C IV:F vii\u00b0:Bdim iii:Em vi:Am ii:Dm V:G I:C"],["Down a 4th, up a step","I:C V:G vi:Am iii:Em IV:F I:C IV:F V:G"]],"Two long chains through C major"],
+["h","With your instrument"],
+["p","The exercises of this chapter are about knowing. Playing needs time of its own, and One key is the place for that. It has the moves from this page and a good many more, in any key you like, with a beat under them."],
+["tool","onekey"],
+["how","A few weeks in one key","Begin with one drill, slower than you need to, and say the name of every chord as you play it. When it runs by itself, add the next one and keep the first. Once the key has no surprises left, go on to another. And make something with it early on. Four chords from the key and a tune over them are enough."],
+["q","Which note do C and F have in common, and what is it in each of them?","C. It is the root of the first and the 5th of the second."],
+["q","From the bottom up you see G, C and E. Which chord is it, and in which position?","C major in 2nd inversion. The 5th is the lowest."],
+["q","In B flat major, which chord is the plain 7?","F7, the V."],
+["go","moP1","Chords that stand on their 3rd","Start with the positions"]]};
+
+const OUTCH={n:"Chords from outside",tr:"Theory",wk:10,tool:"onekey",why:"Any chord can be treated as home for a moment, and chords from further back on the circle can come to visit.",
+steps:[
+st("ouD1","ou-dom","A dominant for IV and V","The V7 that leads to each of the two major chords.","The dominant of the IV is the I with a minor 7th added. The dominant of the V is the ii made major. Both stand one step clockwise from the place they are going to.",["w4","w5"]),
+st("ouD2","ou-dom","A dominant for ii, iii and vi","The V7s that lead to the three minor chords.","Find the chord, then go one step clockwise. What you find there is a chord of the key that has been turned into a dominant, with a note or two from outside.",["w2","w3","w6"]),
+st("ouB","ou-two","The ii in front of it","The chord before the dominant, for every major and every minor goal.","With a ii and a V7 in front of it, any chord can be reached as if it were home. A major goal has a m7 for its ii, and a minor one has a m7\u266d5."),
+st("ouK1","ou-back","Two and three steps back","The \u266dVII and the \u266dIII of every major key.","Both are borrowed from the minor key on the same note. One stands a whole tone below home, the other a minor 3rd above it.",["k7","k3"]),
+st("ouK2","ou-back","Four and five steps back","The \u266dVI and the \u266dII.","The far end of what is usually borrowed. The \u266dVI stands a major 3rd below home and the \u266dII a semitone above it.",["k6","k2"]),
+st("ouMx","mo-mix","Everything that moves","Both chapters in one mixture.","Positions, sevenths, short ways, chains, dominants and visitors, in no order. When these come by themselves, you can follow a song chord by chord and take it to another key.")],
+lesson:[
+["h","Home for a moment"],
+["p","A dominant 7 pulls to the chord one step back on the circle. G7 pulls to C because C is home. But nothing stops you from putting a dominant in front of any other chord, and for a moment that one sounds like home. You have heard it as the secondary dominant. Here it gets its names."],
+["cp",[["To the ii","V/ii:A7 ii:Dm"],["To the iii","V/iii:B7 iii:Em"],["To the IV","V/IV:C7 IV:F"],["To the V","V/V:D7 V:G"],["To the vi","V/vi:E7 vi:Am"]],"A dominant for every chord of C major, apart from the diminished one"],
+["p","Each of them brings a note that the key does not have. In A7 it is C sharp, in D7 it is F sharp and in E7 it is G sharp, and every time it is the 3rd of the chord, a semitone under the root of the next one. C7 is the exception. Its 3rd belongs to the key, and its 7th, B flat, is the visitor."],
+["h","A bass that climbs"],
+["p","Put that 3rd in the bass, place the dominants between the chords of the scale, and the lowest line goes up by semitones, from C to A. It is one of the smoothest ways there are to get from the bottom of a key to the top."],
+["cp",[["From the tonic up to the 6th","I:C V/ii:A7/C# ii:Dm V/iii:B7/D# iii:Em V/IV:C7/E IV:F V/V:D7/F# V:G V/vi:E7/G# vi:Am",{b:"C3 C#3 D3 D#3 E3 E3 F3 F#3 G3 G#3 A3",gap:.85}]],"Each dominant stands on its 3rd"],
+["h","A ii as well"],
+["p","The dominant can have a ii in front of it, and then a whole small ii V leads into the chord. What kind of ii it is depends on the goal. On the way to a major chord it is a m7. On the way to a minor chord it is a m7\u266d5, because the minor key has a flat 6th, and that note is the 5th of its ii."],
+["cp",[["Into F","ii:Gm7 V:C7 I:F"],["Into A minor","ii:Bm7b5 V:E7 i:Am"],["I vi IV, with a ii V in front of each","C Bm7b5 E7 Am Gm7 C7 F"]],"The same move to a major and to a minor chord"],
+["p","Any of these dominants can also give way to the one straight across the circle. Then the bass no longer leaps. It slides down by a semitone into every chord, and a plain I vi IV turns into something a jazz pianist might play."],
+["h","Further back"],
+["p","Go back from C and past F, and you come to B flat, E flat, A flat and D flat: the \u266dVII, the \u266dIII, the \u266dVI and the \u266dII, two, three, four and five steps from home. The first three are chords of C minor, and the last is the Neapolitan. On the circle they are simply next in line."],
+["wh",[{pth:[0,5,10,3,8,1,6],t:"One IV after another, from C to G flat"}],"Six steps back, a IV each time. Tap it to hear the chords"],
+["p","A move to the IV is soft. Nothing pulls and nothing is resolved, so you can go a long way back without anybody asking where you are. Turn round at any point, and every step on the way home is a V to I."],
+["cp",[["Out, one IV after another","I:C IV:F \u266dVII:Bb \u266dIII:Eb \u266dVI:Ab \u266dII:Db \u266dV:Gb"],["And home again","\u266dV:Gb \u266dII:Db \u266dVI:Ab \u266dIII:Eb \u266dVII:Bb IV:F I:C",{T:66}]],"Half the circle, there and back"],
+["h","With your instrument"],
+["p","The last drills of One key are made of these: a dominant before every chord, then a ii V, then the stand-ins, and one IV after another. They are long rows, so take them in pieces and put the pieces together."],
+["tool","onekey"],
+["how","Use it at once","Take any song with three or four plain chords. Choose one of them and put its dominant in front. If it works, try the ii as well. One extra chord in the right place does more than ten."],
+["q","Which dominant leads to the vi of G major?","B7. The vi is E minor, and B is one step clockwise from E."],
+["q","You want a ii V into D minor. Which two chords?","Em7\u266d5 and A7. The goal is minor, so the ii is a m7\u266d5."],
+["q","What is the \u266dVI of E major?","C major, four steps back. Its 3rd is E, so the home note can stay in the tune."],
+["go","ouD1","To the IV and to the V","Start with the major goals"]]};
+
+const tight=function(t){return t.replace(/(?:\b[A-G] ){2,}[A-G]\b/g,function(m){return m.replace(/ /g,"\u00a0");});};
+[INCH,OUTCH].forEach(function(c){c.lesson.forEach(function(b){if(["p","how","q"].indexOf(b[0])>-1)for(let i=1;i<b.length;i++)b[i]=tight(b[i]);});c.steps.forEach(function(s){s.w=tight(s.w);});});
+STAGES.splice(STAGES.indexOf(at("By heart"))+1,0,INCH,OUTCH);
+DK("mo-pos").hear=[["Major",["p1maj","p2maj"]],["Minor",["p1min","p2min"]]];
+DK("mo-sev").hear=[["",["q1","q2","q3","q4","q5","q6","q7"]]];
+DK("mo-sevn").hear=[["",["g1","g2","g3","g4","g5","g6","g7"]]];
+DK("mo-two").hear=[["Down a 3rd",["l6a","l6b","l6c"]],["Up a 3rd",["l3a","l3b","l3c"]]];
+DK("mo-one").hear=[["Up a 4th",["e4a","e4b","e4c"]],["Up a 5th",["e5a","e5b","e5c"]]];
+DK("mo-fall").hear=[["",["y1","y2","y3","y4"]]];
+DK("mo-mix").hear=[["One key",["z5","z4"]],["Dominants",["w2","w3","w4","w5","w6"]],["Further back",["k7","k3","k6","k2"]]];
+TRACKWHY.Theory="What the notes are called, and everything that connects them. Groundwork builds a scale from nothing. Then come the circle of 5ths and the signatures, every key on its own, the keys and chords that belong together, the minor scales, the intervals, and the chords as shapes, until By heart brings it all together. In the last two chapters the chords begin to move, first inside one key and then outside it. At about fifteen minutes a day it takes ten weeks, and the weeks are marked beside the chapters.";
+TRACKWHY.Listening="Recognising sounds by ear. It opens with the split everything else is measured against, major against minor, and widens from there: the intervals of a key, short melodies, keeping a sound that has stopped, the stable intervals and the restless ones, sevenths, the modes, whole progressions, hearing what comes next, changes of key, and the shape of time and rhythm.";
+
+/* ---------------------------- two listening lessons --------------------- */
+at("Holding a sound").lesson=[
+["h","After the sound has stopped"],
+["p","Play one note and let it die away. For a while you can still hear it, although there is nothing left to hear. It is not loud and it does not come from anywhere, but it has a pitch, and you could sing it if somebody asked. That is **inner hearing**. Some teachers call it audiation."],
+["p","Most ear training is about names. Is this a 3rd? Is that a dominant? This chapter is about something that comes before the name, which is still having the sound when it is over. The two are separate skills. You can know that a note is the 5th and have lost it a moment later, and you can carry a note about with you for an hour without knowing what it is called."],
+["p","Nearly everything that is done by ear needs it. To write down a tune, you need the tune to stay while you look for the pencil. To sing a second voice, you need the chord to stay while you look for your note. And you can only hear that a song has come home if home has been there all along."],
+["h","What wears a note down"],
+["p","Silence does less to a note than people expect. After several seconds of nothing, most of us can still say whether a second note is the same as the first. What really gets in the way is other notes. Put a handful of them in between, and the same question turns hard, even when you do your best to ignore them."],
+["mind","hd-note","same",{root:62,by:4,ph:21},"One D, four notes that do not matter, and the same D again"],
+["p","So the first exercise has nothing but silence in it, and the second has other notes. The way from the one to the other is most of the skill."],
+["h","The one that is no longer there"],
+["p","When two notes sound together and one of them stops, the ear goes along with the other. You would expect that, since it is the one that can still be heard. Do it the other way round. Stay with the note that has left, and the one that remains keeps it company."],
+["mind","hd-left","ok",{root:60,by:0,vo:1},"C stays and E leaves. Hear both of them for as long as the C lasts"],
+["p","It works with chords too. Hear a full chord, then only its root, and put the other notes back on top by yourself. When the chord returns you can tell whether it is still the same one."],
+["h","A note under everything"],
+["p","Most music has a note that stays in force long after it has stopped sounding, and usually it is the tonic. Tunes lean against it and come back to it. Keep it going underneath while the tune moves, and you always know where you are."],
+["mind","hd-tune","same",{root:48,by:2,ph:5,mn:0},"The low C stops early, and the tune goes on above it"],
+["how","If nothing stays","Hum the note. Hum it again more quietly, then so quietly that nobody beside you would hear it, and then only think it. It does not have to be a beautiful sound in there. It only has to be at the right height."],
+["h","Solid and hollow"],
+["p","In the pictures, solid blocks sound and hollow ones are left to you. While you listen and study, a switch beside the play button lets you hear the hollow ones as well. In the test they are silent, and if you miss one you can hear it filled in."],
+["q","A note sounds, and some seconds later another one. Which makes it harder to compare them, a longer silence or four other notes in between?","The other notes. They push a pitch out of your memory much faster than time does."],
+["q","Two notes sound and the upper one stops. Which one do you follow?","The upper one. The lower one is still there and can look after itself."],
+["go","hoGap","One note, and then nothing","Start with a single note"]];
+
+at("Hearing ahead").lesson=[
+["h","One note further"],
+["p","Holding a note is standing still. Now take a step while nothing sounds. There is a key, and a note in it. You go to the next note of the scale in your head, and after that the real one comes, and you compare. If you were there already, you know it before you have had time to think."],
+["mind","in-step","ok",{root:60,ph:9},"Two notes to set off with, two for you, and one to check yourself by"],
+["p","There is nothing new to learn for this. You know what the next note of a scale sounds like, or you could not hum one. What is new is trusting it, and leaving the instrument alone until afterwards."],
+["h","Reading without an instrument"],
+["p","Give the notes their numbers, and a tune can be written down for somebody to hear in their head. 1 is home, 5 is the steady one above it, and 7 is the one that wants to climb. People who look at a page of music and know how it goes do just this, with dots in place of numbers."],
+["mind","in-num","ok",{root:60,ph:12},"Only the first number sounds, and the last one to check"],
+["h","Adding a note"],
+["p","One note sounds, and you put another one above it, a 5th or a 3rd higher. That is how a second voice is found, and how a chord is built from its root without touching anything. The wide, steady intervals are the easiest to begin with. A 3rd needs more care, because one semitone decides between major and minor."],
+["h","More than one voice"],
+["p","Two notes can move at the same moment. The easiest case is one going up while the other goes down, because you cannot mistake them for each other. That is **contrary motion**. Add a third voice, and you hear one chord turn into the next, with every note staying where it is or moving one step."],
+["mind","in-two","ok",{root:60,by:7},"C falls to B while E climbs to F"],
+["h","Home, before it comes"],
+["p","A dominant chord tells you where it is going. Its 3rd lies a semitone below home and leans up, and its 7th leans down. Stop the music there, and the chord that is missing can nearly be heard. Let it arrive by itself."],
+["p","From there it is not far to whole rows of chords. Begin with the bass, which says the most, and let the rest fill itself in."],
+["mind","in-chord","ok",{root:60,by:0},"I vi IV V in C major. The first chord sounds, and so does the last"],
+["h","Away from the screen"],
+["how","Hear it first","Before you play something, hear it. Play one chord, stop it, hear the next one, and only then play that. If the two agree, go on. If they do not, listen to the difference and try again. It takes a minute, and on a bus it works without an instrument."],
+["q","You hear G7, and after that nothing. Which note are you waiting for, and what leads to it?","C. The B in G7 lies a semitone below it and leans that way."],
+["q","Is it cheating to hum?","At first it helps, so do. Later on try without, because the point is to have the note before anything makes a sound."],
+["go","inStep","Two notes that nobody plays","Start with small steps"]];
 })();
 
 /* ================================ LESSONS =============================== */
@@ -3445,8 +4022,12 @@ const LESSONS={
 ["phr","C4 D4 E4 G4 E4:2 | D4 E4 F4 A4 F4:2","A sequence: the same shape, one step higher"],
 ["phr","C4 D4 E4 G4 D4:2 | C4 D4 E4 D4 C4:2","The same beginning with a new ending"],
 ["p","A sequence stays inside the scale, so the shape is kept while the exact distances shift a little. In the first picture C to D is a tone and so is D to E, but one step higher D to E is a tone and E to F only a semitone. Your ear accepts it as the same tune all the same."],
+["h","Carrying a pattern on"],
+["p","Take a shape of three or four notes and put it on every degree of the scale, one after the other. Players practise this way for a good reason: the scale stops being a row of notes and turns into something you can build with. And the ear learns that 1 3 2 and 2 4 3 are one idea in two places."],
+["phr","C4 E4 D4:2 D4 F4 E4:2 E4 G4 F4:2","1 3 2, then 2 4 3, then 3 5 4"],
+["how","On your instrument","Choose a shape, play it on the 1st degree, and then on the 2nd, the 3rd and so on up to the octave, without stopping to work anything out. Then come down the same way. Any shape will do, so make up your own as soon as this one runs by itself."],
 ["h","What to listen for in the exercises"],
-["p","Three of the four ask you to play a short tune back: first in steps, then along the notes of a chord, then with both mixed. The first key is marked, so what is left for you is the shape. The other one plays two phrases and asks what the second did with the first."],
+["p","Three of the five ask you to play a short tune back: first in steps, then along the notes of a chord, then with both mixed. The first key is marked, so what is left for you is the shape. Another plays two phrases and asks what the second did with the first. In the last one you hear a pattern on two degrees of the scale, and the third is yours."],
 ["q","In C major, is A up to C a step or a leap?","A leap. The next note of the scale above A is B, and the tune has jumped over it."],
 ["q","One phrase goes C E D and the next goes D F E. What is that called?","A sequence. A leap up and a step back both times, and the second starts one note higher."],
 ["q","You have the first three notes of a tune and lose the rest. What is the most useful thing to catch next time round?","The outline: where the top is, and where it ends. Once both ends are known, there is very little room left for the notes in between."]
@@ -3617,6 +4198,13 @@ const LESSONS={
 ["cp",[["Minor chord second","I:C vi:Am IV:F V:G"],["Minor chord third","I:C V:G vi:Am IV:F"],["Minor chord first","vi:Am IV:F I:C V:G"],["No minor chord","I:C IV:F V:G I:C"]],"Four loops in C major. Tap a chord, or play the row"],
 ["p","Minor keys have loops of their own. Natural minor has no leading note, so a loop such as i ♭VI ♭III ♭VII never insists on ending and can go round all evening. As soon as a major V appears the leading note is back, and so is the pull."],
 ["cp",[["All from natural minor","i:Am ♭VI:F ♭III:C ♭VII:G",{T:57}],["With a major V","i:Am iv:Dm V:E i:Am",{T:57}]],"Two loops in A minor"],
+["h","What stays when a chord changes"],
+["p","Two chords can have two notes in common, or one, or none. C and A minor share C and E. A minor and D minor share only the A. D minor and C share nothing. Leave what is shared where it is, take every other note to the nearest place in the new chord, and the chords seem to grow out of each other. This is called **voice leading**, and you can hear it without knowing a single name: the more that stays, the smoother it sounds."],
+["st",[["C","C4 E4 G4"],["Am","C4 E4 A4*"],["Dm","D4* F4* A4"],["C","C4* E4* G4*"]],"One note moves, then two, then all three"],
+["h","Chains"],
+["p","A loop goes round on a few chords. A chain makes one move, and then the same move again from where it has arrived. Fall a 5th each time and you come through every chord of the key and home. Go down a 4th, up a step and down a 4th again, and you have a row that a great many songs are built on. Fall in 3rds, and every chord keeps two notes of the one before it."],
+["cp",[["Falls in 5ths","I:C IV:F vii\u00b0:Bdim iii:Em vi:Am ii:Dm V:G I:C"],["Down a 4th, up a step","I:C V:G vi:Am iii:Em IV:F I:C"],["Falls in 3rds","I:C vi:Am IV:F ii:Dm vii\u00b0:Bdim V:G"]],"Three chains in C major"],
+["p","Listen for the move and let the names go by. After three chords you know how it carries on."],
 ["h","ii V I"],
 ["p","Set up, pull, home: three chords, with the root falling a 5th each time. In C major that is Dm7, G7 and Cmaj7, and there is a thread running through them. The 7th of each chord falls by a semitone and becomes the 3rd of the next."],
 ["st",[["Dm7","D3 F3 A3 C4*"],["G7","D3 F3* G3 B3*"],["Cmaj7","C3 E3* G3 B3"]],"C falls to B, then F falls to E"],
@@ -3799,8 +4387,8 @@ const GLOSSARY=[
 ["Cadence","How a phrase ends. Perfect is V to I and plagal is IV to I. A half cadence stops on V, and is also called imperfect. A deceptive one goes from V to vi, and is also called interrupted.",{f:"(?:(?:perfect|plagal|half|imperfect|deceptive|interrupted|amen) )?cadences?",s:"How a phrase ends. V to I is a perfect cadence and IV to I a plagal one. Stopping on V is a half cadence, and going from V to vi is a deceptive one."}],
 ["Progression","A sequence of chords.",{f:"(?:chord )?progressions?"}],
 ["Root motion","How far the bass moves between two chords, ignoring their quality. Down a 5th is the strongest.",{f:"root motions?"}],
-["Voice leading","How each individual note moves from one chord to the next. The goal is for each voice to move as little as possible, and two rules cover most of it: the leading note rises to the tonic, and 7ths fall to 3rds.",{f:"voice[- ]leading",s:"How each note of one chord moves to the next. As a rule, every voice moves as little as it can.",at:["Movement", "there is a thread running through them"]}],
-["Common tone","A note shared by two consecutive chords. Keeping it in the same voice is the first principle of voice leading.",{f:"common tones?"}],
+["Voice leading","How each individual note moves from one chord to the next. The goal is for each voice to move as little as possible, and two rules cover most of it: the leading note rises to the tonic, and 7ths fall to 3rds.",{f:"voice[- ]leading",b:"voice leading",s:"How each note of one chord moves to the next. As a rule, every voice moves as little as it can."}],
+["Common tone","A note shared by two consecutive chords. Keeping it in the same voice is the first principle of voice leading.",{f:"common (?:tones?|notes?)",at:["Movement", "Two chords can have two notes in common"]}],
 ["Modal interchange","Borrowing a chord from the parallel minor without leaving the major key. Also called a borrowed chord.",{f:"modal interchange"}],
 ["Secondary dominant","A dominant 7th aimed at a chord other than the tonic. The word for what it does is tonicize: it makes the target briefly feel like home.",{f:"secondary dominants?|secondaries"}],
 ["Tonicize","To make a chord temporarily sound like the tonic by approaching it with its own dominant, without properly changing key.",{f:"tonici[sz](?:e|es|ed|ing|ation)",at:["Leaving the key", "V pulls to I. Any other chord"]}],
@@ -3888,7 +4476,7 @@ const GLOSSARY=[
 ["Tone colour","What makes one note sound different on two instruments: the mixture of overtones in it. Also called timbre.",{f:"tone colours?|timbre|change of tone"}],
 ["Boost and cut","Turning part of the range up, and turning it down.",{f:"boost(?:s|ed)?|cuts?",b:"boost|cut",nb:"(?:each way of|breath, and|triplet|snare|chord|dim7) $|^$",na:"^ (?:into|it|through|up|the beat)"}],
 ["Bell, shelf and pass filter","The shapes an EQ can take. A bell changes one region, a shelf everything above a point or below it. A high-pass removes the lows, and a low-pass the highs.",{f:"bells?(?: boosts?| cuts?)?|shel(?:f|ves)|(?:high|low)-pass(?: filters?)?|pass filters?",b:"bell|shelf|high-pass|low-pass"}],
-["Key","The home note a piece is built around, together with the scale that belongs to it. In C major, home is C and the notes are those of the C major scale.",{f:"(?:major|minor|sharp|flat|new|old|home) keys?|(?:sharp|flat)-side keys|keys?",at:["Groundwork", "Start from C and run the formula"],nb:"(?:white|black|marked|adjacent|touch a|one|is|three|to the|connected|first|Before you touch a) $",na:"^(?: on a piano| to the (?:right|left)| in between| down|, counting| of a piano| step)"}],
+["Key","The home note a piece is built around, together with the scale that belongs to it. In C major, home is C and the notes are those of the C major scale.",{f:"(?:major|minor|sharp|flat|new|old|home) keys?|(?:sharp|flat)-side keys|keys?",at:["Groundwork", "Start from C and run the formula"],nb:"(?:white|black|marked|adjacent|touch a|[Oo]ne|is|three|to the|connected|first|Before you touch a) $",na:"^(?: on a piano| to the (?:right|left)| in between| down|, counting| of a piano| step)"}],
 ["Unison","Two notes at exactly the same pitch. Counted as an interval it is a 1st, with no semitones in it.",{f:"unisons?",at:["Groundwork", "the unison, the 4th, the 5th and the octave"]}],
 ["Pitch","How high or low a note sounds.",{f:"pitch(?:es)?",at:["Groundwork", "moving to the right raises the pitch"]}],
 ["Chromatic","Moving by semitones, or using notes from outside the key. The chromatic scale is all twelve notes in a row.",{f:"chromatic(?:ally|s)?(?: scales?| notes?)?"}],
@@ -3980,6 +4568,9 @@ const GLOSSARY=[
 ["Transpose","To move every note by the same interval. The music keeps its shape and changes its key.",{f:"transpos(?:e|es|ed|ing)(?! instrument)"}],
 ["Transposing instrument","An instrument that does not sound as its part reads. A trumpet in B flat sounds a major 2nd lower, and a horn in F a 5th lower.",{f:"transposing instruments?"}],
 ["Concert pitch","The name of a note by how it sounds, whatever the part of a transposing instrument calls it.",{f:"concert pitch"}],
+["Inner hearing","Hearing music in your head while nothing sounds: a note that has just stopped, or one that is still to come. Also called audiation.",{f:"inner hearing|audiation",b:"inner hearing"}],
+["Contrary motion","Two lines moving at the same time in opposite directions, one up and the other down.",{f:"contrary motion",b:"contrary motion"}],
+["Root position","A chord with its root as the lowest note.",{f:"root position",at:["Inside one key", "With the root at the bottom the chord is in root position"]}],
 ["6/9 chord","A major chord with the 6th and the 9th added. Its five notes are those of the major pentatonic scale.",{f:"6/9(?: chords?)?",at:["Chords on the circle", "and a 6/9 is five notes in a row"]}]
 ];
 
@@ -4104,7 +4695,7 @@ function windowFor(d){const k=d.kind;
  if(k==="keyq"||k==="minq")return [48,72];
  if(k==="spell")return d.dir==="down"?[48,71]:[60,83];
  if(k==="spellch")return [60,83];
- if(k==="echo")return [60,74];
+ if(k==="echo")return d.carry?[57,76]:[60,74];
  if(k==="topnote")return [48,83];
  return [31,83];}
 
@@ -4122,6 +4713,7 @@ function picKind(d){const k=d.kind;
  if(k==="verbamt"||k==="verblen")return "room";
  if(k==="panpos")return "pan";
  if(k==="near")return "ring";
+ if(isMind(d))return "mind";
  return "keys";}
 /* A keyboard only shows what is sounding, so it may be watched while listening.
    Every other picture says outright what the answer is: the curve, the meter,
@@ -4132,6 +4724,7 @@ function givesAway(d){return ["keys","echo","chords"].indexOf(picKind(d))<0;}
 function picHTML(d,q,show,o){o=o||{};const kind=picKind(d),w=windowFor(d),plan=q?q.plan:{};
  const kb=function(lit){return keysHTML(w[0],w[1],lit,{live:o.live!==false,names:o.names});};
  if(kind==="keys")return kb(show?litFrom(plan,o.full):{});
+ if(kind==="mind")return sceneHTML(q||o.q,show,o);
  if(kind==="echo")return echoPic(d,o.q||q,show,o,kb);
  if(kind==="roll")return rollHTML(show?q:null);
  if(kind==="level")return levelHTML(show?q:null);
@@ -4443,7 +5036,7 @@ window.addEventListener("resize",closePop);
    blocks are what that chapter is about. A picture is a list of blocks
    [from, pitch, length, kind], 16 units wide, with a number of rows of its own.
    Kind 0 is plain, 1 is the subject, 2 is the note everything is heard
-   against. */
+   against, and 3 is hollow: it does not sound. */
 const CLIPS=(function(){
  const stair=function(rows,k,x0,dx,w){return rows.map(function(r,i){return [x0+i*dx,r,w,k(i,r)];});};
  const stack=function(x,rows,w,k){return rows.map(function(r,i){return [x,r,w,k(i,r)];});};
@@ -4458,12 +5051,18 @@ const CLIPS=(function(){
  "Intervals on the circle":{ring:[1,2,3,4,6].map(function(n){return{on:[0,n],hand:n};}),th:3},
  "Chords on the circle":{ring:[[0,1,4],[0,1,9],[0,1,4,10],[0,4,8],[0,3,6,9]].map(function(l){return{on:l,poly:1};}),th:2},
  "By heart":{sq:1},
+ /* three voices on the shortest way; the bright ones have just moved */
+ "Inside one key":{r:14,b:flat([[0,4,7],[0,4,9],[0,5,9],[2,5,9],[2,7,11]].map(function(v,j,a){return stack(.8+j*2.95,v,2.65,function(i,r){return j&&a[j-1].indexOf(r)<0?1:0;});}))},
+ "Chords from outside":{ring:[[0],[0,11],[0,11,10],[0,11,10,9],[0,11,10,9,8]].map(function(l){return{on:l};}),th:4},
  "Minor scales":{r:13,b:stair([0,2,3,5,7,8,10,12],function(){return 0;},.8,1.84,1.6).concat([[10,9,1.6,1],[11.84,11,1.6,1]])},
  "Naming the notes":{r:3,b:[[.8,0,4.4,0,"C"],[5.8,1,4.4,1,"E"],[10.8,2,4.4,0,"G"]]},
  "Major and minor":{r:9,b:flat([stack(1.2,[0,4,7],6,function(i){return i===1?1:0;}),stack(8.8,[0,3,7],6,function(i){return i===1?1:0;})])},
  "Intervals inside a key":{r:13,b:flat([stack(.8,[0,4,7],3.6,function(){return 0;}),[[5.4,2,3.2,1],[9,9,6.2,1]]])},
  /* a phrase, and then the same phrase handed back */
  "Melody":{r:9,b:flat([0,1].map(function(k){return [[0,3,1.25],[1.4,4,1.25],[2.8,6,1.25],[4.2,1,2.6]].map(function(n){return [.8+k*7.6+n[0],n[1]+.5,n[2],k];});}))},
+ /* a note, the time it is only kept in mind, and the same note again */
+ "Holding a sound":{r:7,b:[[.8,3,3,0],[4.4,3,1.6,3],[6.4,3,1.6,3],[8.4,3,1.6,3],[10.4,3,1.6,3],[12.4,3,2.8,1]]},
+ "Hearing ahead":{r:9,b:[[.8,2,1.9,0],[3.050,3,1.9,0],[5.300,4,1.9,3],[7.550,5,1.9,3],[9.800,4,1.9,3],[12.050,6,3.1,1]]},
  "The stable intervals":{r:13,b:flat([[0,5],[0,7],[0,12]].map(function(p,j){return [[.9+j*5,p[0],4.2,0],[.9+j*5,p[1],4.2,1]];}))},
  "Tension, and the bass note":{r:17,b:flat([[0,4,7],[4,7,12],[7,12,16]].map(function(v,j){return stack(.9+j*5,v,4.2,function(i){return i?0:1;});}))},
  "Sevenths":{r:13,b:flat([[0,4,7,11],[0,4,7,10],[0,3,7,10]].map(function(v,j){return stack(.9+j*5,v,4.2,function(i){return i===3?1:0;});}))},
@@ -4604,6 +5203,10 @@ function pulseCards(){return [["The same note twice",0],["Two pulses a second",2
   return lineCard(x[0],function(t){return Math.sin(2*Math.PI*26*t)*Math.abs(Math.cos(Math.PI*x[1]*t));},520,
    {tones:[{m:69,t:0,d:3.2,v:.16},{m:69,t:0,d:3.2,v:.16,cents:1200*Math.log2((440+x[1])/440)}]},3.2);});}
 
+/* A question of an exercise as a picture, with its names. It can be heard the way
+   the test plays it, or with everything sounding. */
+function mindFig(b){const q=buildQuestion(DECKBY[b[1]],b[2],Object.assign({plain:1},b[3])),on=[];return{h:tamed(sceneHTML(q,true),on),quiet:q.plan,full:q.full,on:on};}
+
 /* Circles in a lesson: the whole ring, where every note plays something, or two
    or three small ones side by side, each of which plays as one. */
 function wheelFig(list){return '<div class="whs n'+list.length+'">'+list.map(function(z){const id=[];for(let p=0;p<12;p++)id[p]=++LITN;const dl=function(p){return ' data-l="'+id[p]+'"';},
@@ -4619,6 +5222,9 @@ function wheelFig(list){return '<div class="whs n'+list.length+'">'+list.map(fun
   o={lit:L,poly:pl.slice().sort(function(a,b){return a-b;}),cross:z.c==="dom7"?[pl[1],pl[3]]:z.c==="m7b5"?[pl[0],pl[2]]:null,label:function(p){return nm[p]||RNAME[p];},t:q.nm};}
  else if(z.blk!==undefined){const q=REL.sc.f(z.blk),L={};q.on.forEach(function(pc){L[placeOf(pc)]={c:pc===q.root?"r":"y"};});plan=q.plan;plan.tones.forEach(function(e){on.push([id[placeOf(e.pc)],e.t,e.d]);});
   o={lit:L,label:function(p){return q.names[CIRC[p]]||RNAME[p];},t:z.t};}
+ else if(z.pth){const L={},n=z.pth.length,T=z.pth[0]+(z.pth[0]>5?48:60),ab=z.pth[n-1]===z.pth[0];z.pth.forEach(function(pc,i){const p=placeOf(pc);if(!L[p])L[p]={c:i?"y":"r",no:i+1};on.push([id[p],i*.72,i===n-1?1.5:.66]);});
+  const ch=z.pth.map(function(pc,i){const d=pc12(pc-z.pth[0]);return [d,ab?TQ[MAJOFF.indexOf(d)]:"maj"];});plan={tones:chordTones(lead(T,ch,0),z.pth.map(function(x,i){return i*.72;}),z.pth.map(function(x,i){return i===n-1?1.7:.72;}),.12)};
+  o={lit:L,path:z.pth.map(placeOf),label:function(p){return !ab&&p===6?"G\u266d":RNAME[p];},t:z.t};}
  else{const pc=z.arc[0],to=pc12(pc+z.arc[1]*7),keys=z.arc[1]===3,p0=placeOf(pc),p1=placeOf(to),L={};L[p0]={c:"r"};L[p1]={c:"y"};
   plan=keys?{tones:triadPlan(pc,0).concat(triadPlan(to,1,.8))}:pairQ(HOUR[z.arc[1]],pc,true).plan;on=keys?[[id[p0],0,.75],[id[p1],.8,1.4]]:[[id[p0],0,.9],[id[p1],.36,1.4]];
   o={lit:L,arc:[p0,z.arc[1]],label:function(p){return RNAME[p];},t:z.t};}
@@ -4663,7 +5269,7 @@ function tableFig(o){return '<div class="tb" style="--w:'+o.w+'"><div class="tbh
    Newer fields sit beside them: h is the last eight results as 1s and 0s, t a
    running average of the seconds taken to answer. */
 const KEY="bed-ear-trainer-v2";
-const BUILD="p66";               /* shown in Settings; bump when the file changes */
+const BUILD="p67";               /* shown in Settings; bump when the file changes */
 let S={stats:{},manual:{},started:{},pick:{},own:{},passed:{},runs:{},set:{},
  totalCorrect:0,sessions:0,vizPractice:1};
 let saveFailed=false;
@@ -4969,11 +5575,11 @@ function allHTML(){
  let h='<div class="page">'+topBar("Exercises",{home:1})+navBar()+
   '<p class="lead">Every exercise on its own, outside the course order. Easiest first in each group. What you do here counts in the course too.</p><div class="groups">';
  GROUPS.forEach(function(g){const ds=DECKS.filter(function(d){return d.g===g;}).slice().sort(function(a,b){return g==="Keys"?COURSEAT[a.id]-COURSEAT[b.id]:a.tier-b.tier;});
-  if(ds.length)h+='<section><h2>'+g+'</h2>'+ds.map(deckRow).join("")+(g==="The circle"?toolRow("round"):"")+'</section>';});
+  if(ds.length)h+='<section><h2>'+g+'</h2>'+ds.map(deckRow).join("")+(g==="The circle"?toolRow("round"):g==="Chords that move"?toolRow("onekey"):"")+'</section>';});
  return h+'</div></div>';}
 
 /* ------------------------------ a chapter to read ----------------------- */
-const FIGKINDS=["kbd","cof","wh","accord","stave","phr","st","cp","br","rt","bt","eq","wv","pl","mp","ln","tb"];
+const FIGKINDS=["mind","kbd","cof","wh","accord","stave","phr","st","cp","br","rt","bt","eq","wv","pl","mp","ln","tb"];
 function figHome(kind){for(let i=0;i<STAGES.length;i++){const ls=STAGES[i].lesson;if(!ls)continue;let f=0;
   for(let j=0;j<ls.length;j++){if(FIGKINDS.indexOf(ls[j][0])<0)continue;f++;if(ls[j][0]===kind)return{ch:i+1,fig:f,stage:STAGES[i].n};}}
  return null;}
@@ -5009,6 +5615,7 @@ function lessonBlocks(ls,ch){let h="",fig=0,hn=0,seen={};FIGS=[];LITN=0;
   else if(k==="pl")h+=all(cardFig(pulseCards()),b[1]);
   else if(k==="ln")h+=all(leanFig(),b[1]);
   else if(k==="wh")h+=all(wheelFig(b[1]),b[2]);
+  else if(k==="mind"){const M=mindFig(b);fig++;h+='<div class="fig mindfig"'+id+'>'+M.h+'</div><p class="figcap">'+bead(plays(M.quiet,M.on),b[4])+'<span>Figure '+ch+'.'+fig+', '+tx(b[4])+'</span></p><button class="figfull" data-full="1"'+plays(M.full,M.on)+'>'+ICON.play+'The same with the silent part filled in</button>';}
   else if(k==="tool")h+=toolHTML(b[1]);
   else if(k==="accord")h+=accOrderHTML()+cap(b[1]);
   else if(k==="stave")h+=staveSVG(b[1],b[2])+cap(b[4]);
@@ -5029,7 +5636,7 @@ function subj(){if(V.stepId){const s=STEPBY[V.stepId];return{step:s,deck:stepDec
  const d=DECKBY[V.deckId];return{step:null,deck:d,id:"deck:"+d.id,t:d.name,l:d.l||"",w:d.w||""};}
 /* A slider for how fast things play, on kinds of question where that means
    something. It never changes a tempo question, where speed is the answer. */
-function hasSpeed(d){return ["chord","inv","voicing","tune","tempo","eqband","eqtype","eqq","verbamt","verblen","panpos","topnote","toneword","level","delay","wave","phase"].indexOf(d.kind)<0&&!(d.kind==="interval"&&d.dir==="harm");}
+function hasSpeed(d){return ["chord","inv","voicing","tune","tempo","eqband","eqtype","eqq","verbamt","verblen","panpos","topnote","toneword","level","delay","wave","phase"].indexOf(d.kind)<0&&!isMind(d)&&!(d.kind==="interval"&&d.dir==="harm");}
 function canSplit(d){return d.kind==="chord"||d.kind==="inv"||d.kind==="voicing"||d.kind==="topnote"||(d.kind==="interval"&&d.dir==="harm");}
 function speed(){return Math.min(150,Math.max(50,S.set.speed||100));}
 function rateFor(d){return hasSpeed(d)?speed()/100:1;}
@@ -5053,17 +5660,18 @@ const DEGNUM={ra:"\u266d2",re:"2",me:"\u266d3",mi:"3",fa:"4",fi:"\u266f4",sol:"5
    described against it. */
 const REFSCALE=["ion","mm","hm","majp","aeo","wt"];
 /* Kinds with more than one example of the same answer. */
-const VARIED=["echo","topnote","line","phrase2","bassline","reharm","eqtype","eqq"];
+const VARIED=["echo","topnote","line","phrase2","bassline","reharm","eqtype","eqq"].concat(MIND);
 const ROOTSPAN={eqband:[57,62],eqtype:[57,62],eqq:[57,62],echo:[60,65],topnote:[48,59],line:[55,62],phrase2:[59,65],bassline:[52,61],reharm:[53,60]};
-function example(L){return{ph:1+L.v*37,c:L.v,w:L.v,mn:L.v%2,top:L.v%3,fi:L.v%4};}
-function listenRoot(d,not){const ok=easyRoots(d),span=ROOTSPAN[d.kind],lo=span?span[0]:50,hi=span?span[1]:(d.kind==="voicing"||d.id==="ext-q")?60:d.kind==="tune"?64:61;
+function example(L){return{ph:1+L.v*37,c:L.v,w:L.v,mn:L.v%2,top:L.v%3,fi:L.v%4,by:L.v,vo:L.v%3,dn:L.v%2};}
+function listenRoot(d,not){const ok=easyRoots(d),span=d.span||ROOTSPAN[d.kind],lo=span?span[0]:50,hi=span?span[1]:(d.kind==="voicing"||d.id==="ext-q")?60:d.kind==="tune"?64:61;
  const pool=[];for(let m=lo;m<=hi;m++)if(ok.indexOf(pc12(m))>-1&&m!==not)pool.push(m);
  return pool.length?rnd(pool):52;}
 function isEQ(d){return ["eqband","eqtype","eqq"].indexOf(d.kind)>-1;}
 function movable(d){return isEQ(d)||(["keyq","minq","dint","spell","spellch"].indexOf(d.kind)<0&&["beats","form","eq","room","pan","level","gap","wave","sides"].indexOf(picKind(d))<0);}
 function initListen(){const d=subj().deck;let k=null;if(isFact(d)){V.L={tab:0,rel:0,pc:0,n:1};return;}
  if(d.kind==="scale"){const m=REFSCALE.filter(function(x){return optByKey(d.opts,x);});k=m.length?m[0]:d.opts[0].k;}
- V.L={k:k,key:0,form:d.forms?d.forms[0]:null,root:listenRoot(d),dir:"up",what:null,i:null,cad:false,rt:0,v:0,drone:false,up:1};}
+ V.L={k:k,key:0,form:d.forms?d.forms[0]:null,root:listenRoot(d),dir:"up",what:null,i:null,cad:false,rt:0,v:0,drone:false,up:1,all:true};
+ if(isMind(d)){V.L.k=d.opts[0].k;V.L.what="opt";}}
 /* The scale behind a step, where it has one. */
 function scaleOf(d,L){const k=d.kind;
  if(k==="keyq"||k==="dint"){const K=keyById(d.keys[L.key]);
@@ -5106,7 +5714,8 @@ function listenNow(s){const d=s.deck,L=V.L,sc=scaleOf(d,L),w=L.what;
   const t=[{m:sc.root,n:sc.names[0],t:0,d:1.1,v:.18},{m:sc.root+o.s,n:n,t:.9,d:1.8,v:.23,hl:1}];
   return{plan:{tones:t},q:{plan:{tones:t}},t:optName(o),s:sc.names[0]+" up to "+n,d:DESC["iv:"+o.k]||""};}
  const q=buildQuestion(d,L.k,Object.assign({plain:1,root:L.root,key:L.key,up:L.up},VARIED.indexOf(d.kind)>-1?example(L):{})),o=optByKey(d.opts,L.k);
- return{plan:q.plan,q:q,t:(d.kind==="tempo"?o.n+" bpm":q.label),s:d.kind==="tempo"?"played at "+q.label:q.say,d:DESC[descPrefix(d)+":"+o.k]||""};}
+ if(q.third)q.plan=q.full;
+ return{plan:isMind(d)&&L.all?q.full:q.plan,q:q,t:(d.kind==="tempo"?o.n+" bpm":q.label),s:d.kind==="tempo"?"played at "+q.label:q.say,d:DESC[descPrefix(d)+":"+o.k]||""};}
 
 /* The naming steps have nothing to recognise by ear, so listening there is the
    table the answers are worked out from, spelled from any note you choose. */
@@ -5139,7 +5748,7 @@ function optGrid(d,act,on,o){o=o||{};
 function capHTML(now,hint){return '<div class="cap" id="cap">'+(now?'<b>'+esc(now.t)+'</b><span>'+esc(now.s||"")+'</span>':'<span>'+tx(hint||"")+'</span>')+'</div>';}
 function listenHTML(s){const d=s.deck,L=V.L,sc=scaleOf(d,L),now=listenNow(s),kind=picKind(d),seen={};
  const isKey=d.kind==="keyq"||d.kind==="minq",naming=d.kind==="spell"||d.kind==="spellch";
- let h='<div class="body listen"><div class="look"><div class="pic" id="pic">'+picHTML(d,now?now.q:null,!!now,{names:1,tap:1})+'</div>'+halvesHTML(d)+
+ let h='<div class="body listen"><div class="look"><div class="pic" id="pic">'+picHTML(d,now?now.q:null,!!now,{names:1,tap:1,loud:L.all})+'</div>'+halvesHTML(d)+
   capHTML(L.what||d.kind==="scale"?now:null,naming?"Choose a note, then tap a line to hear it.":isKey?"Tap a degree or a chord to hear it.":"Tap a sound to hear it.")+'</div><div class="side"><div class="sa">';
  if(d.keys&&d.keys.length>1)h+='<div class="pills">'+d.keys.map(function(k,i){const K=d.kind==="minq"?minById(k):keyById(k);
    return '<button data-act="lkey" data-id="'+i+'" aria-pressed="'+(i===L.key)+'">'+K.n+(d.kind==="minq"?"m":"")+'</button>';}).join("")+'</div>';
@@ -5157,6 +5766,7 @@ function listenHTML(s){const d=s.deck,L=V.L,sc=scaleOf(d,L),now=listenNow(s),kin
     here to hear, marked as the outsiders they are */
   const outs=d.kind==="degree"?d.opts.filter(function(o){return sc.off.indexOf(o.s)<0;}).map(function(o){return o.k;}):null;
   if(d.kind==="eqband")h+=seg([["1","Boost"],["0","Cut"]],String(L.up),"lup");
+  if(isMind(d))h+='<p class="soft gap">'+showsW(d)+'</p>';
   h+=optGrid(d,"lopt",L.what==="opt"||d.kind==="scale"?L.k:null,{out:outs});
   if(outs)h+='<p class="soft gap">The dimmed ones sit between the steps of the scale. The test asks for those too.</p>';
   if(d.kind==="scale")h+='<div class="degs" style="--d:'+(sc.labs.length>8?Math.ceil(sc.labs.length/2):sc.labs.length)+'">'+sc.labs.map(function(l,i){return '<button data-act="ldeg" data-id="'+i+'" aria-pressed="'+(L.what==="deg"&&L.i===i)+'">'+l+'</button>';}).join("")+'</div>';
@@ -5165,17 +5775,18 @@ function listenHTML(s){const d=s.deck,L=V.L,sc=scaleOf(d,L),now=listenNow(s),kin
  h+='</div><div class="sb">';
  if(now&&now.d)h+='<p class="about">'+tw(now.d,seen)+'</p>';
  if(s.w)h+='<p class="about step"><b>'+tw(s.l,seen)+'</b> '+tw(s.w,seen)+'</p>';
+ if(kind==="mind")h+='<p class="about">'+(LOUDW[d.kind]?"Once with everything in it, and then the way the test plays it.":"With everything sounding you hear how it should go. With the switch off, the silent part is yours.")+'</p>';
  if(!naming&&["keys","chords","roll","echo"].indexOf(kind)>-1)h+='<p class="about">Sing or hum along if you can. Producing a note settles it faster than hearing it does.</p>';
  h+='<div class="endrow">'+btn("plain","tab","Next: study it",' data-k="study"')+(s.step&&STAGES[s.step.stage].lesson?btn("plain dim","read","Read the chapter",' data-id="'+s.step.stage+'"'):"")+btn("plain dim","glossary","Glossary")+'</div></div></div></div>';
  const left=sc?led("ldir","Up",L.dir==="up"&&L.what==="scale",' data-k="up"')+led("ldir","Down",L.dir==="down"&&L.what==="scale",' data-k="down"')
-  :canSplit(d)?led("one","One by one",V.one):"";
+  :canSplit(d)?led("one","One by one",V.one):isMind(d)?led("lall","Hear all of it",L.all):"";
  const right=movable(d)?btn("txt","newroot",VARIED.indexOf(d.kind)>-1?"Another":"New root"):"";
  return h+transport(left,right,d);}
 
 /* ------------------------------ study and test -------------------------- */
 function studyReady(s){const d=s.deck;if(isFact(d))return '<div class="body ready"><div class="intro"><h2>Study</h2><p>The questions of the test, with the circle in view to work them out from. No clock, and nothing is scored. Stay as long as you like.</p></div></div>'+transport("","",null,"start","Start studying");
  return '<div class="body ready"><div class="intro"><h2>Study</h2>'+
-  '<p>'+(givesAway(d)?"The picture shows what you heard as soon as you have named it, and nothing is scored.":"The keyboard shows each sound as it plays, and nothing is scored.")+' Stay as long as you like.</p>'+needs(d)+'</div></div>'+
+  '<p>'+(isMind(d)?"The questions of the test, with a switch that lets you hear all of it whenever you want to. Nothing is scored.":givesAway(d)?"The picture shows what you heard as soon as you have named it, and nothing is scored.":"The keyboard shows each sound as it plays, and nothing is scored.")+' Stay as long as you like.</p>'+needs(d)+'</div></div>'+
   transport("","",null,"start","Start studying");}
 /* What a phone's own speaker cannot do. */
 function needs(d){const t=isEQ(d)||d.kind==="toneword"?"Best on headphones. A phone\u2019s own speaker plays very little below about 300 Hz."
@@ -5232,7 +5843,8 @@ function lightHalves(q,only){[0,1].forEach(function(i){const n=document.getEleme
 /* What is being asked, for the kinds where the sound does not say so itself. */
 const ASKED={eqband:"Which band was changed?",eqtype:"Which filter was used?",eqq:"How wide is the change?",toneword:"What was done to the tone?",
  level:"How did the level change?",delay:"How late is the copy?",wave:"Which shape is it?",phase:"Where does it sit?",verbamt:"How much room?",verblen:"How long does the room ring?",panpos:"Where does it sit?",
- line:"Which way does the line go?",phrase2:"What does the second phrase do?",bassline:"What does the bass do?",reharm:"What changed the second time?",near:"How many steps apart are they?",cell:"Which parts of the beat are played?"};
+ line:"Which way does the line go?",phrase2:"What does the second phrase do?",bassline:"What does the bass do?",reharm:"What changed the second time?",near:"How many steps apart are they?",cell:"Which parts of the beat are played?",
+ hold:"Is the last note the same as the first?",left:"Is that the note that left?",gone:"Which note is missing?",behind:"What moved?",inner:"Is the last note the right one?",add:"Is that the note?",parts:"Did every note arrive?",home:"Is that home?",numer:"Is that the last chord?",stay:"How many notes moved?"};
 function runHTML(s){const r=V.run,d=r.deck,typed=isTyped(d);
  let h='<div class="pline"><span id="bar"></span></div><div class="body run'+(typed?" typing":"")+(isEcho(d)?" echo":"")+'">'+
   '<div class="look"><p class="prompt" id="prompt"></p>'+(PLAYHOW[d.kind]?'<div class="mode">'+led("playin","Answer by playing",V.playIn)+'</div>':"")+
@@ -5240,7 +5852,7 @@ function runHTML(s){const r=V.run,d=r.deck,typed=isTyped(d);
  if(typed)h+='<form class="typed" id="tform"><button type="button" class="keep acc" data-act="ins" data-k="\u266d" aria-label="Flat">\u266d</button><button type="button" class="keep acc" data-act="ins" data-k="\u266f" aria-label="Sharp">\u266f</button><input id="tin" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="type the note" aria-label="Your answer"><button class="keep" type="submit">Check</button></form><p class="soft" id="thint"></p><div id="tell"></div>';
  else h+='<div id="keys"></div>';
  h+='</div></div>';
- return h+transport(canSplit(d)?led("one","One by one",V.one):"",btn("txt keep","skip",'Skip',' id="skip"'),d,"play","Play again");}
+ return h+transport(canSplit(d)?led("one","One by one",V.one):isMind(d)&&r.study?led("all","Hear all of it",V.all):"",btn("txt keep","skip",'Skip',' id="skip"'),d,"play","Play again");}
 
 /* What the session came to, and what to do about it. */
 function doneHTML(s){const r=V.run,d=s.deck,step=s.step,st=step?stepStats(step):null,n=r.asked,ok=r.clean;
@@ -5335,14 +5947,16 @@ function glossaryHTML(){
 /* =============================== PROGRESS =============================== */
 function progressHTML(){const rows=[];
  DECKS.forEach(function(d){if(!isFact(d))d.opts.forEach(function(o){const s=S.stats[d.id+":"+o.k];if(s&&s.a>=3)rows.push({d:d,o:o,s:s,r:ratingFor(d,s)});});});
- const own=rows.filter(function(x){return x.r>=4;}).length,auto=rows.filter(function(x){return x.r===5;}).length,byHand=Object.keys(S.manual).filter(function(k){return S.manual[k]>0;}).length;
+ const own=rows.filter(function(x){return x.r>=4;}).length,auto=rows.filter(function(x){return x.r===5;}).length,byHand=Object.keys(S.manual).filter(function(k){return k[0]==="m"&&S.manual[k]>0;}).length;
  let h='<div class="page">'+topBar("Progress",{home:1})+navBar()+'<div class="cols even"><div class="c1">';
  TRACKS.forEach(function(t){const a=trackSteps(t),n=a.filter(stepDone).length;
   h+='<div class="tk"><span>'+t+'</span><b>'+n+' of '+a.length+'</b><i style="--p:'+(n/a.length*100)+'%"></i></div>';});
  const nd=nextDue(),due=dueSteps().length;
  h+='<p class="soft">'+(own?own+(own===1?" sound you can rely on":" sounds you can rely on")+(auto?", "+auto+" of them automatic: right, and quick.":"."):"Sounds appear here once they have had three answers.")+(daysPractised()?" You have practised on "+daysPractised()+(daysPractised()===1?" day.":" days."):"")+
   (nd?" "+(due?due+(due===1?" step is":" steps are")+" ready to come back.":"The next review is due "+inDays(S.passed[nd.id].due)+"."):"")+'</p>';
- const H=heartTotals();h+='<button class="sr hbtn" data-act="heart"><span>By heart<small>'+(H.k||H.w?H.k+" of "+thou(H.n)+" facts in the circle chapters":"Every fact in the circle chapters, as a square")+'</small></span>'+ICON.next+'</button>';
+ const H=heartTotals();h+='<button class="sr hbtn" data-act="heart"><span>By heart<small>'+(H.k||H.w?H.k+" of "+thou(H.n)+" facts in the Theory track":"Every fact in the Theory track, as a square")+'</small></span>'+ICON.next+'</button>';
+ const K=Object.keys(S.manual).filter(function(k){return k.slice(0,2)==="k:"&&S.manual[k]>0;}),kk=K.map(function(k){return k.split(":")[1];}).filter(function(x,i,a){return a.indexOf(x)===i;}).length;
+ h+='<button class="sr hbtn two" data-act="onekey"><span>One key<small>'+(K.length?K.length+(K.length===1?" drill":" drills")+" done, in "+kk+(kk===1?" key":" keys"):"Drills for your instrument, key by key")+'</small></span>'+ICON.next+'</button>';
  const work=rows.filter(function(x){return x.r<4;}).sort(function(a,b){return a.r-b.r||a.s.c/a.s.a-b.s.c/b.s.a;}).slice(0,14);
  if(work.length)h+='<h2>What to work on next</h2><div class="srs">'+work.map(function(x){return '<button class="sr" data-act="deck" data-id="'+x.d.id+'"><span>'+esc(optName(x.o))+'<small>'+tx(x.d.name)+'</small></span>'+dots(x.s)+'</button>';}).join("")+'</div>';
  h+='</div><div class="c2">';
@@ -5421,6 +6035,11 @@ function backupHTML(){const n=Object.keys(S.stats).filter(function(k){return k.i
 const WC=160,WR=121;
 function wat(p,r){const a=(p*30-90)*Math.PI/180;return [WC+r*Math.cos(a),WC+r*Math.sin(a)];}
 function wpt(p,r){const a=wat(p,r);return a[0].toFixed(1)+" "+a[1].toFixed(1);}
+/* Where the number of a place on a path goes: just inside the ring, on the side
+   that the lines of the path leave free. */
+function freeSide(path){const S=path.map(function(p){return wat(p,WR);}),far=function(q){let m=1e9;for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i],dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/l));
+   m=Math.min(m,Math.hypot(q[0]-a[0]-t*dx,q[1]-a[1]-t*dy));}return m;};
+ return function(p){const a=wat(p+.34,WR-32),b=wat(p-.34,WR-32);return far(a)<12&&far(b)>far(a)?b:a;};}
 /* label gives the name at a place, or nothing for a plain dot. lit says which
    places stand out, by class: r the root, y a note that belongs, s one that is
    given, w one still to be tapped, x a wrong one. arc is [place, steps], poly a
@@ -5436,13 +6055,14 @@ function wheelHTML(o){const lit=o.lit||{};let g='<circle class="wg" cx="160" cy=
  if(o.arc){const n=o.arc[1],s=n>0?1:-1,a=o.arc[0],r=WR-29.5,e=a+n-s*.27,big=Math.abs(n)>6?1:0,
    t=(e*30-90)*Math.PI/180,q=wat(e,r),tx1=-Math.sin(t)*s,ty1=Math.cos(t)*s,nx=Math.cos(t),ny=Math.sin(t),f=function(x,y){return (q[0]+x).toFixed(1)+" "+(q[1]+y).toFixed(1);};
   g+='<path class="wa" d="M'+wpt(a+s*.12,r)+'A'+r+' '+r+' 0 '+big+' '+(s>0?1:0)+' '+wpt(e,r)+'"/><path class="wh" d="M'+f(tx1*9,ty1*9)+'L'+f(nx*5.5,ny*5.5)+'L'+f(-nx*5.5,-ny*5.5)+'Z"/>';}
+ const side=o.path?freeSide(o.path):null;
  for(let p=0;p<12;p++){const x=wat(p,WR),L=lit[p],n=o.label?o.label(p):"",nm=String(n||""),two=nm.split(" ");
   const at=o.attr?o.attr(p):o.tap?' data-act="'+o.tap+'" data-p="'+p+'"':"";
   g+='<g class="wn'+(L?" "+L.c:"")+(nm?"":" bl")+'"'+(at?at+' role="button" tabindex="0" aria-label="'+esc(nm||"Place "+(p+1))+'"':"")+(L&&L.t?' data-t="'+L.t.join(" ")+'" data-d="'+L.d.join(" ")+'"':"")+'>'+
    (at?'<circle class="hit" cx="'+x[0].toFixed(1)+'" cy="'+x[1].toFixed(1)+'" r="31"/>':"")+'<circle class="nd" cx="'+x[0].toFixed(1)+'" cy="'+x[1].toFixed(1)+'" r="'+(nm||(L&&L.c!=="x")?21:5)+'"/>'+
    (nm?two.length>1?'<text class="w2" x="'+x[0].toFixed(1)+'" y="'+(x[1]-1.5).toFixed(1)+'">'+esc(two[0])+'</text><text class="w2" x="'+x[0].toFixed(1)+'" y="'+(x[1]+13).toFixed(1)+'">'+esc(two[1])+'</text>'
      :'<text x="'+x[0].toFixed(1)+'" y="'+(x[1]+7).toFixed(1)+'"'+(nm.length>3?' class="w4"':"")+'>'+esc(nm)+'</text>':"")+
-   (L&&L.no?'<text class="wo" x="'+wat(p,WR-31)[0].toFixed(1)+'" y="'+(wat(p,WR-31)[1]+4.5).toFixed(1)+'">'+L.no+'</text>':"")+'</g>';}
+   (L&&L.no?'<text class="wo" x="'+side(p)[0].toFixed(1)+'" y="'+(side(p)[1]+4.5).toFixed(1)+'">'+L.no+'</text>':"")+'</g>';}
  return '<div class="whl'+(o.cls?" "+o.cls:"")+'"><svg class="wheel" viewBox="0 0 320 320" role="'+(o.tap?"group":"img")+'" aria-label="'+esc(o.alt||"The circle of fifths")+'">'+g+'</svg>'+(o.mid?'<div class="wc">'+o.mid+'</div>':"")+'</div>';}
 /* The same with the relative minors inside, which is how chords of a key are
    seen. Here the places are M0 to M11 and m0 to m11. */
@@ -5506,17 +6126,17 @@ function factWheel(q,x){const told=x.told,o={cls:x.cls||"",time:x.time,run:x.run
   o.lit=L;return wheelHTML(o);}
  if(told){q.on.forEach(function(pc){const due=!x.done&&q.want.indexOf(pc)>-1&&got.indexOf(pc)<0;set(pc,due?"w":pc===q.root?"r":"y",due?null:tm(pc));});
   if(q.arc)o.arc=[placeOf(q.arc[0]),q.arc[1]];if(q.poly)o.poly=q.on.map(placeOf).sort(function(a,b){return a-b;});
-  if(q.path){o.path=q.on.map(placeOf);q.on.forEach(function(pc,i){L[placeOf(pc)].no=i+1;});}if(q.cross)o.cross=q.cross.map(placeOf);}
+  if(q.path){o.path=q.on.map(placeOf);q.on.forEach(function(pc,i){const z=L[placeOf(pc)];if(!z.no)z.no=i+1;});}if(q.cross)o.cross=q.cross.map(placeOf);}
  else{if(q.show||x.study){const shape=q.shape||(q.noroot&&x.study);
    q.from.forEach(function(pc,i){set(pc,shape&&!q.noroot?(pc===q.root?"r":"y"):q.show&&i?"y":"s");});
    if(shape&&q.poly)o.poly=q.from.map(placeOf).sort(function(a,b){return a-b;});
    if(!q.poly&&q.from.length>1&&q.arc)o.arc=[placeOf(q.arc[0]),q.arc[1]];}
   /* what has been found already stands on the circle, and the note it began on */
-  if(got.length&&q.surf==="keys"){if(!q.path)set(q.root,"r");got.forEach(function(pc){set(pc,pc===q.root?"r":"y");});}}
+  if(got.length&&q.surf==="keys"){if(!q.path&&!q.hid)set(q.root,"r");got.forEach(function(pc){set(pc,pc===q.root&&!q.hid?"r":"y");});}}
  if(x.bad!==null&&x.bad!==undefined&&q.surf==="ring")set(x.bad,"x");
  o.lit=L;o.label=told?function(p){return ringName(q,CIRC[p]);}
   :x.study?function(p){const pc=CIRC[p];return q.some?(q.some.indexOf(pc)>-1?ROOTS[pc].n:""):q.from.indexOf(pc)>-1||got.indexOf(pc)>-1?ringName(q,pc):ROOTS[pc].n;}
-  :function(p){const pc=CIRC[p];return got.length&&(got.indexOf(pc)>-1||(pc===q.root&&!q.path))?ringName(q,pc):"";};
+  :function(p){const pc=CIRC[p];return got.length&&(got.indexOf(pc)>-1||(pc===q.root&&!q.path&&!q.hid))?ringName(q,pc):"";};
  return wheelHTML(o);}
 function bigClass(t){const n=String(t).length;return n<=3?"":n<=8?' class="m"':n<=12?' class="s"':' class="t"';}
 function sentMid(q,told){const big=told&&q.big==="?"?q.label:q.big;if(q.shape||(told&&(q.poly||q.path)))return "";
@@ -5602,12 +6222,12 @@ function factNow(d){const L=V.L,T=relsIn(d),tab=T[Math.min(L.tab||0,T.length-1)]
 function factListen(s){const d=s.deck,L=V.L,N=factNow(d),q=N.q,seen={},two=q.surf==="ring2";
  const mid=q.poly||q.path?"":q.stave!==undefined||q.sig?'<span class="stv">'+staveMini(q.n)+'</span><b class="s">'+esc((q.mn?SIGMIN:SIGMAJ)[q.n]+(q.mn?" minor":" major"))+'</b>':N.k[0]==="f"||N.k==="at"||N.k==="wh"?'<b'+bigClass(N.k[0]==="f"?q.big:ringName(q,q.root))+'>'+esc(N.k[0]==="f"?q.big:ringName(q,q.root))+'</b>'
   :N.k[0]==="h"?'<span>'+esc(ringName(q,q.on[0])+" up to "+ringName(q,q.on[1]))+'</span><b class="m">'+esc(q.big)+'</b>':sentMid(q,true);
- const sig=q.sig,lab=sig?cap1(sigWords(q.n)):q.label,say=sig?(q.n?sigList(q.n).join("  "):"The plain letters"):q.poly&&N.k[0]==="c"?q.nm:q.say;
+ const sig=q.sig,lab=sig?cap1(sigWords(q.n)):q.lis||q.label,say=sig?(q.n?sigList(q.n).join("  "):"The plain letters"):q.poly&&N.k[0]==="c"?q.nm:q.say;
  const w=Object.assign({},q,{surf:two?"ring2":"none"});
  let h='<div class="body listen fct lis"><div class="look"><div class="whb" id="pic">'+factWheel(w,{told:1,done:1,tap:"wn",mid:mid})+'</div><div class="cap" id="cap"><b>'+esc(lab)+'</b><span>'+tx(cap2(say||""))+'</span></div></div><div class="side"><div class="sa">';
  if(N.T.length>1)h+=seg(N.T.map(function(x,i){return [String(i),x[0]];}),String(L.tab||0),"ltab");
  if(N.tab[1].length>1)h+='<div class="opts" style="--c:'+(N.tab[1].length<=2?2:N.tab[1].length===4?2:3)+';--cw:3">'+N.tab[1].map(function(k,i){const R=REL[k],iv=/^[hjtudn]/.test(k)&&optByKey(IV,k.slice(1));
-   return '<button data-act="lrel" data-id="'+i+'" aria-pressed="'+(i===(L.rel||0))+'">'+(iv&&iv.qw?'<small>'+iv.qw+'</small>'+iv.num:esc(R.n))+'</button>';}).join("")+'</div>';
+   return '<button data-act="lrel" data-id="'+i+'" aria-pressed="'+(i===(L.rel||0))+'">'+(iv&&iv.qw?'<small>'+iv.qw+'</small>'+iv.num:esc(R.s||R.n))+'</button>';}).join("")+'</div>';
  h+='<p class="soft">Tap any place on the circle to start from there.</p></div><div class="sb"><p class="about">'+tw(N.R.d,seen)+'</p>';
  if(s.w)h+='<p class="about step"><b>'+tw(s.l,seen)+'</b> '+tw(s.w,seen)+'</p>';
  h+='<div class="endrow">'+btn("plain","tab","Next: study it",' data-k="study"')+(s.step&&STAGES[s.step.stage].lesson?btn("plain dim","read","Read the chapter",' data-id="'+s.step.stage+'"'):"")+btn("plain dim","glossary","Glossary")+'</div></div></div></div>';
@@ -5651,8 +6271,11 @@ function factReady(s){const d=s.deck,step=s.step,st=step?stepStats(step):null,ru
  const lab=run?"Carry on from "+run.got+" of "+run.target:"Start";
  return h+'</div><footer class="tp"><div class="tprow"><div class="tl"></div><button class="play" id="play" data-act="start" aria-label="'+lab+'">'+ICON.play+'</button><div class="tr"><span class="lab">'+lab+'</span></div></div></footer>';}
 function factSample(d){const o=d.opts[0],q=factQ(o.x||o.k);q.answer=o.k;return q;}
+/* A fact as an example in a list. Where it holds in every key it is shown in C, so
+   that what is written and what is heard are the same. */
+function factShow(x){return factQ(x,x.indexOf(":")<0?0:undefined);}
 /* The facts a session showed to be shaky, with their answers. */
-function shakyRows(d,ks){return '<div class="srs fx">'+ks.map(function(k){const o=optByKey(d.opts,k)||{k:k},q=factQ(o.x||(d.mix?k.slice(k.indexOf(":")+1):k));
+function shakyRows(d,ks){return '<div class="srs fx">'+ks.map(function(k){const o=optByKey(d.opts,k)||{k:k},q=factShow(o.x||(d.mix?k.slice(k.indexOf(":")+1):k));
   return '<button class="sr" data-act="fhear" data-k="'+esc(k)+'"><span>'+esc(q.t)+'</span><b>'+esc(q.ans||q.label)+'</b></button>';}).join("")+'</div>';}
 function factDoneHTML(s){const r=V.run,d=s.deck,step=s.step,st=step?stepStats(step):null,n=r.asked,ok=r.clean,here=step&&r.news.indexOf(step.id)>-1,nx=step?nextIn(STAGES[step.stage].tr):null;
  const mean=r.secs.length?r.secs.reduce(function(a,b){return a+b;},0)/r.secs.length:0;let title,line;
@@ -5699,15 +6322,15 @@ function finishDaily(r){const a={kept:0,back:0};Object.keys(r.daily.by).forEach(
 
 /* ------------------------------ what you know --------------------------- */
 function heartTotals(){let k=0,w=0,n=0;FACTDECKS.forEach(function(d){if(d.mix)return;d.opts.forEach(function(o){const z=factState(factStat(d,o.k));n++;if(z===2)k++;else if(z)w++;});});return{k:k,w:w,n:n};}
-function heartHTML(){const T=heartTotals();let h='<div class="page heart">'+topBar("By heart")+'<p class="lead">Every fact in the circle chapters, one square each. It fills when you have it right, and in time, twice running.</p>'+
+function heartHTML(){const T=heartTotals();let h='<div class="page heart">'+topBar("By heart")+'<p class="lead">Everything there is to know by heart in the Theory track, one square for each. It fills when you have it right, and in time, twice running.</p>'+
   '<div class="tk"><span>Known by heart</span><b>'+T.k+' of '+thou(T.n)+'</b><i style="--p:'+(T.k/T.n*100)+'%"></i></div>'+LEGEND+'<div class="groups">';
  STAGES.forEach(function(st,si){const ids=[];st.steps.forEach(function(s){const d=DECKBY[s.d];if(isFact(d)&&!d.mix&&ids.indexOf(d.id)<0)ids.push(d.id);});if(!ids.length)return;
   h+='<section><h2>'+tx(st.n)+'</h2>';ids.forEach(function(id){const d=DECKBY[id];heartRows(d).forEach(function(x,i){const key=id+"/"+i,open=V.openRow===key,kn=x.st.filter(function(z){return z===2;}).length;
     h+='<button class="sr hrow'+(open?" open":"")+'" data-act="hrow" data-id="'+key+'" aria-expanded="'+open+'"><span>'+tx(x.n)+'<small>'+kn+' of '+x.st.length+'</small></span>'+heartCells(squashStates(x.st,x.st.length>15?12:15),x.n)+'</button>';
-    if(open)h+='<div class="fgrid">'+d.opts.filter(function(o){return !x.r||o.k.split(":")[0]===x.r;}).map(function(o){const q=factQ(o.k),z=factState(factStat(d,o.k));return '<button data-act="fhear" data-k="'+esc(id+":"+o.k)+'"><i class="h'+z+'"></i><span>'+esc(q.sh||q.big)+'</span><b>'+esc(q.ans||q.label)+'</b></button>';}).join("")+'</div>';});});
+    if(open)h+='<div class="fgrid">'+d.opts.filter(function(o){return !x.r||o.k.split(":")[0]===x.r;}).map(function(o){const q=factShow(o.k),z=factState(factStat(d,o.k));return '<button data-act="fhear" data-k="'+esc(id+":"+o.k)+'"><i class="h'+z+'"></i><span>'+esc(q.sh||q.big)+'</span><b>'+esc(q.ans||q.label)+'</b></button>';}).join("")+'</div>';});});
   h+='</section>';});
  return h+'</div></div>';}
-function fhear(t){const k=t.dataset.k,i=k.indexOf(":"),q=factQ(DECKBY[k.slice(0,i)]?k.slice(i+1):k);figStop();play(q.plan,1);}
+function fhear(t){const k=t.dataset.k,i=k.indexOf(":"),q=factShow(DECKBY[k.slice(0,i)]?k.slice(i+1):k);figStop();play(q.plan,1);}
 
 const FACTACT={
  wn:function(t){const r=V.run;if(r&&r.on){const q=V.q,p=t.dataset.p;if(V.lock)return;if(q.surf==="ring2"){const K=+p.slice(1),pc=p[0]==="M"?CIRC[K]:pc12(CIRC[K]+9);playPlan({tones:triadPlan(pc,p[0]==="m").map(function(x){return Object.assign({},x,{d:1.1});})},1);factTap(p);return;}
@@ -5728,6 +6351,8 @@ function toolRow(k){const t=TOOLS[k];return '<button class="st read" data-act="'
 /* Practice with an instrument in hand: a beat, a chord or a scale, and the next
    key always in view. Nothing is asked and nothing is scored. */
 const RWHAT=[["maj","Major chord"],["min","Minor chord"],["dom7","7"],["min7","m7"],["maj7","maj7"],["251","ii V I"],["smaj","Major scale"],["smin","Minor scale"],["pent","Minor pentatonic"]];
+/* The key after this one: a step round the circle either way, or a semitone up. */
+function rNext(pc,o){return pc12(pc+(o.dir?7*o.dir:1));}
 let RK=null,rLock=null;
 function rset(){const d={dir:-1,what:"maj",bars:2,bpm:72,hear:1,pc:0};return S.set.round=Object.assign(d,S.set.round||{});}
 /* One key: what it is called, its notes, and how it stands on the circle. */
@@ -5757,18 +6382,18 @@ function rStop(){if(!RK)return;clearInterval(RK.iv);const was=RK.seq&&RK.seq===p
  if(V.view==="round")paintRound();}
 function rTick(){const r=RK;if(!r)return;if(planSeq!==r.seq||V.view!=="round"){rStop();return;}
  const now=actx.currentTime-r.base,o=rset();
- while(r.next-now<1.3){const pc=pc12(r.last+7*o.dir),P=rPlan(pc,o);planBase=r.base+r.next;P.tones.forEach(function(e){tone(e.m,e.t,e.d,e.v);});P.hits.forEach(function(e){drum(e.s,e.t,e.v);});planBase=null;
+ while(r.next-now<1.3){const pc=rNext(r.last,o),P=rPlan(pc,o);planBase=r.base+r.next;P.tones.forEach(function(e){tone(e.m,e.t,e.d,e.v);});P.hits.forEach(function(e){drum(e.s,e.t,e.v);});planBase=null;
   r.keys.push({pc:pc,t:r.next});r.last=pc;r.next+=P.len;if(r.keys.length>6)r.keys.shift(),r.at--;}
  let i=-1;r.keys.forEach(function(k,j){if(k.t<=now+.02)i=j;});if(i!==r.at){r.at=i;if(i>-1){o.pc=r.keys[i].pc;save();}paintRound();}}
-function rWheel(){const o=rset(),X=rInfo(o.pc,o.what),nx=pc12(o.pc+7*o.dir),L={};X.on.forEach(function(pc){L[placeOf(pc)]={c:pc===o.pc?"r":"y"};});
+function rWheel(){const o=rset(),X=rInfo(o.pc,o.what),nx=rNext(o.pc,o),L={};X.on.forEach(function(pc){L[placeOf(pc)]={c:pc===o.pc?"r":"y"};});
  if(!L[placeOf(nx)])L[placeOf(nx)]={c:"s"};
  return wheelHTML({tap:"rkey",lit:L,poly:X.poly?X.on.map(placeOf).sort(function(a,b){return a-b;}):null,path:X.path?X.on.map(placeOf):null,label:function(p){return X.names[CIRC[p]]||RNAME[p];}});}
-function rCap(){const o=rset(),X=rInfo(o.pc,o.what),N=rInfo(pc12(o.pc+7*o.dir),o.what),wait=RK&&RK.at<0;return '<b>'+esc(X.n)+'</b><span>'+esc(X.s)+'</span><em>'+(wait?"Four beats, then begin":"Next: "+esc(N.n))+'</em>';}
+function rCap(){const o=rset(),X=rInfo(o.pc,o.what),N=rInfo(rNext(o.pc,o),o.what),wait=RK&&RK.at<0;return '<b>'+esc(X.n)+'</b><span>'+esc(X.s)+'</span><em>'+(wait?"Four beats, then begin":"Next: "+esc(N.n))+'</em>';}
 function paintRound(){const w=document.getElementById("pic"),c=document.getElementById("cap"),p=document.getElementById("play");if(!w||V.view!=="round")return;w.innerHTML=rWheel();c.innerHTML=rCap();
  if(p){p.classList.toggle("on",!!RK);p.innerHTML=RK?ICON.stop:ICON.play;p.setAttribute("aria-label",RK?"Stop":"Start");}}
 function roundHTML(){const o=rset();
  return '<div class="stage t-round"><div class="bar">'+topBar("Round the keys")+'</div><div class="body listen fct lis rnd"><div class="look"><div class="whb" id="pic">'+rWheel()+'</div><div class="cap rc" id="cap">'+rCap()+'</div></div><div class="side"><div class="sa">'+
-  '<h3>Which way</h3>'+seg([["-1","Down in 5ths"],["1","Up in 5ths"]],String(o.dir),"rdir")+
+  '<h3>Which way</h3>'+seg([["-1","Down in 5ths"],["1","Up in 5ths"],["0","Semitones"]],String(o.dir),"rdir")+
   '<h3>What to play</h3><div class="pills">'+RWHAT.map(function(x){return '<button data-act="rwhat" data-k="'+x[0]+'" aria-pressed="'+(x[0]===o.what)+'">'+x[1]+'</button>';}).join("")+'</div>'+
   '<h3>Time in each key</h3>'+seg([["1","1 bar"],["2","2 bars"],["4","4 bars"]],String(o.bars),"rbars")+
   '<h3>Tempo</h3><div class="spd"><button data-act="rslow" aria-label="Slower">\u2212</button><input id="rbpm" type="range" min="40" max="160" step="2" value="'+o.bpm+'" style="--f:'+((o.bpm-40)/1.2)+'%" aria-label="Tempo"><button data-act="rfast" aria-label="Faster">+</button><output id="rbout">'+o.bpm+' bpm</output></div>'+
@@ -5780,11 +6405,142 @@ Object.assign(FACTACT,{round:function(){go("round");},rplay:function(){if(RK)rSt
  rhear:function(t){const o=rset();o.hear=o.hear?0:1;save();t.setAttribute("aria-pressed",!!o.hear);},rslow:function(){rTempo(rset().bpm-2);},rfast:function(){rTempo(rset().bpm+2);},
  rkey:function(t){rSet("pc",CIRC[+t.dataset.p]);}});
 
+/* ================================ ONE KEY ================================ */
+/* The other half of practising with an instrument. Round the keys takes one
+   thing through twelve keys; this stays in one key and takes it through
+   everything that can be done there. A drill is a row of cells, and a cell is a
+   note, a few notes in turn or a chord, lasting so many beats. Nothing is asked:
+   you say yourself when a drill is done in a key. */
+/* A key as places in its scale, 0 being the tonic in the lower middle. */
+function kKey(pc,lo){const sc=scaleNames(pc),b=inOct(pc,lo===undefined?53:lo);return{pc:pc,sc:sc,b:b,at:function(i){const j=pc7(i);return{m:b+MAJOFF[j]+12*Math.floor(i/7),n:sc[j]};}};}
+function rootish(n){return rootNamed(n)||{pc:notePc(n),l:LETTERS.indexOf(n[0]),a:n[1]==="\u266f"?1:-1,n:n};}
+/* A chord by its own name: [what it is called in the key, its root, its kind,
+   and the chord member in the bass]. */
+const KSY={maj:"",min:"m",dim:"\u00b0",maj7:"maj7",min7:"m7",dom7:"7",m7b5:"m7\u266d5"};
+function kChord(u,root,q,bass){const c=optByKey(CHK,q),R=rootish(root),ns=c.v.map(function(o,i){return plainName(spell(R,o,c.ls[i]));}),pcs=ns.map(notePc);
+ return{u:u,n:plainName(root)+KSY[q]+(bass?"/"+ns[bass]:""),q:q,pcs:pcs,ns:ns,bass:bass||0};}
+/* the name a player would use for it */
+function kPlain(n){return n.length>2||/^([CF]\u266d|[BE]\u266f)$/.test(n)?ROOTS[notePc(n)].n:n;}
+const KUP=["I","ii","iii","IV","V","vi","vii\u00b0"];
+function kDeg(K,i,n){return kChord(n===4?KUP[i].replace("\u00b0",""):KUP[i],K.sc[i],(n===4?SQ:TQ)[i]);}
+function kDom(K,i,bass){return kChord(i?"V7/"+KUP[i]:"V7",spell(rootish(K.sc[i]),7,4),"dom7",bass);}
+function kTwo(K,i){return kChord(i?"ii/"+KUP[i]:"ii",spell(rootish(K.sc[i]),2,1),TQ[i]==="min"?"m7b5":"min7");}
+function kSub(K,i){return kChord(i?"\u266dII/"+KUP[i]:"\u266dII",kPlain(spell(rootish(K.sc[i]),1,1)),"dom7");}
+/* A chord in close position from a given member up, starting at or above lo. */
+function kClose(C,k,lo){let m=inOct(C.pcs[k],lo);const out=[];for(let j=0;j<C.pcs.length;j++){const x=(k+j)%C.pcs.length;if(j){const z=pc12(C.pcs[x]-pc12(m));m+=z||12;}out.push({m:m,n:C.ns[x]});}return out;}
+/* Every chord at the nearest place to the one before it. */
+function kNear(L,lo,k){let was=kClose(L[0],k||0,lo);const out=[was];for(let i=1;i<L.length;i++){let best=null,cost=1e9;
+  for(let j=0;j<L[i].pcs.length;j++)for(let o=-12;o<=12;o+=12){const c=kClose(L[i],j,was[0].m-6+o),s=c.reduce(function(a,x,v){return a+Math.abs(x.m-was[v].m);},0);if(s<cost){cost=s;best=c;}}
+  out.push(best);was=best;}return out;}
+function kRow(L,v,b,bass){return L.map(function(C,i){return{u:C.u,t:C.n,v:v[i],b:b,low:bass?C.pcs[0]:undefined};});}
+/* The same with a line of its own in the bass and three voices moving above. */
+function kLed(K,L,b){const T=K.b>60?K.b-12:K.b,led=lead(T+12>65?T:T+12,L.map(function(C){return [pc12(C.pcs[0]-K.pc),C.q,pc12(C.pcs[C.bass]-K.pc)];}),0);
+ return L.map(function(C,i){const nm=namesOf(C.pcs,C.ns);return{u:C.u,t:C.n,v:[led[i].b].concat(led[i].v).map(function(m){return{m:m,n:nm[pc12(m)]};}),b:b};});}
+function kNotes(K,a,b){return a.map(function(i){const x=K.at(i);return{u:String(pc7(i)+1),t:x.n,v:[x],b:b,seq:1};});}
+function kGroups(K,a,b,u){return a.map(function(g,j){const v=g.map(K.at);return{u:u?u(g,j):"",t:v.map(function(x){return x.n;}).join(" "),v:v,b:b,seq:1};});}
+const OCT8=[0,1,2,3,4,5,6,7];
+function degs(K,a,n){return a.map(function(i){return kDeg(K,i,n);});}
+/* name, what it is, how many stand side by side, and its cells. pos: it can be
+   turned over; how: it can be played note by note. */
+const KDRILLS=[["The scale",[
+ {k:"five",n:"Five notes",c:5,d:"The first five notes of the key, up and back. Make them even, and say their names.",f:function(K){return kNotes(K,[0,1,2,3,4,3,2,1,0],1);}},
+ {k:"scale",n:"The whole scale",s:"Whole scale",c:8,d:"Up an octave and back. Then wander about in it: any note you like, so long as it belongs to the key.",f:function(K){return kNotes(K,OCT8.concat([6,5,4,3,2,1,0]),.5);}},
+ {k:"third",n:"In 3rds",c:4,d:"Every note with the one two steps above it, together or one after the other.",how:1,f:function(K){return OCT8.concat([7,6,5,4,3,2,1,0]).map(function(i){const v=[K.at(i),K.at(i+2)];return{u:"",t:v[0].n+" "+v[1].n,v:v,b:1};});}},
+ {k:"pat",n:"A pattern, moved up",s:"Pattern",c:4,d:"1 2 3 1 from every degree in turn. The shape stays and the notes change. After that, make up a shape of your own and do the same with it.",f:function(K){return kGroups(K,OCT8.map(function(i){return [i,i+1,i+2,i];}),2,function(g){return "from "+(pc7(g[0])+1);});}},
+ {k:"both",n:"Both ways at once",s:"Both ways",c:4,d:"Two lines leave the same note, one up and one down, and come back. On an instrument with one line, play the low note and then the high one.",how:1,lo:60,f:function(K){return OCT8.concat([6,5,4,3,2,1,0]).map(function(i){const v=i?[K.at(-i),K.at(i)]:[K.at(0)];return{u:"",t:v.map(function(x){return x.n;}).join(" "),v:v,b:1};});}}]],
+["One chord",[
+ {k:"turn",n:"Three positions",s:"Positions",c:4,d:"The home chord with its root, its 3rd and its 5th at the bottom, up to the octave and back.",how:1,f:function(K){const C=kDeg(K,0,3);return [0,1,2,3,2,1,0].map(function(i){return{u:["root","1st","2nd","root"][i],t:C.n,v:kClose(C,i%3,K.b+[0,3,6,12][i]),b:2};});}},
+ {k:"arp",n:"Note by note",c:2,d:"The home chord as a line, straight up and down, and then with its notes crossed over.",f:function(K){return kGroups(K,[[0,2,4,7],[7,4,2,0],[0,4,2,7],[7,2,4,0]],2);}},
+ {k:"arp4",n:"Note by note, I IV V I",s:"I IV V I, in notes",c:2,d:"The same over the three main chords. The line goes up a 10th and comes back.",f:function(K){return [0,3,4,0].map(function(r){const g=[0,2,4,7,9,7,4,2].map(function(x){return r+x;}),v=g.map(function(i){return K.at(i);}),C=kDeg(K,r,3);return{u:KUP[r],t:C.n,v:v,b:4,seq:1};});}},
+ {k:"arpm",n:"The minor side of it",s:"Minor side",c:2,d:"The same again in the relative minor: its i, its iv, a V7 with its one note from outside, and i.",f:function(K){return [[5,0],[1,0],[2,1],[5,0]].map(function(z,j){const r=z[0]-(z[0]===5?7:0),g=z[1]?[0,2,4,6,7,6,4,2]:[0,2,4,7,9,7,4,2],C=z[1]?kDom(K,5):kDeg(K,z[0],3),nm=namesOf(C.pcs,C.ns);
+   return{u:["i","iv","V7","i"][j],t:C.n,v:g.map(function(x){const y=K.at(r+x);return z[1]&&pc7(r+x)===4?{m:y.m+1,n:nm[pc12(y.m+1)]}:y;}),b:4,seq:1};});}}]],
+["The chords of the key",[
+ {k:"seven",n:"All seven",c:4,d:"Major, minor, minor, major, major, minor, diminished. Name each one as you play it, and then do it with another note at the bottom.",how:1,pos:1,lo:48,f:function(K,o){return OCT8.map(function(i){const C=kDeg(K,i%7,3),k=o.pos||0;return{u:C.u,t:C.n,v:[0,1,2].map(function(j){const x=(k+j)%3;return K.at(i+2*x+(k+j>2?7:0)-(k===2?7:0));}),b:2};});}},
+ {k:"plag",n:"I IV I V I",c:5,d:"The three main chords with as little movement as possible. Each change keeps one note and moves the other two a step.",how:1,f:function(K){const L=degs(K,[0,3,0,4,0],3);return kRow(L,kNear(L,K.b,1),2,1);}},
+ {k:"plagm",n:"vi ii vi iii vi",c:5,d:"The same on the minor side of the key.",how:1,f:function(K){const L=degs(K,[5,1,5,2,5],3);return kRow(L,kNear(L,K.b,1),2,1);}},
+ {k:"six",n:"I vi IV ii V I",c:3,d:"Down in 3rds to the ii, then V and home. First one note moves each time, then two. Say which ones stay.",how:1,f:function(K){const L=degs(K,[0,5,3,1,4,0],3);return kRow(L,kNear(L,K.b),2,1);}},
+ {k:"fall",n:"Falling in 5ths",c:4,d:"All seven chords of the key on the way home. In every pair one note stays and two go up a step.",how:1,f:function(K){const L=degs(K,[0,3,6,2,5,1,4,0],3);return kRow(L,kNear(L,K.b),2,1);}},
+ {k:"four",n:"Down a 4th, up a step",s:"4th down, step up",c:4,d:"I V vi iii IV I IV V, and round again.",how:1,f:function(K){const L=degs(K,[0,4,5,2,3,0,3,4],3);return kRow(L,kNear(L,K.b,1),2,1);}}]],
+["Sevenths",[
+ {k:"sev",n:"All seven, with the 7th",s:"All sevenths",c:4,d:"maj7, m7, m7, maj7, 7, m7, m7\u266d5. Only one of them is a plain 7, and it is the V.",how:1,lo:48,f:function(K){return OCT8.map(function(i){const C=kDeg(K,i%7,4);return{u:C.u,t:C.n,v:[0,2,4,6].map(function(x){return K.at(i+x);}),b:2};});}},
+ {k:"fall7",n:"Two stay, two fall",c:4,d:"Falling in 5ths with four notes. Two stay and two go down a step, and next time it is the other two.",how:1,f:function(K){const L=degs(K,[0,3,6,2,5,1,4,0],4);return kRow(L,kNear(L,K.b),2,1);}},
+ {k:"wide",n:"Spread out",c:4,d:"Root and 5th low down, the 7th and the 3rd on top. Once that is easy, try root, 7th, 3rd and 5th.",how:1,lo:43,f:function(K){return OCT8.map(function(i){const C=kDeg(K,i%7,4);return{u:C.u,t:C.n,v:[0,4,6,9].map(function(x){return K.at(i+x);}),b:2};});}}]],
+["From outside the key",[
+ {k:"dom",n:"A dominant before every chord",s:"Dominants",c:4,d:"Each dominant stands on its 3rd, so the bass climbs from the tonic to the 6th by semitones.",how:1,f:function(K){const L=[kDeg(K,0,3)];[1,2,3,4,5].forEach(function(i){L.push(kDom(K,i,1),kDeg(K,i,3));});L.push(kDom(K,0),kDeg(K,0,3));return kLed(K,L,2);}},
+ {k:"two5",n:"A ii V before every chord",s:"ii V before each",c:4,d:"I vi IV ii V I again, and now each of them has a ii V of its own in front. m7 on the way to a major chord, m7\u266d5 on the way to a minor one.",how:1,f:function(K){const L=[kDeg(K,0,3)];[5,3,1,4,0].forEach(function(i){L.push(kTwo(K,i),kDom(K,i),kDeg(K,i,3));});return kLed(K,L,2);}},
+ {k:"sub",n:"The same with the stand-ins",s:"With stand-ins",c:4,d:"Each V7 gives way to the dominant across the circle, and the bass slides down into every chord.",how:1,f:function(K){const L=[kDeg(K,0,3)];[5,3,1,4,0].forEach(function(i){L.push(kTwo(K,i),kSub(K,i),kDeg(K,i,3));});return kLed(K,L,2);}},
+ {k:"fours",n:"One IV after another",s:"IV after IV",c:4,d:"The IV, the IV of that, and so on as far as the other side of the circle. Then back the way you came, one V after another.",how:1,f:function(K){const a=[0,1,2,3,4,5,6,5,4,3,2,1,0],u=["I","IV","\u266dVII","\u266dIII","\u266dVI","\u266dII","\u266dV"];let r=K.sc[0];const nm=[r];for(let i=1;i<7;i++){r=kPlain(spell(rootish(r),5,3));nm.push(r);}
+   const L=a.map(function(i){return kChord(u[i],nm[i],"maj");});return kRow(L,kNear(L,K.b),2,1);}}]]];
+const KALL=[].concat.apply([],KDRILLS.map(function(g){return g[1];}));
+function kset(){const d={pc:0,d:"five",bpm:72,hear:1,how:"c",pos:0};return S.set.key=Object.assign(d,S.set.key||{});}
+function kDrill(){const o=kset();return KALL.filter(function(x){return x.k===o.d;})[0]||KALL[0];}
+/* The row for the key and the drill that are chosen. The last cell is made long
+   enough for the row to fill whole bars. */
+function kCells(){const o=kset(),D=kDrill(),L=D.f(kKey(o.pc,D.lo),o).map(function(x){return Object.assign({},x);});let n=0;L.forEach(function(x){x.at=n;n+=x.b;});
+ const z=Math.ceil(n/4)*4;L[L.length-1].b+=z-n;L.beats=z;return L;}
+/* What a cell sounds like when a beat lasts B seconds. */
+function kTones(x,B,how){const T=[],n=x.v.length,put=function(y,t,d,v){T.push({m:y.m,n:y.n,t:t,d:d,v:v});};
+ if(x.seq){const u=x.v.length>1?x.v.length===8?.5:Math.min(.5,x.b/n):x.b;x.v.forEach(function(y,i){put(y,i*u*B,i===n-1?Math.max(u*B,(Math.min(x.b,2)-i*u)*B):u*B*1.05,.2);});return T;}
+ if(how==="n"&&n>1){const k=Math.max(n,Math.round(Math.min(x.b,4)*2)),up=n===3?[0,1,2,1]:n===2?[0,1]:[0,1,2,3],u=Math.min(.5,x.b/k);for(let i=0;i<k&&i*u<x.b-.01;i++)put(x.v[up[i%up.length]],i*u*B,u*B*1.3,.18);}
+ else x.v.forEach(function(y){put(y,0,x.b*B*.95,[.2,.2,.165,.135,.115][n]);});
+ if(x.low!==undefined)T.push({m:inOct(x.low,36),t:0,d:x.b*B*.95,v:.11,q:1});
+ return T;}
+function kLit(x){const L={};if(x)x.v.forEach(function(y){L[y.m]={n:y.n,full:1};});return L;}
+function kSpan(L){let a=99,b=0;L.forEach(function(x){x.v.forEach(function(y){a=Math.min(a,y.m);b=Math.max(b,y.m);});});a-=2;b+=2;while(b-a<26){a--;if(b-a<26)b++;}return[a,b];}
+function kKb(x,L){const w=kSpan(L);return keysHTML(w[0],w[1],kLit(x),{live:0,cls:"kk",label:"The notes to play"});}
+function kCellsHTML(L){const D=kDrill();return '<div class="kcells" style="--c:'+D.c+'">'+L.map(function(x,i){return '<button data-act="kcell" data-i="'+i+'">'+(x.u?'<small>'+esc(x.u)+'</small>':"")+'<b>'+esc(x.t)+'</b></button>';}).join("")+'</div>';}
+/* ---------- playing ---------- */
+let KP=null;
+function kStart(){const o=kset(),B=60/o.bpm,L=kCells(),hits=[0,1,2,3].map(function(i){return{t:i*B,s:"hat",v:i?.4:.62};});
+ KP={L:L,j:0,next:4*B,beat:0,laid:[],at:-1};const mine=KP;
+ playPlan({tones:[],hits:hits},1,function(){if(KP!==mine)return;KP.seq=planSeq;KP.base=vizBase;KP.iv=setInterval(kTick,45);kTick();});
+ try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){if(KP===mine)rLock=w;else w.release();}).catch(function(){});}catch(e){}
+ kPaint();}
+function kStop(){if(!KP)return;clearInterval(KP.iv);const was=KP.seq&&KP.seq===planSeq;KP=null;if(was)kill();try{if(rLock){rLock.release();rLock=null;}}catch(e){}
+ if(V.view==="key")kPaint();}
+/* Cells are laid out a little ahead of time on one clock, so that a change of
+   tempo is heard at once and the beat never stumbles. */
+function kTick(){const r=KP;if(!r)return;if(planSeq!==r.seq||V.view!=="key"){kStop();return;}
+ const now=actx.currentTime-r.base,o=kset(),B=60/o.bpm;
+ while(r.next-now<1){const x=r.L[r.j];planBase=r.base+r.next;
+  if(o.hear)kTones(x,B,o.how).forEach(function(e){tone(e.m,e.t,e.d,e.v);});else if(!r.j)tone(inOct(o.pc,36),0,1.6*B,.15);
+  for(let b=Math.ceil(r.beat-1e-6);b<r.beat+x.b-1e-6;b++)drum(b%4?"hat":"kick",(b-r.beat)*B,b%4?.34:.66);
+  planBase=null;r.laid.push({j:r.j,t:r.next});if(r.laid.length>12){r.laid.shift();r.at--;}
+  r.next+=x.b*B;r.beat+=x.b;r.j++;if(r.j===r.L.length){r.j=0;r.beat=0;}}
+ let i=-1;r.laid.forEach(function(z,k){if(z.t<=now+.02)i=k;});if(i!==r.at){r.at=i;kMark(i<0?-1:r.laid[i].j);}}
+function kMark(j){V.kAt=j;const w=document.getElementById("pic");if(!w||V.view!=="key")return;const L=KP?KP.L:kCells();w.innerHTML=kKb(L[j<0?0:j],L);
+ document.querySelectorAll(".kcells button").forEach(function(b,i){b.classList.toggle("on",i===j);});}
+function kPaint(){kMark(KP?-1:V.kAt===undefined?-1:V.kAt);const p=document.getElementById("play");if(p){p.classList.toggle("on",!!KP);p.innerHTML=KP?ICON.stop:ICON.play;p.setAttribute("aria-label",KP?"Stop":"Start");}}
+/* ---------- the page ---------- */
+function kId(pc,d){return "k:"+pc+":"+d;}
+function kDone(pc,d){return !!S.manual[kId(pc,d)];}
+function kMap(){const o=kset();return '<div class="kmap"><div class="kh"><span></span>'+CIRC.map(function(pc){return '<i'+(pc===o.pc?' class="on"':"")+'>'+esc(kKey(pc).sc[0])+'</i>';}).join("")+'</div>'+KALL.map(function(D){const k=CIRC.filter(function(pc){return kDone(pc,D.k);}).length;
+  return '<div'+(D.k===o.d?' class="on"':"")+' role="img" aria-label="'+esc(D.n)+', done in '+k+(k===1?" key":" keys")+'"><span>'+esc(D.s||D.n)+'</span>'+CIRC.map(function(pc){return '<i class="'+(kDone(pc,D.k)?"y":"")+'"></i>';}).join("")+'</div>';}).join("")+'</div>';}
+function kHead(){const o=kset(),D=kDrill();return '<b>'+esc(D.n)+'</b><button data-act="kjump">'+esc(kKey(o.pc).sc[0])+' major'+ICON.down+'</button>';}
+function kDoneBtn(){const o=kset(),D=kDrill(),y=kDone(o.pc,D.k),n=KALL.filter(function(x){return kDone(o.pc,x.k);}).length,nm=kKey(o.pc).sc[0]+" major";return '<button class="second kd'+(y?" y":"")+'" data-act="kdone" aria-pressed="'+y+'">'+(y?ICON.tick:"")+(y?"Done in "+esc(nm):"I can play this in "+esc(nm))+'</button><p class="soft">'+(n?n+" of "+KALL.length+" drills done in this key.":"You decide when it is done.")+'</p>';}
+function keyPageHTML(){const o=kset(),D=kDrill(),L=kCells();V.kAt=undefined;
+ return '<div class="stage t-key"><div class="bar">'+topBar("One key")+'</div><div class="body listen kpg"><div class="look"><div id="pic">'+kKb(L[0],L)+'</div><div class="kc" id="cap">'+kHead()+'</div>'+kCellsHTML(L)+'</div><div class="side"><div class="sa">'+
+  '<p class="about">'+tw(D.d)+'</p>'+
+  (D.how?seg([["c","Together"],["n","Note by note"]],o.how,"khow"):"")+(D.pos?seg([["0","Root lowest"],["1","3rd lowest"],["2","5th lowest"]],String(o.pos),"kpos"):"")+kDoneBtn()+
+  KDRILLS.map(function(g){return '<h3>'+g[0]+'</h3><div class="pills kds">'+g[1].map(function(x){return '<button data-act="kdrill" data-k="'+x.k+'" aria-pressed="'+(x.k===D.k)+'">'+(kDone(o.pc,x.k)?ICON.tick:"")+esc(x.n)+'</button>';}).join("")+'</div>';}).join("")+
+  '</div><div class="sb"><h3 id="kkeys">The key</h3><div class="pills">'+CIRC.map(function(pc){return '<button data-act="kkey" data-k="'+pc+'" aria-pressed="'+(pc===o.pc)+'">'+esc(kKey(pc).sc[0])+'</button>';}).join("")+'</div>'+
+  '<h3>Every key so far</h3>'+kMap()+
+  '<p class="about">One key and the drills that belong to it, for any instrument: the notes on the keyboard, the row they belong to, and a beat that goes round and round with it. The squares are the drills you have done, key by key.</p></div></div></div>'+transport(led("khear","Hear it",o.hear),'<span class="bpm"><button data-act="kslow" aria-label="Slower">\u2212</button><span><output id="kbout" aria-label="Beats a minute">'+o.bpm+'</output><small>bpm</small></span><button data-act="kfast" aria-label="Faster">+</button></span>',null,"kplay","Start")+'</div>';}
+function kTempo(v){const o=kset(),u=document.getElementById("kbout");o.bpm=Math.min(180,Math.max(40,v));save();if(u)u.textContent=o.bpm;}
+function kSet(k,v,top){const side=document.querySelector(".kpg .side"),y=side?side.scrollTop:0;kset()[k]=v;save();const again=!!KP;if(again)kStop();render();const s=document.querySelector(".kpg .side");if(s)s.scrollTop=top?0:y;if(again)kStart();}
+Object.assign(FACTACT,{onekey:function(){go("key");},kplay:function(){if(KP)kStop();else{figStop();kStart();}},
+ kjump:function(){const n=document.getElementById("kkeys");if(n)n.scrollIntoView({behavior:"smooth",block:"start"});},
+ kkey:function(t){kSet("pc",+t.dataset.k);},kdrill:function(t){kSet("d",t.dataset.k,1);},khow:function(t){kSet("how",t.dataset.k);},kpos:function(t){kSet("pos",+t.dataset.k);},
+ khear:function(t){const o=kset();o.hear=o.hear?0:1;save();t.setAttribute("aria-pressed",!!o.hear);},kslow:function(){kTempo(kset().bpm-4);},kfast:function(){kTempo(kset().bpm+4);},
+ kdone:function(){const o=kset(),id=kId(o.pc,o.d);S.manual[id]=S.manual[id]?0:1;save();const side=document.querySelector(".kpg .side"),y=side.scrollTop,at=V.kAt,was=KP;render();document.querySelector(".kpg .side").scrollTop=y;V.kAt=at;if(was)kPaint();},
+ kcell:function(t){if(KP)kStop();const L=kCells(),i=+t.dataset.i,o=kset();kMark(i);playPlan({tones:kTones(L[i],60/Math.max(66,o.bpm),o.how)},1);}});
+TOOLS.onekey=["onekey","One key","Drills for your instrument, with a beat under them",ICON.book,"One key, with your instrument"];
+
 /* ============================ GETTING AROUND ============================ */
 /* Every screen is an entry in the browser's history, so the phone's Back button
    steps back through the app and only leaves it from the course page. */
 const VIEWS={course:courseHTML,all:allHTML,ref:refHTML,item:itemHTML,progress:progressHTML,read:readHTML,step:stepHTML,
- glossary:glossaryHTML,settings:settingsHTML,log:logHTML,backup:backupHTML,heart:heartHTML,round:roundHTML};
+ glossary:glossaryHTML,settings:settingsHTML,log:logHTML,backup:backupHTML,heart:heartHTML,round:roundHTML,key:keyPageHTML};
 const KEEP=["view","track","openStage","stepId","deckId","tab","readStage","cat","refCat","refKey","refRoot","openMod"];
 let DEPTH=0;
 let TRAIL=["course"],wantTab=null;      /* the screens behind this one, oldest first */
@@ -5792,7 +6548,7 @@ function snap(run){const o={};KEEP.forEach(function(k){o[k]=V[k];});TRAIL.length
  return{et:1,d:DEPTH,v:o,y:window.scrollY||0,tr:TRAIL.slice(),r:run?1:0};}
 function markScroll(){const f=document.getElementById("gfilter");
  try{const s=history.state;if(s&&s.et)history.replaceState(Object.assign({},s,{y:window.scrollY||0,q:f?f.value:""}),"");}catch(e){}}
-function leave(){closePop();rStop();kill();figStop();clearViz();clearTm();setPlaying(false);if(V.run&&V.run.on)keepRun();V.run=null;V.q=null;V.confirmReset=null;}
+function leave(){closePop();V.all=false;rStop();kStop();kill();figStop();clearViz();clearTm();setPlaying(false);if(V.run&&V.run.on)keepRun();V.run=null;V.q=null;V.confirmReset=null;}
 function go(view,par,how){
  if(how!=="swap")markScroll();
  leave();if(par&&(par.stepId!==V.stepId||par.deckId!==V.deckId))V.one=false;Object.assign(V,par||{});V.view=view;
@@ -5899,11 +6655,13 @@ function target(){const r=V.run;if(isFact(r.deck))return factTarget();let miss=0
 function keepRun(){const r=V.run;if(!r||r.study||r.review||r.narrowed||r.daily)return;
  if(r.got>0)S.runs[r.id]={got:r.got,asked:r.asked,clean:r.clean,missed:r.missed,secs:r.secs.slice(-40),target:target(),at:Date.now()};save();}
 function nextQ(){const r=V.run;if(!r||!r.on)return;clearTm();clearViz();
- V.q=buildQuestion(r.deck);r.last=V.q.answer;V.wrong=[];V.first=true;V.lock=false;V.shown=false;V.told=false;V.pick=null;V.msg="";V.keysIn=[];V.heard=null;V.newQ=true;V.at=0;V.off=0;V.miss=0;V.wait=false;
+ V.q=buildQuestion(r.deck);r.last=V.q.answer;V.wrong=[];V.first=true;V.lock=false;V.shown=false;V.told=false;V.pick=null;V.msg="";V.keysIn=[];V.heard=null;V.newQ=true;V.full=false;V.at=0;V.off=0;V.miss=0;V.wait=false;
  if(isFact(r.deck))factStart();paintQ();if(isTyped(r.deck))V.heard=performance.now();later(playQ,170);}
+/* Whether the silent part of a question is to be sounded as well. */
+function loudNow(){const r=V.run;return !!(r&&r.on&&isMind(r.deck)&&(V.full||(r.study&&V.all)));}
 function playQ(){const r=V.run,q=V.q;if(!r||!r.on||!q)return;
  if(isFact(r.deck)){const p=V.told||V.shown?q.plan:q.ask;if(p)play(p,1);return;}
- const d=r.deck,split=V.one&&canSplit(d),plan=split?oneByOne(q.plan):q.plan;mark(null,0,null,0);lightHalves(q);
+ const d=r.deck,split=V.one&&canSplit(d),plan=split?oneByOne(q.plan):loudNow()?q.full:q.third&&(V.told||V.shown)?q.third:q.plan;mark(null,0,null,0);lightHalves(q);
  play(plan,rateFor(d),function(k){if(V.heard===null)V.heard=performance.now()+(planLast(q.plan)*k+.12)*1000;});}
 function answer(k){const r=V.run,q=V.q;if(!r||!r.on||!q||V.lock||V.wrong.indexOf(k)>-1)return;
  const secs=V.heard===null?undefined:Math.max(0,(performance.now()-V.heard)/1000);
@@ -5916,9 +6674,11 @@ function answer(k){const r=V.run,q=V.q;if(!r||!r.on||!q||V.lock||V.wrong.indexOf
      you move on; the working of a missed note stays long enough to read. */
   const work=q.work&&(r.study||!V.first),last=!r.study&&r.got>=target();
   V.wait=work||(r.study&&(givesAway(r.deck)||picKind(r.deck)==="chords"));
-  paintQ();if(!V.wait||!r.study)later(goOn,V.wait?5000:last?1000:S.vizPractice||r.study?1250:550);}
+  paintQ();if(!V.wait||!r.study)later(goOn,V.wait?5000:last?1000:isMind(r.deck)?1700:S.vizPractice||r.study?1250:550);}
  else{firstMiss();V.wrong.push(k);V.pick=k;paintQ();
-  if(S.set.compare!==0){const p=pickPlan();if(p&&planEnd(p)+planEnd(q.plan)<9)later(function(){compare();},300);}}}
+  if(isMind(r.deck)){if(S.set.compare!==0)later(hearAll,420);}
+  else if(S.set.compare!==0){const p=pickPlan();if(p&&planEnd(p)+planEnd(q.plan)<9)later(function(){compare();},300);}}}
+function hearAll(){if(!V.run||!V.run.on||V.lock)return;V.full=true;paintQ();playQ();}
 function goOn(){const r=V.run;if(!r||!r.on)return;if(!r.study&&r.got>=target())finishRun();else nextQ();}
 /* Only the first answer to a question is counted. */
 function firstMiss(){const r=V.run,q=V.q;
@@ -5970,14 +6730,18 @@ function paintQ(){if(isFact(V.run.deck)){paintFact();return;}const r=V.run,q=V.q
  let qq=q;
  /* studying a key shows its scale, but not which note is being asked for */
  if(see&&typed&&!told)qq=Object.assign({},q,{plan:{tones:q.plan.tones.filter(function(t){return !t.hl;})}});
+ /* a pattern to be carried on shows its third part once that is known */
+ if(q.third&&told)qq=Object.assign({},q,{plan:q.third});
  const hide=typed&&!see&&!V.playIn;
  const pic=document.getElementById("pic");pic.classList.toggle("none",hide);const echo=isEcho(d);
- put("pic",hide?"":picHTML(d,see?qq:null,see,{q:echo?q:null,at:V.at,names:r.study||S.set.names||(typed&&see),full:echo?V.shown:told,tap:V.shown,hush:!told}));
+ if(isMind(d))put("pic",sceneHTML(q,told,{loud:loudNow()}));
+ else put("pic",hide?"":picHTML(d,see?qq:null,see,{q:echo?qq:null,at:V.at,names:r.study||S.set.names||(typed&&see),full:echo?V.shown:told,tap:V.shown,hush:!told}));
  const sk=document.getElementById("skip");if(sk){sk.textContent=V.wait?"Next":"Skip";sk.classList.toggle("nx",!!V.wait);}
  let cap="";
  if(told)cap='<b class="yes">'+esc(q.label)+'</b><span>'+esc(q.say||"")+'</span>'+(q.work&&(r.study||!V.first)?'<ul class="work">'+q.work.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>':"");
- else if(echo)cap='<span>'+tx(V.msg||(V.at?V.at+" of "+q.seq.length:"Now play it back. It starts on "+q.names[0]+"."))+'</span>'+
+ else if(echo)cap='<span>'+tx(V.msg||(V.at?V.at+" of "+q.seq.length:(q.carry?"Now the next one, a step "+(q.carry>0?"up":"down"):"Now play it back")+". It starts on "+q.names[0]+"."))+'</span>'+
   (V.miss>1&&!see?'<div class="cmp"><button class="keep" data-act="showtune">'+ICON.play+'Show me</button></div>':"");
+ else if(isMind(d)&&V.wrong.length)cap='<div class="cmp one"><span>Not that one.</span><button class="keep" data-act="loud">'+ICON.play+loudW(d)+'</button></div>';
  else if(V.pick&&V.wrong.length){const o=optByKey(d.opts,V.pick),can=pickPlan();
   cap=(typed?'<span>'+tx(V.msg||"Not that one.")+'</span>':can&&halfOnly(d)?'<div class="cmp one"><span>Not that one.</span><button id="cmpA" class="keep" data-act="cmp" data-k="pick">'+ICON.play+esc(optName(o))+'</button></div>':can?"":'<span>Not that one. Try again.</span>')+
    (can&&!halfOnly(d)?'<div class="cmp"><button id="cmpA" class="keep" data-act="cmp" data-k="pick">'+ICON.play+esc(typed?(V.playIn?"What you played":"What you typed"):o?optName(o):"Your pick")+'</button><button id="cmpB" class="keep" data-act="cmp" data-k="ask">'+ICON.play+'The question</button></div>':"");}
@@ -6092,6 +6856,7 @@ const ACT={
  lform:function(t){listenTo({form:t.dataset.k,what:"scale",dir:"up"});},ldir:function(t){listenTo({what:"scale",dir:t.dataset.k});},
  ldrone:function(){V.L.drone=!V.L.drone;V.L.what="scale";kill();clearViz();render();listenPlay();},
  showtune:function(){V.told=true;V.msg="";V.at=0;paintQ();playQ();},
+ loud:hearAll,all:function(t){V.all=!V.all;t.setAttribute("aria-pressed",!!V.all);if(V.run&&V.run.on){paintQ();playQ();}},lall:function(){V.L.all=!V.L.all;kill();clearViz();render();listenPlay();},
  lcad:function(){V.L.cad=!V.L.cad;render();if(V.L.what==="opt")listenPlay();},lrt:function(t){listenTo({rt:+t.dataset.id,what:"row",i:V.L.i||0});},lrow:function(t){listenTo({what:"row",i:+t.dataset.id});},
  /* a new root moves the pitch and nothing else, then plays what was chosen */
  newroot:function(){V.L.root=listenRoot(subj().deck,V.L.root);V.L.v++;kill();clearViz();render();if(V.L.what)listenPlay();},
@@ -6146,6 +6911,7 @@ function playFig(t,plan,on){const end=planEnd(plan),stop=figBtn===t&&(end>4||t.c
  if(stop){kill();clearViz();return;}
  dark();on.forEach(function(x){const n=document.querySelector('[data-l="'+x[0]+'"]');if(!n)return;
   const was=n.dataset.t;n.dataset.t=was?was+" "+x[1]:x[1];n.dataset.d=was?n.dataset.d+" "+x[2]:x[2];});
+ const mf=t.closest(".lsn"),box=mf&&(t.dataset.full?t.previousElementSibling.previousElementSibling:t.parentNode.previousElementSibling);if(box&&box.classList.contains("mindfig"))box.firstChild.classList.toggle("loud",!!t.dataset.full);
  figBtn=t;t.classList.add("on");if(t.classList.contains("figplay"))t.innerHTML=ICON.stop;
  playPlan(plan,1,function(){clearTimeout(figT);figT=setTimeout(figStop,end*1000+250);});}
 function refPlay(){const x=refItem();play(refPlan(x.c,x.o,V.refRoot,V.refHow||REFHOW[x.c.t][0][0]),1);}
@@ -6177,7 +6943,7 @@ document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKe
  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("tm")){e.preventDefault();if(!e.repeat){PT=null;ACT.term(e.target);}return;}
  if(e.key==="Enter"&&V.run&&V.run.on&&V.lock&&V.wait){e.preventDefault();skipQ();return;}
  if(e.key===" "&&V.view==="step"&&!(e.target.tagName==="BUTTON"&&e.target.id!=="play")){e.preventDefault();const p=document.getElementById("play");if(p&&!e.repeat)p.click();}
- else if(e.key===" "&&V.view==="round"&&e.target.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)ACT.rplay();}
+ else if(e.key===" "&&(V.view==="round"||V.view==="key")&&e.target.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)ACT[V.view==="key"?"kplay":"rplay"]();}
  else if(V.run&&V.run.on&&!isTyped(V.run.deck)&&!isEcho(V.run.deck)&&!isFact(V.run.deck)&&/^[1-9]$/.test(e.key)){const o=V.run.deck.opts[+e.key-1];if(o)answer(o.k);}});
 let wasWide=null;
 window.addEventListener("resize",function(){const w=wide();if(w!==wasWide){wasWide=w;if(!(V.run&&V.run.on)&&["course","ref"].indexOf(V.view)>-1)render();}});
